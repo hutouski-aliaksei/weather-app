@@ -52,6 +52,8 @@ def path(d, fill=None, name=None, stroke=None, width=None, alpha=None, cap='roun
     if stroke:
         a += [f'android:strokeColor="{stroke}"', f'android:strokeWidth="{width}"',
               f'android:strokeLineCap="{cap}"', 'android:strokeLineJoin="round"']
+    elif width:  # stroke colour given as a gradient in `inner`
+        a += [f'android:strokeWidth="{width}"', f'android:strokeLineCap="{cap}"']
     if alpha is not None:
         a.append(f'android:{"strokeAlpha" if stroke and not fill else "fillAlpha"}="{alpha}"')
     return f'<path {" ".join(a)}>{inner}</path>' if inner else f'<path {" ".join(a)}/>'
@@ -388,13 +390,28 @@ def glass_icon(key, phase=None):
             targets.append(target(name, [anim('strokeAlpha', 4200, strike)]))
         targets.append(target('cglow', [anim('fillAlpha', 4200, strike)]))
     if s.get('fog'):
-        shift = -8 if key == 'rime-fog' else 0
-        bars = [(14, 21, 36, 5, .32, 1000), (5, 28, 54, 7, .48, 0), (-3, 36, 68, 9, .68, 1500), (-8, 45, 80, 12, .88, 500)]
-        for i, (x, y, w, h, a, d) in enumerate(bars):
+        # A glass cloud with frosted fog bands in front of it. Everything stays inside the 64×64
+        # viewport even at the ends of the drift (the old full-width bars were cut off by it).
+        # Mist, not plates: thin translucent bands that fade out at both ends, over a cloud that stays visible.
+        rime = key == 'rime-fog'
+        # The top band covers the cloud's shaded underside, so it doesn't show through as a dark stripe.
+        body += group(group(glass_cloud(C_LIGHT, 'cloud'), s=.84), tx=7, ty=-10 if rime else -7)
+        targets.append(target('cloud', [anim('translateY', 3200, frm=-1, to=1, reverse=True, interp=SMOOTH)]))
+        bands = [(6, 26, 50, 6, 0), (2, 35.5, 58, 6, 1400)] if rime else [(6, 28.5, 50, 6, 0), (2, 38, 58, 6, 1400), (10, 47.5, 44, 5.5, 700)]
+
+        def fade(x, w, color, a):  # horizontal gradient: transparent ends, solid middle
+            return [(0, '#00' + color), (0.18, '#' + a + color), (0.82, '#' + a + color), (1, '#00' + color)]
+
+        for i, (x, y, w, h, d) in enumerate(bands):
             r = h / 2
-            body += group([path(f"M{x + r},{y + shift} h{w - h} a{r},{r} 0 0,1 0,{h} h-{w - h} a{r},{r} 0 0,1 0,-{h} z", alpha=a,
-                                inner=linear(x, 0, x + w, 0, [(0, '#00EEF3FA'), (0.2, '#FFEEF3FA'), (0.8, '#FFEEF3FA'), (1, '#00EEF3FA')]))], name=f'fg{i}')
-            targets.append(target(f'fg{i}', [anim('translateX', [9000, 12000, 7000, 10000][i], frm=-5, to=5, delay=d, reverse=True, interp=SMOOTH)]))
+            band = f"M{x + r},{y} h{w - h} a{r},{r} 0 0,1 0,{h} h-{w - h} a{r},{r} 0 0,1 0,-{h} z"
+            top = f"M{x + r},{y + .8} h{w - h}"
+            body += group([
+                *group([path(band, inner=linear(x, 0, x + w, 0, fade(x, w, '26304A', '1F')))], ty=1.2),  # faint shadow for light wallpapers
+                path(band, inner=linear(x, 0, x + w, 0, fade(x, w, 'EEF2F8', 'F0'))),
+                path(top, width=.7, inner=linear(x, 0, x + w, 0, fade(x, w, 'FFFFFF', 'F2'), attr='strokeColor')),  # glass edge
+            ], name=f'fg{i}')
+            targets.append(target(f'fg{i}', [anim('translateX', [7000, 9000, 8000][i], frm=-3, to=3, delay=d, reverse=True, interp=SMOOTH)]))
     if s.get('gust') or s.get('wind'):
         lines = [WIND_GLASS[2]] if s.get('gust') else WIND_GLASS
         dy = 2 if s.get('gust') else 0
