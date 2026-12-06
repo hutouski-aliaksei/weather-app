@@ -3,4 +3,9 @@
     <string name="app_name">Погода</string>
     <string name="hello">Этап 0: сборка работает.</string>
     <string name="build_info">Версия %1$s · Android %2$s · %3$s</string>
+    <string name="widget_test_name">Тест: стеклянный виджет</string>
+    <string name="widget_test_desc">Прототип для проверки анимации иконок и стекла</string>
+    <string name="widget_test_temp">3°</string>
+    <string name="widget_test_city">Вильнюс</string>
+    <string name="widget_test_line">↑3° ↓1° · Как −1°</string>
 </resources>

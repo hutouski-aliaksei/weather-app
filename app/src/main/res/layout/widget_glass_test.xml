@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stage 2.4 prototype: glass card with an animated icon sticking out above it. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/card"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/widget_glass_card"
+        android:gravity="bottom"
+        android:orientation="horizontal"
+        android:paddingStart="110dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="14dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:shadowColor="#73101846"
+                android:shadowDy="2"
+                android:shadowRadius="4"
+                android:text="@string/widget_test_temp"
+                android:textColor="#FFFFFFFF"
+                android:textSize="40sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:shadowColor="#73101846"
+                android:shadowDy="1"
+                android:shadowRadius="3"
+                android:text="@string/widget_test_city"
+                android:textColor="#FFFFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:shadowColor="#73101846"
+                android:shadowDy="1"
+                android:shadowRadius="3"
+                android:text="@string/widget_test_line"
+                android:textColor="#EBFFFFFF"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/icon_thunder"
+            style="@android:style/Widget.ProgressBar"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/avd_glass_thunder"
+            android:indeterminateOnly="true"
+            android:maxWidth="200dp"
+            android:maxHeight="200dp"
+            android:minWidth="64dp"
+            android:minHeight="64dp" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/icon_rain"
+        style="@android:style/Widget.ProgressBar"
+        android:layout_width="108dp"
+        android:layout_height="108dp"
+        android:layout_gravity="start|top"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/avd_glass_rain"
+        android:indeterminateOnly="true"
+        android:maxWidth="200dp"
+        android:maxHeight="200dp"
+        android:minWidth="108dp"
+        android:minHeight="108dp" />
+</FrameLayout>

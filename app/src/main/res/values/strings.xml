@@ -3,4 +3,9 @@
     <string name="app_name">Weather</string>
     <string name="hello">Stage 0: the build works.</string>
     <string name="build_info">Version %1$s · Android %2$s · %3$s</string>
+    <string name="widget_test_name">Test: glass widget</string>
+    <string name="widget_test_desc">Prototype for checking icon animation and the glass look</string>
+    <string name="widget_test_temp">3°</string>
+    <string name="widget_test_city">Vilnius</string>
+    <string name="widget_test_line">↑3° ↓1° · Feels −1°</string>
 </resources>
