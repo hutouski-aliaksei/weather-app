@@ -22,10 +22,11 @@ import dev.weatherapp.ui.AppViewModel
 import dev.weatherapp.ui.CurrentLocation
 import dev.weatherapp.ui.home.HomeScreen
 import dev.weatherapp.ui.locations.LocationsScreen
+import dev.weatherapp.ui.radar.RadarScreen
 import dev.weatherapp.ui.search.SearchScreen
 import dev.weatherapp.ui.theme.WeatherTheme
 
-private enum class Screen { HOME, LOCATIONS, SEARCH }
+private enum class Screen { HOME, LOCATIONS, SEARCH, RADAR }
 
 class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
@@ -64,7 +65,13 @@ class MainActivity : ComponentActivity() {
                         vm = vm,
                         onLocations = { screen = Screen.LOCATIONS },
                         onSearch = { searchFrom = Screen.HOME; screen = Screen.SEARCH },
+                        onRadar = { screen = Screen.RADAR },
                         requestLocation = requestLocation,
+                    )
+                    Screen.RADAR -> RadarScreen(
+                        center = state.pages.getOrNull(state.selected)?.place,
+                        myLocation = (state.current as? CurrentLocation.Ready)?.place,
+                        onBack = { screen = Screen.HOME },
                     )
                     Screen.LOCATIONS -> LocationsScreen(
                         vm = vm,

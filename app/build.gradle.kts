@@ -16,6 +16,8 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.0.1"
+        // The users' phones are all 64-bit ARM; skipping other ABIs keeps MapLibre's native code out of the APK.
+        ndk { abiFilters += "arm64-v8a" }
     }
 
     buildTypes {
@@ -71,6 +73,7 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.suncalc)
     implementation(libs.play.services.location)
+    implementation(libs.maplibre.android)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

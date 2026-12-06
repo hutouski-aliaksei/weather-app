@@ -33,7 +33,6 @@
     <string name="cd_place_dots">Локация %1$d из %2$d</string>
     <string name="cd_current_location">Текущее местоположение</string>
     <string name="coming_settings">Настройки появятся на одном из следующих шагов</string>
-    <string name="coming_radar">Радар появится на одном из следующих шагов</string>
     <string name="home_feels_like">Ощущается %1$s</string>
     <string name="home_hi_lo">↑ %1$s  ↓ %2$s</string>
     <string name="home_same_as_yesterday">Как вчера</string>
@@ -155,6 +154,18 @@
     <string name="search_tip">Нажмите на место, чтобы посмотреть погоду, или на закладку справа, чтобы сохранить его в список. Искать можно на русском, английском и литовском.</string>
     <string name="cd_bookmark_add">Добавить %1$s в закладки</string>
     <string name="cd_bookmark_remove">Убрать %1$s из закладок</string>
+    <string name="cd_to_my_location">К моему местоположению</string>
+    <string name="cd_zoom_in">Приблизить</string>
+    <string name="cd_zoom_out">Отдалить</string>
+    <string name="cd_play">Воспроизвести</string>
+    <string name="cd_pause">Пауза</string>
+    <string name="radar_failed">Не удалось загрузить радар. Проверьте интернет.</string>
+    <string name="radar_loading">Загружаем радар…</string>
+    <string name="radar_light">Слабые</string>
+    <string name="radar_heavy">Сильные</string>
+    <string name="radar_attribution">Радар: RainViewer · Карта: © OpenMapTiles © OpenStreetMap</string>
+    <string name="radar_just_now">только что</string>
+    <string name="radar_minutes_ago">%1$d мин назад</string>
     <string-array name="compass_points">
         <item>С</item>
         <item>ССВ</item>

@@ -110,6 +110,7 @@ fun HomeScreen(
     vm: AppViewModel,
     onLocations: () -> Unit,
     onSearch: () -> Unit,
+    onRadar: () -> Unit,
     requestLocation: () -> Unit,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -142,9 +143,9 @@ fun HomeScreen(
             state.pages.isEmpty() -> NoPlaces(onSearch = onSearch, onUseLocation = { vm.setUseLocation(true); requestLocation() })
             else -> HorizontalPager(pagerState, Modifier.fillMaxSize(), key = { state.pages[it].key }, beyondViewportPageCount = 1) { i ->
                 when (val p = state.pages[i]) {
-                    is Page.Current -> CurrentLocationPage(p.state, state.forecasts, vm, onSearch, requestLocation)
-                    is Page.Saved -> ForecastPage(p.place, state.forecasts[p.place.id], vm, preview = false)
-                    is Page.Preview -> ForecastPage(p.place, state.forecasts[p.place.id], vm, preview = true)
+                    is Page.Current -> CurrentLocationPage(p.state, state.forecasts, vm, onSearch, onRadar, requestLocation)
+                    is Page.Saved -> ForecastPage(p.place, state.forecasts[p.place.id], vm, preview = false, onRadar = onRadar)
+                    is Page.Preview -> ForecastPage(p.place, state.forecasts[p.place.id], vm, preview = true, onRadar = onRadar)
                 }
             }
         }
@@ -157,11 +158,12 @@ private fun CurrentLocationPage(
     forecasts: Map<String, ForecastState>,
     vm: AppViewModel,
     onSearch: () -> Unit,
+    onRadar: () -> Unit,
     requestLocation: () -> Unit,
 ) {
     val context = LocalContext.current
     when (s) {
-        is CurrentLocation.Ready -> ForecastPage(s.place, forecasts[s.place.id], vm, preview = false)
+        is CurrentLocation.Ready -> ForecastPage(s.place, forecasts[s.place.id], vm, preview = false, onRadar = onRadar)
         CurrentLocation.Locating, CurrentLocation.Disabled -> Message(
             title = stringResource(R.string.locating), text = null, busy = true,
         )
@@ -194,12 +196,12 @@ private fun NoPlaces(onSearch: () -> Unit, onUseLocation: () -> Unit) = Message(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ForecastPage(place: Place, fs: ForecastState?, vm: AppViewModel, preview: Boolean) {
+private fun ForecastPage(place: Place, fs: ForecastState?, vm: AppViewModel, preview: Boolean, onRadar: () -> Unit) {
     LaunchedEffect(place.id) { vm.ensureForecast(place) }
     val forecast = fs?.forecast
     when {
         forecast != null -> PullToRefreshBox(isRefreshing = fs.refreshing, onRefresh = { vm.refresh(place) }) {
-            HomeContent(fs, forecast, if (preview) ({ vm.toggleBookmark(place) }) else null)
+            HomeContent(fs, forecast, if (preview) ({ vm.toggleBookmark(place) }) else null, onRadar)
         }
         fs?.failed == true -> Message(
             title = stringResource(R.string.load_failed_title), text = stringResource(R.string.load_failed_text),
@@ -210,7 +212,7 @@ private fun ForecastPage(place: Place, fs: ForecastState?, vm: AppViewModel, pre
 }
 
 @Composable
-private fun HomeContent(fs: ForecastState, f: Forecast, onBookmark: (() -> Unit)?) {
+private fun HomeContent(fs: ForecastState, f: Forecast, onBookmark: (() -> Unit)?, onRadar: () -> Unit) {
     val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -224,7 +226,7 @@ private fun HomeContent(fs: ForecastState, f: Forecast, onBookmark: (() -> Unit)
         item { DetailTiles(f) }
         item { SunMoonCard(f, fs.moon) }
         f.air?.let { air -> item { AirCard(air) } }
-        item { RadarLink() }
+        item { RadarLink(onRadar) }
         item {
             Text(
                 stringResource(R.string.attribution), Modifier.fillMaxWidth(),
@@ -638,11 +640,10 @@ private fun aqiColors(level: AqiLevel, dark: Boolean): Pair<Color, Color> = if (
 // ---------------------------------------------------------------- radar link, failure
 
 @Composable
-private fun RadarLink() {
-    val context = LocalContext.current
+private fun RadarLink(onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(wc.card)
-            .clickable { Toast.makeText(context, R.string.coming_radar, Toast.LENGTH_SHORT).show() }
+            .clickable(onClick = onClick)
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),

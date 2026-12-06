@@ -33,7 +33,6 @@
     <string name="cd_place_dots">Location %1$d of %2$d</string>
     <string name="cd_current_location">Current location</string>
     <string name="coming_settings">Settings are coming in a later step</string>
-    <string name="coming_radar">The radar is coming in a later step</string>
     <string name="home_feels_like">Feels like %1$s</string>
     <string name="home_hi_lo">↑ %1$s  ↓ %2$s</string>
     <string name="home_same_as_yesterday">Same as yesterday</string>
@@ -155,6 +154,18 @@
     <string name="search_tip">Tap a place to see its weather, or the bookmark on the right to save it. You can search in Russian, English and Lithuanian.</string>
     <string name="cd_bookmark_add">Add %1$s to bookmarks</string>
     <string name="cd_bookmark_remove">Remove %1$s from bookmarks</string>
+    <string name="cd_to_my_location">Go to my location</string>
+    <string name="cd_zoom_in">Zoom in</string>
+    <string name="cd_zoom_out">Zoom out</string>
+    <string name="cd_play">Play</string>
+    <string name="cd_pause">Pause</string>
+    <string name="radar_failed">Could not load the radar. Check the internet.</string>
+    <string name="radar_loading">Loading radar…</string>
+    <string name="radar_light">Light</string>
+    <string name="radar_heavy">Heavy</string>
+    <string name="radar_attribution">Radar: RainViewer · Map: © OpenMapTiles © OpenStreetMap</string>
+    <string name="radar_just_now">just now</string>
+    <string name="radar_minutes_ago">%1$d min ago</string>
     <string-array name="compass_points">
         <item>N</item>
         <item>NNE</item>

@@ -87,4 +87,4 @@ class OpenMeteoClient(engine: HttpClientEngine = OkHttp.create(), userAgent: Str
     }
 }
 
-class ApiException(val httpStatus: Int) : Exception("Open-Meteo HTTP $httpStatus")
+class ApiException(val httpStatus: Int) : Exception("HTTP $httpStatus")
