@@ -112,6 +112,8 @@ data class GeoResultDto(
     val country: String? = null,
     @SerialName("country_code") val countryCode: String? = null,
     val admin1: String? = null,
+    /** GeoNames class: PPL… for towns and cities, AIRP for airports and so on. */
+    @SerialName("feature_code") val featureCode: String? = null,
     val timezone: String? = null,
     val population: Long? = null,
 )

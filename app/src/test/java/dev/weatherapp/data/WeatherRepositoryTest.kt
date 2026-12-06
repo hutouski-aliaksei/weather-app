@@ -78,4 +78,25 @@ class WeatherRepositoryTest {
         assertTrue(result is ForecastResult.Ready)
         assertEquals(null, (result as ForecastResult.Ready).forecast.air)
     }
+
+    @Test
+    fun `town near a position is the largest populated place, not an airport`() = runTest {
+        val geo = Fixtures.text("open-meteo-geocoding-vilni-ru.json")
+        val engine = MockEngine { respond(geo, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json")) }
+        val repo = WeatherRepository(OpenMeteoClient(engine), ForecastCache(tmp.root), now = { now })
+        val town = repo.townNear("Vilni", 54.636, 25.288, "ru") // a fix near the airport
+        assertEquals("Вильнюс", town?.name)
+        assertEquals(null, repo.townNear("Vilni", 56.95, 24.1, "ru")) // nothing within 30 km of Riga
+    }
+
+    @Test
+    fun `search shows look-alike results once`() = runTest {
+        val body = """{"results":[
+            {"id":1,"name":"Каунас","latitude":54.90,"longitude":23.90,"country":"Литва","admin1":"Каунасский уезд","feature_code":"PPLA"},
+            {"id":2,"name":"Каунас","latitude":54.89,"longitude":23.92,"country":"Литва","admin1":"Каунасский уезд","feature_code":"ADM2"},
+            {"id":3,"name":"Каунас","latitude":56.0,"longitude":27.0,"country":"Латвия","admin1":"Лудза","feature_code":"PPL"}]}"""
+        val engine = MockEngine { respond(body, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json")) }
+        val found = WeatherRepository(OpenMeteoClient(engine), ForecastCache(tmp.root), now = { now }).search("Каунас", "ru")
+        assertEquals(listOf("geo:1", "geo:3"), found.map { it.id })
+    }
 }

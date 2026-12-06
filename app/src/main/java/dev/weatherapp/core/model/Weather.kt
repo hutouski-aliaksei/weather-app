@@ -16,6 +16,8 @@ data class Place(
     val latitude: Double,
     val longitude: Double,
     val isCurrentLocation: Boolean = false,
+    /** UI language the name was looked up in; "my location" is renamed when the language changes. */
+    val language: String? = null,
 )
 
 /** Everything one location screen shows. Times are local to the place's time zone. */

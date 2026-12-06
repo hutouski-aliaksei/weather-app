@@ -1,5 +1,24 @@
 package dev.weatherapp.ui.home
 
+import android.content.Intent
+import android.provider.Settings
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.produceState
+import kotlinx.coroutines.delay
+import java.time.ZonedDateTime
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.text.style.TextOverflow
+import dev.weatherapp.core.model.Place
+import dev.weatherapp.ui.AppViewModel
+import dev.weatherapp.ui.CurrentLocation
+import dev.weatherapp.ui.ForecastState
+import dev.weatherapp.ui.Page
 import android.text.format.DateFormat
 import android.widget.Toast
 import androidx.annotation.StringRes
@@ -64,7 +83,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.weatherapp.R
 import dev.weatherapp.core.astro.MoonInfo
 import dev.weatherapp.core.astro.MoonPhaseName
@@ -84,44 +102,127 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 // The settings screen (stage 3.5) makes units configurable; until then the agreed defaults.
-private fun temp(c: Double) = Units.formatTemperature(c, TemperatureUnit.CELSIUS)
+internal fun temp(c: Double) = Units.formatTemperature(c, TemperatureUnit.CELSIUS)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(vm: HomeViewModel = viewModel()) {
+fun HomeScreen(
+    vm: AppViewModel,
+    onLocations: () -> Unit,
+    onSearch: () -> Unit,
+    requestLocation: () -> Unit,
+) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
     LifecycleResumeEffect(Unit) {
         vm.onResume()
         onPauseOrDispose { }
     }
-    Box(Modifier.fillMaxSize().background(wc.bg)) {
-        val forecast = state.forecast
+    val pagerState = rememberPagerState(initialPage = state.selected) { state.pages.size }
+    // Pager → model: the page the user swiped to.
+    LaunchedEffect(pagerState) {
+        snapshotFlow { pagerState.settledPage }.collect { vm.select(it) }
+    }
+    // Model → pager: a place chosen in the list or in search.
+    LaunchedEffect(state.selected) {
+        if (state.selected != pagerState.currentPage && state.selected < pagerState.pageCount) pagerState.scrollToPage(state.selected)
+    }
+    val page = state.pages.getOrNull(pagerState.currentPage)
+    Column(Modifier.fillMaxSize().background(wc.bg).windowInsetsPadding(WindowInsets.statusBars)) {
+        Header(
+            title = page?.place?.name ?: if (page is Page.Current) stringResource(R.string.my_location) else "",
+            isCurrent = page is Page.Current,
+            count = state.pages.size,
+            selected = pagerState.currentPage,
+            onLocations = onLocations,
+            onSettings = { Toast.makeText(context, R.string.coming_settings, Toast.LENGTH_SHORT).show() },
+        )
         when {
-            forecast != null -> PullToRefreshBox(isRefreshing = state.refreshing, onRefresh = vm::refresh) {
-                HomeContent(state, forecast)
+            !state.ready -> Unit
+            state.pages.isEmpty() -> NoPlaces(onSearch = onSearch, onUseLocation = { vm.setUseLocation(true); requestLocation() })
+            else -> HorizontalPager(pagerState, Modifier.fillMaxSize(), key = { state.pages[it].key }, beyondViewportPageCount = 1) { i ->
+                when (val p = state.pages[i]) {
+                    is Page.Current -> CurrentLocationPage(p.state, state.forecasts, vm, onSearch, requestLocation)
+                    is Page.Saved -> ForecastPage(p.place, state.forecasts[p.place.id], vm, preview = false)
+                    is Page.Preview -> ForecastPage(p.place, state.forecasts[p.place.id], vm, preview = true)
+                }
             }
-            state.failed -> LoadFailed(onRetry = vm::refresh)
-            else -> CircularProgressIndicator(Modifier.align(Alignment.Center), color = wc.accent)
         }
-        // Content scrolls under the transparent status bar; keep the clock and icons readable.
-        Box(Modifier.fillMaxWidth().windowInsetsTopHeight(WindowInsets.statusBars).background(wc.bg.copy(alpha = 0.94f)))
     }
 }
 
 @Composable
-private fun HomeContent(state: HomeUiState, f: Forecast) {
-    val bars = WindowInsets.systemBars.asPaddingValues()
+private fun CurrentLocationPage(
+    s: CurrentLocation,
+    forecasts: Map<String, ForecastState>,
+    vm: AppViewModel,
+    onSearch: () -> Unit,
+    requestLocation: () -> Unit,
+) {
+    val context = LocalContext.current
+    when (s) {
+        is CurrentLocation.Ready -> ForecastPage(s.place, forecasts[s.place.id], vm, preview = false)
+        CurrentLocation.Locating, CurrentLocation.Disabled -> Message(
+            title = stringResource(R.string.locating), text = null, busy = true,
+        )
+        CurrentLocation.NoPermission -> Message(
+            title = stringResource(R.string.no_permission_title),
+            text = stringResource(R.string.no_permission_text),
+            primary = stringResource(R.string.allow_location) to requestLocation,
+            secondary = stringResource(R.string.find_city) to onSearch,
+            tertiary = stringResource(R.string.hide_my_location) to { vm.setUseLocation(false) },
+        )
+        CurrentLocation.Unavailable -> Message(
+            title = stringResource(R.string.location_off_title),
+            text = stringResource(R.string.location_off_text),
+            primary = stringResource(R.string.open_location_settings) to {
+                context.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+            },
+            secondary = stringResource(R.string.retry) to { vm.refreshLocation(force = true) },
+            tertiary = stringResource(R.string.find_city) to onSearch,
+        )
+    }
+}
+
+@Composable
+private fun NoPlaces(onSearch: () -> Unit, onUseLocation: () -> Unit) = Message(
+    title = stringResource(R.string.no_places_title),
+    text = stringResource(R.string.no_places_text),
+    primary = stringResource(R.string.find_city) to onSearch,
+    secondary = stringResource(R.string.use_my_location) to onUseLocation,
+)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ForecastPage(place: Place, fs: ForecastState?, vm: AppViewModel, preview: Boolean) {
+    LaunchedEffect(place.id) { vm.ensureForecast(place) }
+    val forecast = fs?.forecast
+    when {
+        forecast != null -> PullToRefreshBox(isRefreshing = fs.refreshing, onRefresh = { vm.refresh(place) }) {
+            HomeContent(fs, forecast, if (preview) ({ vm.toggleBookmark(place) }) else null)
+        }
+        fs?.failed == true -> Message(
+            title = stringResource(R.string.load_failed_title), text = stringResource(R.string.load_failed_text),
+            primary = stringResource(R.string.retry) to { vm.refresh(place) },
+        )
+        else -> Message(title = null, text = null, busy = true)
+    }
+}
+
+@Composable
+private fun HomeContent(fs: ForecastState, f: Forecast, onBookmark: (() -> Unit)?) {
+    val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = bars.calculateTopPadding() + 12.dp, bottom = bars.calculateBottomPadding() + 28.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = bottom + 28.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item { Header(state) }
-        item { CurrentCard(state, f) }
+        if (onBookmark != null) item { PreviewBar(onBookmark) }
+        item { CurrentCard(fs, f) }
         item { HourlyCard(f) }
         item { DailyCard(f) }
         item { DetailTiles(f) }
-        item { SunMoonCard(f, state.moon) }
+        item { SunMoonCard(f, fs.moon) }
         f.air?.let { air -> item { AirCard(air) } }
         item { RadarLink() }
         item {
@@ -133,27 +234,62 @@ private fun HomeContent(state: HomeUiState, f: Forecast) {
     }
 }
 
+/** On a search result that is not bookmarked yet. */
+@Composable
+private fun PreviewBar(onBookmark: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().background(wc.accentSoft, RoundedCornerShape(16.dp)).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.preview_hint), Modifier.weight(1f), fontSize = 14.sp, color = wc.accentInk)
+        Button(onClick = onBookmark) { Text(stringResource(R.string.add_bookmark)) }
+    }
+}
+
+/** A centered state: loading, no permission, location off, nothing saved, failed download. */
+@Composable
+internal fun Message(
+    title: String?,
+    text: String?,
+    busy: Boolean = false,
+    primary: Pair<String, () -> Unit>? = null,
+    secondary: Pair<String, () -> Unit>? = null,
+    tertiary: Pair<String, () -> Unit>? = null,
+) {
+    Column(
+        Modifier.fillMaxSize().padding(32.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        if (busy) CircularProgressIndicator(color = wc.accent)
+        title?.let { Text(it, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = wc.ink, textAlign = TextAlign.Center) }
+        text?.let { Text(it, fontSize = 15.sp, color = wc.mute, textAlign = TextAlign.Center) }
+        if (primary != null) {
+            Spacer(Modifier.height(4.dp))
+            Button(onClick = primary.second) { Text(primary.first) }
+        }
+        secondary?.let { (label, action) -> OutlinedButton(onClick = action) { Text(label) } }
+        tertiary?.let { (label, action) -> TextButton(onClick = action) { Text(label, color = wc.mute) } }
+    }
+}
+
 // ---------------------------------------------------------------- header
 
 @Composable
-private fun Header(state: HomeUiState) {
-    val context = LocalContext.current
-    Row(Modifier.fillMaxWidth().height(52.dp), verticalAlignment = Alignment.CenterVertically) {
-        RoundButton(MENU, stringResource(R.string.cd_locations)) {
-            Toast.makeText(context, R.string.coming_locations, Toast.LENGTH_SHORT).show()
-        }
+private fun Header(title: String, isCurrent: Boolean, count: Int, selected: Int, onLocations: () -> Unit, onSettings: () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp).height(52.dp), verticalAlignment = Alignment.CenterVertically) {
+        RoundButton(MENU, stringResource(R.string.cd_locations), onLocations)
         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (state.place?.isCurrentLocation == true) {
-                    LineIcon(ARROW, Modifier.size(14.dp).semantics { contentDescription = "" }, wc.accent, fill = true)
+                if (isCurrent) {
+                    val cd = stringResource(R.string.cd_current_location)
+                    LineIcon(ARROW, Modifier.size(14.dp).semantics { contentDescription = cd }, wc.accent, fill = true)
                 }
-                Text(state.place?.name.orEmpty(), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = wc.ink, maxLines = 1)
+                Text(title, fontSize = if (title.length > 14) 17.sp else 20.sp, fontWeight = FontWeight.Bold, color = wc.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            PlaceDots(count = state.placeCount, selected = 0)
+            if (count > 1) PlaceDots(count = count, selected = selected)
         }
-        RoundButton(GEAR, stringResource(R.string.cd_settings)) {
-            Toast.makeText(context, R.string.coming_settings, Toast.LENGTH_SHORT).show()
-        }
+        RoundButton(GEAR, stringResource(R.string.cd_settings), onSettings)
     }
 }
 
@@ -171,7 +307,7 @@ private fun PlaceDots(count: Int, selected: Int) {
 }
 
 @Composable
-private fun RoundButton(icon: String, label: String, onClick: () -> Unit) {
+internal fun RoundButton(icon: String, label: String, onClick: () -> Unit) {
     Box(
         Modifier.size(44.dp).clip(CircleShape).background(wc.card).clickable(onClickLabel = label, onClick = onClick)
             .semantics { contentDescription = label },
@@ -182,7 +318,7 @@ private fun RoundButton(icon: String, label: String, onClick: () -> Unit) {
 // ---------------------------------------------------------------- current weather
 
 @Composable
-private fun CurrentCard(state: HomeUiState, f: Forecast) {
+private fun CurrentCard(state: ForecastState, f: Forecast) {
     val c = f.current
     val today = f.daily.firstOrNull()
     Card(padding = PaddingValues(20.dp), gap = 14.dp) {
@@ -242,7 +378,7 @@ private fun PrecipLine(f: Forecast) {
 }
 
 @Composable
-private fun updatedText(state: HomeUiState, f: Forecast): String {
+private fun updatedText(state: ForecastState, f: Forecast): String {
     val fetched = f.fetchedAt.atZone(java.time.ZoneId.systemDefault())
     val time = fetched.format(timeFormatter())
     return if (state.offline) {
@@ -258,7 +394,16 @@ private fun updatedText(state: HomeUiState, f: Forecast): String {
 
 @Composable
 private fun HourlyCard(f: Forecast) {
-    val hourFmt = if (DateFormat.is24HourFormat(LocalContext.current)) DateTimeFormatter.ofPattern("HH") else DateTimeFormatter.ofPattern("ha", locale())
+    val is24 = DateFormat.is24HourFormat(LocalContext.current)
+    val hourFmt = if (is24) DateTimeFormatter.ofPattern("HH") else DateTimeFormatter.ofPattern("ha", locale())
+    // The first column is the current hour: label it with the clock time at the place, kept up to date.
+    val clockFmt = DateTimeFormatter.ofPattern(if (is24) "HH:mm" else "h:mm")
+    val now by produceState(ZonedDateTime.now(f.zone).format(clockFmt), f.zone, is24) {
+        while (true) {
+            value = ZonedDateTime.now(f.zone).format(clockFmt)
+            delay(15_000)
+        }
+    }
     Card(padding = PaddingValues(top = 16.dp, bottom = 12.dp), gap = 12.dp) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             SectionTitle(R.string.hourly_title)
@@ -275,7 +420,7 @@ private fun HourlyCard(f: Forecast) {
                     }
                     // No fixed height: Onest has taller line metrics than the system font and would be clipped.
                     Text(if (p >= 20) "$p%" else "", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = wc.accentInk)
-                    Text(if (i == 0) stringResource(R.string.hourly_now) else h.time.format(hourFmt), fontSize = 12.sp, color = wc.mute)
+                    Text(if (i == 0) now else h.time.format(hourFmt), fontSize = 12.sp, color = if (i == 0) wc.ink2 else wc.mute, fontWeight = if (i == 0) FontWeight.SemiBold else null)
                 }
             }
         }
@@ -508,25 +653,11 @@ private fun RadarLink() {
     }
 }
 
-@Composable
-private fun LoadFailed(onRetry: () -> Unit) {
-    Column(
-        Modifier.fillMaxSize().padding(32.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(stringResource(R.string.load_failed_title), fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = wc.ink, textAlign = TextAlign.Center)
-        Text(stringResource(R.string.load_failed_text), fontSize = 15.sp, color = wc.mute, textAlign = TextAlign.Center)
-        Spacer(Modifier.height(4.dp))
-        Button(onClick = onRetry) { Text(stringResource(R.string.retry)) }
-    }
-}
-
 // ---------------------------------------------------------------- building blocks
 
 /** A white (dark: graphite) rounded section of the main screen. */
 @Composable
-private fun Card(padding: PaddingValues, gap: Dp, content: @Composable ColumnScope.() -> Unit) {
+internal fun Card(padding: PaddingValues, gap: Dp, content: @Composable ColumnScope.() -> Unit) {
     Column(
         Modifier.fillMaxWidth().background(wc.card, RoundedCornerShape(20.dp)).padding(padding),
         verticalArrangement = Arrangement.spacedBy(gap),
@@ -535,7 +666,7 @@ private fun Card(padding: PaddingValues, gap: Dp, content: @Composable ColumnSco
 }
 
 @Composable
-private fun SectionTitle(@StringRes res: Int, modifier: Modifier = Modifier) {
+internal fun SectionTitle(@StringRes res: Int, modifier: Modifier = Modifier) {
     Text(stringResource(res), modifier.semantics { heading() }, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = wc.ink2)
 }
 
@@ -548,15 +679,15 @@ private fun FlowLine(content: @Composable () -> Unit) {
     ) { content() }
 }
 
-private const val MENU = "M4 7h16M4 12h16M4 17h10"
-private const val GEAR = "M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"
-private const val ARROW = "M12 2l7 19-7-4-7 4z"
-private const val RADAR = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10zM12 12l6-6"
-private const val CHEVRON = "M9 5l7 7-7 7"
+internal const val MENU = "M4 7h16M4 12h16M4 17h10"
+internal const val GEAR = "M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"
+internal const val ARROW = "M12 2l7 19-7-4-7 4z"
+internal const val RADAR = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10zM12 12l6-6"
+internal const val CHEVRON = "M9 5l7 7-7 7"
 
 /** Small line icons from the mockup, on a 24×24 grid. */
 @Composable
-private fun LineIcon(d: String, modifier: Modifier, color: Color, fill: Boolean = false, strokeWidth: Float = 1.8f) {
+internal fun LineIcon(d: String, modifier: Modifier, color: Color, fill: Boolean = false, strokeWidth: Float = 1.8f) {
     val path = remember(d) { PathParser().parsePathString(d).toPath() }
     Canvas(modifier) {
         scale(size.width / 24f, pivot = Offset.Zero) {
@@ -567,10 +698,10 @@ private fun LineIcon(d: String, modifier: Modifier, color: Color, fill: Boolean 
 }
 
 @Composable
-private fun locale(): Locale = LocalConfiguration.current.locales[0]
+internal fun locale(): Locale = LocalConfiguration.current.locales[0]
 
 @Composable
-private fun timeFormatter(): DateTimeFormatter {
+internal fun timeFormatter(): DateTimeFormatter {
     val is24 = DateFormat.is24HourFormat(LocalContext.current)
     val loc = locale()
     return remember(is24, loc) { DateTimeFormatter.ofPattern(if (is24) "HH:mm" else "h:mm a", loc) }

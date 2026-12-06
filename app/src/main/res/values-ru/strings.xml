@@ -6,7 +6,6 @@
     <string name="widget_test_temp">3°</string>
     <string name="widget_test_city">Вильнюс</string>
     <string name="widget_test_line">↑3° ↓1° · Как −1°</string>
-    <string name="default_place_name">Вильнюс</string>
     <string name="cond_clear_day">Ясно</string>
     <string name="cond_clear_night">Ясно</string>
     <string name="cond_partly_day">Малооблачно</string>
@@ -33,7 +32,6 @@
     <string name="cd_settings">Настройки</string>
     <string name="cd_place_dots">Локация %1$d из %2$d</string>
     <string name="cd_current_location">Текущее местоположение</string>
-    <string name="coming_locations">Локации и поиск появятся на следующем шаге</string>
     <string name="coming_settings">Настройки появятся на одном из следующих шагов</string>
     <string name="coming_radar">Радар появится на одном из следующих шагов</string>
     <string name="home_feels_like">Ощущается %1$s</string>
@@ -50,7 +48,6 @@
     <string name="offline_since">Нет сети · данные от %1$s</string>
     <string name="hourly_title">24 часа</string>
     <string name="hourly_hint">Вероятность осадков</string>
-    <string name="hourly_now">Сейч.</string>
     <string name="daily_title">14 дней</string>
     <string name="daily_today">Сегодня</string>
     <string name="tile_wind">Ветер</string>
@@ -117,6 +114,47 @@
     <string name="load_failed_title">Не удалось загрузить прогноз</string>
     <string name="load_failed_text">Проверьте интернет и попробуйте ещё раз</string>
     <string name="retry">Повторить</string>
+    <string name="my_location">Моё местоположение</string>
+    <string name="locating">Определяем местоположение…</string>
+    <string name="no_permission_title">Нет доступа к местоположению</string>
+    <string name="no_permission_text">Разрешите приблизительное местоположение, чтобы видеть погоду там, где вы находитесь, или найдите город.</string>
+    <string name="allow_location">Разрешить</string>
+    <string name="find_city">Найти город</string>
+    <string name="hide_my_location">Не показывать эту страницу</string>
+    <string name="location_off_title">Геолокация выключена</string>
+    <string name="location_off_text">Включите геолокацию в настройках телефона или найдите город.</string>
+    <string name="open_location_settings">Открыть настройки</string>
+    <string name="no_places_title">Пока нет ни одного места</string>
+    <string name="no_places_text">Найдите город или используйте своё местоположение.</string>
+    <string name="use_my_location">Использовать моё местоположение</string>
+    <string name="preview_hint">Этого места нет в закладках</string>
+    <string name="add_bookmark">Добавить</string>
+    <string name="locations_title">Локации</string>
+    <string name="edit">Изменить</string>
+    <string name="done">Готово</string>
+    <string name="search_hint">Найти город или место</string>
+    <string name="bookmarks_title">Закладки</string>
+    <string name="bookmarks_empty">Закладок пока нет. Найдите город и нажмите на закладку рядом с ним.</string>
+    <string name="bookmarks_hint">Перетащите за ⋮⋮, чтобы изменить порядок. Смахните влево, чтобы удалить. Порядок закладок = порядок пролистывания на главном экране.</string>
+    <string name="add_location">Добавить локацию</string>
+    <string name="cd_back">Назад</string>
+    <string name="cd_drag">Перетащить</string>
+    <string name="cd_delete">Удалить %1$s</string>
+    <string name="action_move_up">Выше</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_move_down">Ниже</string>
+    <string name="current_off_title">Погода там, где вы находитесь</string>
+    <string name="turn_on">Включить</string>
+    <string name="summary_line">%1$s · ↑ %2$s ↓ %3$s</string>
+    <string name="search_label">Город или место</string>
+    <string name="cd_clear">Очистить</string>
+    <string name="detect_location">Определить моё местоположение</string>
+    <string name="results_title">Результаты</string>
+    <string name="search_nothing">Ничего не найдено</string>
+    <string name="search_failed">Нет связи. Проверьте интернет и попробуйте ещё раз.</string>
+    <string name="search_tip">Нажмите на место, чтобы посмотреть погоду, или на закладку справа, чтобы сохранить его в список. Искать можно на русском, английском и литовском.</string>
+    <string name="cd_bookmark_add">Добавить %1$s в закладки</string>
+    <string name="cd_bookmark_remove">Убрать %1$s из закладок</string>
     <string-array name="compass_points">
         <item>С</item>
         <item>ССВ</item>

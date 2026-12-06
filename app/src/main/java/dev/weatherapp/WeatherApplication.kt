@@ -3,6 +3,7 @@ package dev.weatherapp
 import android.app.Application
 import android.content.Context
 import androidx.datastore.preferences.preferencesDataStore
+import dev.weatherapp.core.location.LocationProvider
 import dev.weatherapp.data.WeatherRepository
 import dev.weatherapp.data.local.ForecastCache
 import dev.weatherapp.data.local.PlacesStore
@@ -20,6 +21,7 @@ class AppContainer(context: Context) {
 
     val weather = WeatherRepository(client, cache)
     val places = PlacesStore(context.settingsStore)
+    val location = LocationProvider(context)
 }
 
 class WeatherApplication : Application() {

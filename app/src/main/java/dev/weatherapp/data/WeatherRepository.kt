@@ -1,5 +1,6 @@
 package dev.weatherapp.data
 
+import dev.weatherapp.core.location.Geo
 import dev.weatherapp.core.model.Forecast
 import dev.weatherapp.core.model.Place
 import dev.weatherapp.data.local.CachedForecast
@@ -56,8 +57,23 @@ class WeatherRepository(
     /** The last saved forecast for [place], whatever its age; no network. For an instant first screen. */
     suspend fun cached(place: Place): Forecast? = cache.read(place.id)?.toForecast(place)
 
+    /**
+     * Search results in Open-Meteo's order. Entries that would read the same in the list
+     * (a city and its municipality: same name, region and country) are shown once.
+     */
     suspend fun search(query: String, uiLanguage: String): List<Place> =
-        client.search(query, uiLanguage).map(ForecastMapper::toPlace)
+        client.search(query, uiLanguage).map(ForecastMapper::toPlace).distinctBy { Triple(it.name, it.region, it.country) }
+
+    /**
+     * The town or city called [name] near ([lat], [lon]), named in [language]: the largest
+     * populated place within [radiusKm], so "Vilnius" does not become Vilnius airport.
+     */
+    suspend fun townNear(name: String, lat: Double, lon: Double, language: String, radiusKm: Double = 30.0): Place? =
+        client.search(name, language, count = 20)
+            .filter { it.featureCode?.startsWith("PPL") == true }
+            .filter { Geo.distanceKm(it.latitude, it.longitude, lat, lon) <= radiusKm }
+            .maxByOrNull { it.population ?: 0 }
+            ?.let(ForecastMapper::toPlace)
 
     private fun age(c: CachedForecast): Duration = Duration.between(Instant.ofEpochMilli(c.fetchedAtEpochMs), now())
 
