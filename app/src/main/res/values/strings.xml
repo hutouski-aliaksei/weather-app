@@ -227,6 +227,8 @@
     <string name="widget_cfg_opacity">Widget background</string>
     <string name="widget_cfg_opacity_hint">Below 45% the text turns white with a shadow so it reads on any wallpaper.</string>
     <string name="widget_cfg_opacity_glass">0% is nearly clear glass, 100% dense frosted glass.</string>
+    <string name="a11y_hour">%1$s: %2$s, chance of precipitation %3$d%%</string>
+    <string name="a11y_day">%1$s, %2$s: %3$s, from %4$s to %5$s, chance of precipitation %6$d%%</string>
     <string-array name="compass_points">
         <item>N</item>
         <item>NNE</item>

@@ -227,6 +227,8 @@
     <string name="widget_cfg_opacity">Фон виджета</string>
     <string name="widget_cfg_opacity_hint">Ниже 45% текст становится белым с тенью, чтобы читаться на любых обоях.</string>
     <string name="widget_cfg_opacity_glass">0% — почти прозрачное стекло, 100% — плотное матовое.</string>
+    <string name="a11y_hour">%1$s: %2$s, вероятность осадков %3$d%%</string>
+    <string name="a11y_day">%1$s, %2$s: %3$s, от %4$s до %5$s, вероятность осадков %6$d%%</string>
     <string-array name="compass_points">
         <item>С</item>
         <item>ССВ</item>

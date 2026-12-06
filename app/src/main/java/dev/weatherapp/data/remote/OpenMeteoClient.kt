@@ -53,7 +53,7 @@ class OpenMeteoClient(engine: HttpClientEngine = OkHttp.create(), userAgent: Str
      * (checked in stage 1), so the language follows the query, not only the UI.
      */
     suspend fun search(query: String, uiLanguage: String, count: Int = 10): List<GeoResultDto> {
-        val language = if (query.any { it in 'Ѐ'..'ӿ' }) "ru" else uiLanguage
+        val language = searchLanguage(query, uiLanguage)
         return http.get("https://geocoding-api.open-meteo.com/v1/search") {
             parameter("name", query.trim())
             parameter("count", count)
@@ -61,6 +61,17 @@ class OpenMeteoClient(engine: HttpClientEngine = OkHttp.create(), userAgent: Str
             parameter("format", "json")
         }.checked().body<GeocodingDto>().results
     }
+
+    /** Open-Meteo matches a Cyrillic query only when asked for Russian names. */
+    fun searchLanguage(query: String, uiLanguage: String) = if (query.any { it in 'Ѐ'..'ӿ' }) "ru" else uiLanguage
+
+    /** One geocoding entry by its id, with names in [language]. */
+    suspend fun place(id: Long, language: String): GeoResultDto =
+        http.get("https://geocoding-api.open-meteo.com/v1/get") {
+            parameter("id", id)
+            parameter("language", language)
+            parameter("format", "json")
+        }.checked().body()
 
     private fun io.ktor.client.request.HttpRequestBuilder.coords(lat: Double, lon: Double) {
         parameter("latitude", "%.4f".format(java.util.Locale.ROOT, lat))

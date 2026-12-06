@@ -42,6 +42,9 @@ class PlacesStore(private val store: DataStore<Preferences>) {
 
     suspend fun remove(placeId: String) = update { list -> list.filterNot { it.id == placeId } }
 
+    /** Updates a saved place in place (e.g. its name in a new UI language). */
+    suspend fun replace(place: Place) = update { list -> list.map { if (it.id == place.id) place.copy(isCurrentLocation = false) else it } }
+
     suspend fun move(from: Int, to: Int) = update { list ->
         if (from !in list.indices || to !in list.indices) list
         else list.toMutableList().apply { add(to, removeAt(from)) }

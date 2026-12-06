@@ -98,6 +98,29 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         refreshLocation(force = true)
     }
 
+    /**
+     * The UI language is known (first start) or changed: rename bookmarks and "my location".
+     * The view model survives the activity restart a language change causes, so the screen calls this.
+     */
+    fun onLanguage(language: String) {
+        localizeBookmarks()
+        val current = (_state.value.current as? CurrentLocation.Ready)?.place
+        if (current != null && current.language != language) refreshLocation(force = true)
+    }
+
+    /** Bookmarks keep the names of the language they were added in; rename them after a language change. */
+    private var localizing: Job? = null
+
+    private fun localizeBookmarks() {
+        if (localizing?.isActive == true) return
+        localizing = viewModelScope.launch {
+        val lang = locale().language
+        store.places.first().filter { it.language != lang }.forEach { place ->
+            runCatching { weather.localize(place, lang) }.getOrNull()?.let { store.replace(it) }
+        }
+        }
+    }
+
     private data class Stored(val places: List<Place>, val useLocation: Boolean, val last: Place?, val asked: Boolean)
 
     private fun AppUiState.rebuilt(): AppUiState {

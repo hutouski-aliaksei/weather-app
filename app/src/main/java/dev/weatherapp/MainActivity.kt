@@ -12,6 +12,13 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,8 +40,10 @@ import android.graphics.Color
 import androidx.activity.SystemBarStyle
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalConfiguration
 
-private enum class Screen { HOME, LOCATIONS, SEARCH, RADAR, SETTINGS, ABOUT }
+/** [depth]: how far from the main screen, for the direction of the transition. */
+private enum class Screen(val depth: Int) { HOME(0), LOCATIONS(1), SEARCH(2), RADAR(1), SETTINGS(1), ABOUT(2) }
 
 class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
@@ -76,6 +85,8 @@ class MainActivity : ComponentActivity() {
             }
             WeatherTheme(dark = dark) { CompositionLocalProvider(LocalUnits provides settings.units) {
                 val state by vm.state.collectAsStateWithLifecycle()
+                val language = LocalConfiguration.current.locales[0].language
+                LaunchedEffect(language) { vm.onLanguage(language) }
                 var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
                 // Opened from a widget: always land on the main screen.
                 LaunchedEffect(widgetOpened) { if (widgetOpened) { screen = Screen.HOME; widgetOpened = false } }
@@ -105,39 +116,51 @@ class MainActivity : ComponentActivity() {
                         else -> Screen.HOME
                     }
                 }
-                when (screen) {
-                    Screen.HOME -> HomeScreen(
-                        vm = vm,
-                        onLocations = { screen = Screen.LOCATIONS },
-                        onSearch = { searchFrom = Screen.HOME; screen = Screen.SEARCH },
-                        onRadar = { screen = Screen.RADAR },
-                        onSettings = { screen = Screen.SETTINGS },
-                        requestLocation = requestLocation,
-                    )
-                    Screen.SETTINGS -> SettingsScreen(onBack = { screen = Screen.HOME }, onAbout = { screen = Screen.ABOUT })
-                    Screen.ABOUT -> AboutScreen(onBack = { screen = Screen.SETTINGS })
-                    Screen.RADAR -> RadarScreen(
-                        center = state.pages.getOrNull(state.selected)?.place,
-                        myLocation = (state.current as? CurrentLocation.Ready)?.place,
-                        onBack = { screen = Screen.HOME },
-                    )
-                    Screen.LOCATIONS -> LocationsScreen(
-                        vm = vm,
-                        onBack = { screen = Screen.HOME },
-                        onSearch = { searchFrom = Screen.LOCATIONS; screen = Screen.SEARCH },
-                        onOpen = { screen = Screen.HOME },
-                        requestLocation = requestLocation,
-                    )
-                    Screen.SEARCH -> SearchScreen(
-                        vm = vm,
-                        onBack = { screen = searchFrom },
-                        onOpened = { screen = Screen.HOME },
-                        onUseLocation = {
-                            vm.setUseLocation(true)
-                            if (state.current == CurrentLocation.NoPermission || state.current == CurrentLocation.Disabled) requestLocation()
-                            screen = Screen.HOME
-                        },
-                    )
+                // Deeper screens slide in from the right; going back slides the other way.
+                AnimatedContent(
+                    targetState = screen,
+                    transitionSpec = {
+                        val forward = targetState.depth > initialState.depth
+                        val dir = if (forward) 1 else -1
+                        (slideInHorizontally(tween(260)) { it * dir / 4 } + fadeIn(tween(260)))
+                            .togetherWith(slideOutHorizontally(tween(220)) { -it * dir / 4 } + fadeOut(tween(180)))
+                    },
+                    label = "screen",
+                ) { target ->
+                when (target) {
+                        Screen.HOME -> HomeScreen(
+                            vm = vm,
+                            onLocations = { screen = Screen.LOCATIONS },
+                            onSearch = { searchFrom = Screen.HOME; screen = Screen.SEARCH },
+                            onRadar = { screen = Screen.RADAR },
+                            onSettings = { screen = Screen.SETTINGS },
+                            requestLocation = requestLocation,
+                        )
+                        Screen.SETTINGS -> SettingsScreen(onBack = { screen = Screen.HOME }, onAbout = { screen = Screen.ABOUT })
+                        Screen.ABOUT -> AboutScreen(onBack = { screen = Screen.SETTINGS })
+                        Screen.RADAR -> RadarScreen(
+                            center = state.pages.getOrNull(state.selected)?.place,
+                            myLocation = (state.current as? CurrentLocation.Ready)?.place,
+                            onBack = { screen = Screen.HOME },
+                        )
+                        Screen.LOCATIONS -> LocationsScreen(
+                            vm = vm,
+                            onBack = { screen = Screen.HOME },
+                            onSearch = { searchFrom = Screen.LOCATIONS; screen = Screen.SEARCH },
+                            onOpen = { screen = Screen.HOME },
+                            requestLocation = requestLocation,
+                        )
+                        Screen.SEARCH -> SearchScreen(
+                            vm = vm,
+                            onBack = { screen = searchFrom },
+                            onOpened = { screen = Screen.HOME },
+                            onUseLocation = {
+                                vm.setUseLocation(true)
+                                if (state.current == CurrentLocation.NoPermission || state.current == CurrentLocation.Disabled) requestLocation()
+                                screen = Screen.HOME
+                            },
+                        )
+                }
                 }
             } }
         }

@@ -61,8 +61,23 @@ class WeatherRepository(
      * Search results in Open-Meteo's order. Entries that would read the same in the list
      * (a city and its municipality: same name, region and country) are shown once.
      */
-    suspend fun search(query: String, uiLanguage: String): List<Place> =
-        client.search(query, uiLanguage).map(ForecastMapper::toPlace).distinctBy { Triple(it.name, it.region, it.country) }
+    suspend fun search(query: String, uiLanguage: String): List<Place> {
+        val language = client.searchLanguage(query, uiLanguage)
+        return client.search(query, uiLanguage).map { ForecastMapper.toPlace(it).copy(language = language) }
+            .distinctBy { Triple(it.name, it.region, it.country) }
+    }
+
+    /**
+     * [place] with its names in [language] (a bookmark saved under another UI language).
+     * Search results carry their Open-Meteo id ("geo:<id>"), so they are looked up directly.
+     */
+    suspend fun localize(place: Place, language: String): Place {
+        val id = place.id.removePrefix("geo:").toLongOrNull()
+        val found = if (place.id.startsWith("geo:") && id != null) ForecastMapper.toPlace(client.place(id, language))
+        else townNear(place.name, place.latitude, place.longitude, language)
+        return found?.let { place.copy(name = it.name, region = it.region, country = it.country, language = language) }
+            ?: place.copy(language = language)
+    }
 
     /**
      * The town or city called [name] near ([lat], [lon]), named in [language]: the largest

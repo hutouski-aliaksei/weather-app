@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#2F6FD6</color>
+    <!-- Window and splash background: the app's light / dark page colour, so starting never flashes white. -->
+    <color name="window_background">#FFF1F2EF</color>
 </resources>

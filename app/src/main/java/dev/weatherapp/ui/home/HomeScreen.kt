@@ -45,7 +45,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsTopHeight
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -73,6 +75,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -455,7 +458,10 @@ private fun HourlyCard(f: Forecast) {
         LazyRow(contentPadding = PaddingValues(horizontal = 8.dp)) {
             items(f.hourly.take(24).withIndex().toList(), key = { it.value.time.toString() }) { (i, h) ->
                 val p = h.precipitationProbabilityPct
-                Column(Modifier.width(44.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                val label = if (i == 0) now else h.time.format(hourFmt)
+                val spoken = stringResource(R.string.a11y_hour, label, temp(h.temperatureC), p)
+                // One phrase per hour for screen readers; at large font sizes the column widens instead of clipping.
+                Column(Modifier.widthIn(min = 44.dp).padding(horizontal = 2.dp).clearAndSetSemantics { contentDescription = spoken }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(temp(h.temperatureC), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = wc.ink)
                     Box(Modifier.size(width = 14.dp, height = 56.dp).clip(RoundedCornerShape(7.dp)).background(wc.track), contentAlignment = Alignment.BottomCenter) {
                         // Tiny chances would draw a sliver cut by the rounded track; show at least a round dot.
@@ -463,7 +469,7 @@ private fun HourlyCard(f: Forecast) {
                     }
                     // No fixed height: Onest has taller line metrics than the system font and would be clipped.
                     Text(if (p >= 20) "$p%" else "", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = wc.accentInk)
-                    Text(if (i == 0) now else h.time.format(hourFmt), fontSize = 12.sp, color = if (i == 0) wc.ink2 else wc.mute, fontWeight = if (i == 0) FontWeight.SemiBold else null)
+                    Text(label, fontSize = 12.sp, color = if (i == 0) wc.ink2 else wc.mute, fontWeight = if (i == 0) FontWeight.SemiBold else null)
                 }
             }
         }
@@ -485,10 +491,17 @@ private fun DailyCard(f: Forecast) {
         SectionTitle(R.string.daily_title, Modifier.padding(bottom = 6.dp))
         days.forEach { d ->
             Box(Modifier.fillMaxWidth().height(1.dp).background(wc.line))
-            Row(Modifier.fillMaxWidth().height(46.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            val name = if (d.date == today) stringResource(R.string.daily_today)
+            else d.date.dayOfWeek.getDisplayName(TextStyle.SHORT_STANDALONE, loc).trimEnd('.').replaceFirstChar { it.titlecase(loc) }
+            val spoken = stringResource(
+                R.string.a11y_day, name, d.date.format(DateTimeFormatter.ofPattern("d MMMM", loc)),
+                stringResource(d.condition.labelRes()), temp(d.minC), temp(d.maxC), d.precipitationProbabilityPct,
+            )
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 46.dp).clearAndSetSemantics { contentDescription = spoken },
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
                 Column(Modifier.width(70.dp)) {
-                    val name = if (d.date == today) stringResource(R.string.daily_today)
-                    else d.date.dayOfWeek.getDisplayName(TextStyle.SHORT_STANDALONE, loc).trimEnd('.').replaceFirstChar { it.titlecase(loc) }
                     Text(name, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, lineHeight = 17.sp, color = wc.ink, maxLines = 1)
                     Text(d.date.format(dateFmt).trimEnd('.'), fontSize = 11.sp, color = wc.mute, maxLines = 1)
                 }
@@ -544,7 +557,7 @@ private fun DetailTiles(f: Forecast) {
             if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(wc.line))
             Row(Modifier.fillMaxWidth()) {
                 row.forEach { t ->
-                    Column(Modifier.weight(1f).padding(vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Column(Modifier.weight(1f).padding(vertical = 14.dp).semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(stringResource(t.key), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = wc.ink2)
                         // "775 мм рт. ст.": the number large, the unit smaller so long units fit half the width.
                         val number = t.value.substringBefore(' ')
