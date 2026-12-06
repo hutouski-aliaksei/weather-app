@@ -44,6 +44,9 @@ android {
     androidResources {
         // Builds locales_config.xml from values-* folders -> per-app language in system settings.
         generateLocaleConfig = true
+        // Only our languages. Libraries ship many more (e.g. Lithuanian); with them in the APK a phone set to
+        // "Lietuvių, Русский" picked lt, found none of our strings and fell back to English instead of Russian.
+        localeFilters += listOf("en", "ru", "be")
     }
 
     buildFeatures {

@@ -48,22 +48,26 @@ class OpenMeteoClient(engine: HttpClientEngine = OkHttp.create(), userAgent: Str
             parameter("current", AIR)
         }.checked().body()
 
-    /**
-     * Searches places by name. A Cyrillic query is only matched with `language=ru`
-     * (checked in stage 1), so the language follows the query, not only the UI.
-     */
-    suspend fun search(query: String, uiLanguage: String, count: Int = 10): List<GeoResultDto> {
-        val language = searchLanguage(query, uiLanguage)
-        return http.get("https://geocoding-api.open-meteo.com/v1/search") {
+    /** Searches places by name; names come back in [language]. See [searchLanguages] for which to ask. */
+    suspend fun search(query: String, language: String, count: Int = 10): List<GeoResultDto> =
+        http.get("https://geocoding-api.open-meteo.com/v1/search") {
             parameter("name", query.trim())
             parameter("count", count)
             parameter("language", language)
             parameter("format", "json")
         }.checked().body<GeocodingDto>().results
-    }
 
-    /** Open-Meteo matches a Cyrillic query only when asked for Russian names. */
-    fun searchLanguage(query: String, uiLanguage: String) = if (query.any { it in 'Ѐ'..'ӿ' }) "ru" else uiLanguage
+    /**
+     * Languages to search in, in order, until one finds something. Open-Meteo matches a Cyrillic
+     * query only against names in the language asked for: «Вильнюс» with `ru`, «Магілёў» with `be`
+     * (checked in stages 1 and 4). Belarusian UI tries Belarusian first, then Russian (people often
+     * type the Russian name); any other UI the other way round. Latin script: the UI language.
+     */
+    fun searchLanguages(query: String, uiLanguage: String): List<String> = when {
+        query.none { it in 'Ѐ'..'ӿ' } -> listOf(uiLanguage)
+        uiLanguage == "be" -> listOf("be", "ru")
+        else -> listOf("ru", "be")
+    }
 
     /** One geocoding entry by its id, with names in [language]. */
     suspend fun place(id: Long, language: String): GeoResultDto =

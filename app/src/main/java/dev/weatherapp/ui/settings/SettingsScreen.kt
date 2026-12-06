@@ -82,7 +82,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
 }
 
 /** UI language choices; empty tag = follow the system. Android stores the per-app language itself. */
-enum class Language(val tag: String) { SYSTEM(""), RU("ru"), EN("en") }
+enum class Language(val tag: String) { SYSTEM(""), RU("ru"), BE("be"), EN("en") }
 
 private const val BACK = "M15 5l-7 7 7 7"
 private const val CHEVRON = "M9 5l7 7-7 7"
@@ -146,7 +146,7 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, vm: SettingsViewMode
                     stringResource(when (it) { ThemeMode.SYSTEM -> R.string.settings_theme_system; ThemeMode.LIGHT -> R.string.settings_theme_light; ThemeMode.DARK -> R.string.settings_theme_dark })
                 }) { v -> vm.update { it.copy(theme = v) } }
                 Choice(R.string.settings_language, Language.entries, language, label = {
-                    when (it) { Language.SYSTEM -> stringResource(R.string.settings_language_system); Language.RU -> "Русский"; Language.EN -> "English" }
+                    when (it) { Language.SYSTEM -> stringResource(R.string.settings_language_system); Language.RU -> "Русский"; Language.BE -> "Беларуская"; Language.EN -> "English" }
                 }, last = true) { v ->
                     // Android restarts the activity in the new language.
                     localeManager.applicationLocales = if (v == Language.SYSTEM) LocaleList.getEmptyLocaleList() else LocaleList.forLanguageTags(v.tag)

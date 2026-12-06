@@ -149,7 +149,7 @@
     <string name="results_title">Результаты</string>
     <string name="search_nothing">Ничего не найдено</string>
     <string name="search_failed">Нет связи. Проверьте интернет и попробуйте ещё раз.</string>
-    <string name="search_tip">Нажмите на место, чтобы посмотреть погоду, или на закладку справа, чтобы сохранить его в список. Искать можно на русском, английском и литовском.</string>
+    <string name="search_tip">Нажмите на место, чтобы посмотреть погоду, или на закладку справа, чтобы сохранить его в список. Искать можно на русском, белорусском, английском и литовском.</string>
     <string name="cd_bookmark_add">Добавить %1$s в закладки</string>
     <string name="cd_bookmark_remove">Убрать %1$s из закладок</string>
     <string name="cd_to_my_location">К моему местоположению</string>

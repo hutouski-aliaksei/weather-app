@@ -149,7 +149,7 @@
     <string name="results_title">Results</string>
     <string name="search_nothing">Nothing found</string>
     <string name="search_failed">No connection. Check the internet and try again.</string>
-    <string name="search_tip">Tap a place to see its weather, or the bookmark on the right to save it. You can search in Russian, English and Lithuanian.</string>
+    <string name="search_tip">Tap a place to see its weather, or the bookmark on the right to save it. You can search in Russian, Belarusian, English and Lithuanian.</string>
     <string name="cd_bookmark_add">Add %1$s to bookmarks</string>
     <string name="cd_bookmark_remove">Remove %1$s from bookmarks</string>
     <string name="cd_to_my_location">Go to my location</string>

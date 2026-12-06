@@ -99,4 +99,28 @@ class WeatherRepositoryTest {
         val found = WeatherRepository(OpenMeteoClient(engine), ForecastCache(tmp.root), now = { now }).search("Каунас", "ru")
         assertEquals(listOf("geo:1", "geo:3"), found.map { it.id })
     }
+
+    @Test
+    fun `Belarusian UI searches in Belarusian first, then in Russian`() = runTest {
+        val asked = mutableListOf<String?>()
+        val engine = MockEngine { request ->
+            val lang = request.url.parameters["language"]
+            asked += lang
+            // Like Open-Meteo: the Russian name is only matched in Russian.
+            val body = if (lang == "ru") """{"results":[{"id":1,"name":"Вильнюс","latitude":54.69,"longitude":25.28,"country":"Литва","admin1":"Вильнюсский уезд","feature_code":"PPLC"}]}""" else "{}"
+            respond(body, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json"))
+        }
+        val found = WeatherRepository(OpenMeteoClient(engine), ForecastCache(tmp.root), now = { now }).search("Вильнюс", "be")
+        assertEquals(listOf("be", "ru"), asked)
+        assertEquals("ru", found.single().language) // re-localized to Belarusian later, like a bookmark
+    }
+
+    @Test
+    fun `search languages follow the script and the UI`() {
+        val client = OpenMeteoClient(engine)
+        assertEquals(listOf("be", "ru"), client.searchLanguages("Магілёў", "be"))
+        assertEquals(listOf("ru", "be"), client.searchLanguages("Магілёў", "ru"))
+        assertEquals(listOf("ru", "be"), client.searchLanguages("Каунас", "en"))
+        assertEquals(listOf("be"), client.searchLanguages("Kaunas", "be"))
+    }
 }

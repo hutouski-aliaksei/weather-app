@@ -62,9 +62,12 @@ class WeatherRepository(
      * (a city and its municipality: same name, region and country) are shown once.
      */
     suspend fun search(query: String, uiLanguage: String): List<Place> {
-        val language = client.searchLanguage(query, uiLanguage)
-        return client.search(query, uiLanguage).map { ForecastMapper.toPlace(it).copy(language = language) }
-            .distinctBy { Triple(it.name, it.region, it.country) }
+        for (language in client.searchLanguages(query, uiLanguage)) {
+            val found = client.search(query, language)
+            if (found.isNotEmpty()) return found.map { ForecastMapper.toPlace(it).copy(language = language) }
+                .distinctBy { Triple(it.name, it.region, it.country) }
+        }
+        return emptyList()
     }
 
     /**
@@ -84,7 +87,7 @@ class WeatherRepository(
      * populated place within [radiusKm], so "Vilnius" does not become Vilnius airport.
      */
     suspend fun townNear(name: String, lat: Double, lon: Double, language: String, radiusKm: Double = 30.0): Place? =
-        client.search(name, language, count = 20)
+        client.search(name, client.searchLanguages(name, language).first(), count = 20)
             .filter { it.featureCode?.startsWith("PPL") == true }
             .filter { Geo.distanceKm(it.latitude, it.longitude, lat, lon) <= radiusKm }
             .maxByOrNull { it.population ?: 0 }
