@@ -1,0 +1,2713 @@
+{
+ "warnings": [
+  {
+   "alert": {
+    "identifier": "2.49.0.0.440.0.LT.261201155826__001",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Pietryčių Baltija, Kuršių marios",
+        "geocode": [
+         {
+          "value": "LT801",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-01T15:58:26+02:00",
+      "event": "Vėjas (Jūra)",
+      "expires": "2026-12-01T15:58:23+02:00",
+      "language": "lt-LT",
+      "onset": "2026-11-30T15:29:57+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lietuvos hidrometeologijos tarnyba prie Aplinkos ministerijos",
+      "severity": "Minor",
+      "urgency": "Past"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "South Eastern Baltic, Curonian Lagoon",
+        "geocode": [
+         {
+          "value": "LT801",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-01T15:58:26+02:00",
+      "event": "Minor Wind Warning",
+      "expires": "2026-12-01T15:58:23+02:00",
+      "language": "en-GB",
+      "onset": "2026-11-30T15:29:57+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lithuanian Hydrometeorological Service under the Ministry of Environment",
+      "severity": "Minor",
+      "urgency": "Past"
+     }
+    ],
+    "msgType": "Update",
+    "references": "LHMS,2.49.0.0.440.0.LT.261130152958__000,2026-11-30T15:29:58+02:00",
+    "scope": "Public",
+    "sender": "LHMS",
+    "sent": "2026-12-01T15:58:26+02:00",
+    "status": "Actual"
+   },
+   "uuid": "89a031dd-b8c5-4a4d-9706-8b5ed92204e5"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.440.0.LT.261202121546__000",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Pietryčių Baltija, Kuršių marios",
+        "geocode": [
+         {
+          "value": "LT801",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Vakarų vėjo gūsiai 15 m/s.",
+      "effective": "2026-12-02T12:15:46+02:00",
+      "event": "Smarkus vėjas",
+      "expires": "2026-12-03T19:59:59+02:00",
+      "headline": "Smarkus vėjas: Pietryčių Baltija, Kuršių marios",
+      "instruction": "Uoste ribojama laivų krova.",
+      "language": "lt-LT",
+      "onset": "2026-12-02T12:15:44+02:00",
+      "parameter": [
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "senderName": "Lietuvos hidrometeologijos tarnyba prie Aplinkos ministerijos",
+      "severity": "Moderate",
+      "urgency": "Immediate"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "South Eastern Baltic, Curonian Lagoon",
+        "geocode": [
+         {
+          "value": "LT801",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Wind west gusts near gale to 15 m/s.",
+      "effective": "2026-12-02T12:15:46+02:00",
+      "event": "Dangerous wind",
+      "expires": "2026-12-03T19:59:59+02:00",
+      "headline": "Dangerous wind alert for South Eastern Baltic, Curonian Lagoon",
+      "instruction": "Ship loading may be restricted in the sea port.",
+      "language": "en-GB",
+      "onset": "2026-12-02T12:15:44+02:00",
+      "parameter": [
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "senderName": "Lithuanian Hydrometeorological Service under the Ministry of Environment",
+      "severity": "Moderate",
+      "urgency": "Immediate"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "LHMS",
+    "sent": "2026-12-02T12:15:46+02:00",
+    "status": "Actual"
+   },
+   "uuid": "b97488d1-5d21-447c-883a-177516ec99d5"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.440.0.LT.261202121546__001",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Pietryčių Baltija, Kuršių marios",
+        "geocode": [
+         {
+          "value": "LT801",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-02T12:15:46+02:00",
+      "event": "Vėjas (Jūra)",
+      "expires": "2026-12-02T12:15:43+02:00",
+      "language": "lt-LT",
+      "onset": "2026-12-01T15:58:24+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lietuvos hidrometeologijos tarnyba prie Aplinkos ministerijos",
+      "severity": "Minor",
+      "urgency": "Past"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "South Eastern Baltic, Curonian Lagoon",
+        "geocode": [
+         {
+          "value": "LT801",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-02T12:15:46+02:00",
+      "event": "Minor Wind Warning",
+      "expires": "2026-12-02T12:15:43+02:00",
+      "language": "en-GB",
+      "onset": "2026-12-01T15:58:24+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lithuanian Hydrometeorological Service under the Ministry of Environment",
+      "severity": "Minor",
+      "urgency": "Past"
+     }
+    ],
+    "msgType": "Update",
+    "references": "LHMS,2.49.0.0.440.0.LT.261201155826__000,2026-12-01T15:58:26+02:00",
+    "scope": "Public",
+    "sender": "LHMS",
+    "sent": "2026-12-02T12:15:46+02:00",
+    "status": "Actual"
+   },
+   "uuid": "e2453bcf-f5e3-4e1a-b7ae-b490220ac02f"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.440.0.LT.261202125937_02_001",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Alytaus apskritis",
+        "geocode": [
+         {
+          "value": "LT001",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Kauno apskritis",
+        "geocode": [
+         {
+          "value": "LT002",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Marijampolės apskritis",
+        "geocode": [
+         {
+          "value": "LT004",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Panevėžio apskritis",
+        "geocode": [
+         {
+          "value": "LT005",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-02T12:59:37+02:00",
+      "event": "Apledėjimas",
+      "expires": "2026-12-02T12:59:36+02:00",
+      "language": "lt-LT",
+      "onset": "2026-12-02T12:59:36+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "2; snow-ice",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lietuvos hidrometeologijos tarnyba prie Aplinkos ministerijos",
+      "severity": "Minor",
+      "urgency": "Past"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Alytus county",
+        "geocode": [
+         {
+          "value": "LT001",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Kaunas county",
+        "geocode": [
+         {
+          "value": "LT002",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Marijampolė county",
+        "geocode": [
+         {
+          "value": "LT004",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Panevėžys county",
+        "geocode": [
+         {
+          "value": "LT005",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-02T12:59:37+02:00",
+      "event": "Minor Snow/Ice Warning",
+      "expires": "2026-12-02T12:59:36+02:00",
+      "language": "en-GB",
+      "onset": "2026-12-02T12:59:36+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "2; snow-ice",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lithuanian Hydrometeorological Service under the Ministry of Environment",
+      "severity": "Minor",
+      "urgency": "Past"
+     }
+    ],
+    "msgType": "Update",
+    "references": "LHMS,2.49.0.0.440.0.LT.261201131950_02_000,2026-12-01T13:19:50+02:00",
+    "scope": "Public",
+    "sender": "LHMS",
+    "sent": "2026-12-02T12:59:37+02:00",
+    "status": "Actual"
+   },
+   "uuid": "dae39038-de8d-4473-85ca-a3696606f1e0"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.440.0.LT.261202125937_02_000",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Alytaus apskritis",
+        "geocode": [
+         {
+          "value": "LT001",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Kauno apskritis",
+        "geocode": [
+         {
+          "value": "LT002",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Marijampolės apskritis",
+        "geocode": [
+         {
+          "value": "LT004",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Panevėžio apskritis",
+        "geocode": [
+         {
+          "value": "LT005",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Utenos apskritis",
+        "geocode": [
+         {
+          "value": "LT009",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Vilniaus apskritis",
+        "geocode": [
+         {
+          "value": "LT010",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Šiaulių apskritis",
+        "geocode": [
+         {
+          "value": "LT006",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Daug kur lijundra, plikledis.",
+      "effective": "2026-12-02T12:59:37+02:00",
+      "event": "Lijundra",
+      "expires": "2026-12-03T19:59:59+02:00",
+      "headline": "Lijundra: Alytaus apskritis, Kauno apskritis, Marijampolės apskritis, Panevėžio apskritis, Utenos apskritis, Vilniaus apskritis, Šiaulių apskritis",
+      "instruction": "Būkite ypač atsargūs vairuodami automobilį ar vaikščiodami lauke. Nuvalykite ir pabarstykite smėliu prie namų esančius laiptus ir takus.",
+      "language": "lt-LT",
+      "onset": "2026-12-03T02:00:00+02:00",
+      "parameter": [
+       {
+        "value": "2; snow-ice",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "senderName": "Lietuvos hidrometeologijos tarnyba prie Aplinkos ministerijos",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Alytus county",
+        "geocode": [
+         {
+          "value": "LT001",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Kaunas county",
+        "geocode": [
+         {
+          "value": "LT002",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Marijampolė county",
+        "geocode": [
+         {
+          "value": "LT004",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Panevėžys county",
+        "geocode": [
+         {
+          "value": "LT005",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Utena county",
+        "geocode": [
+         {
+          "value": "LT009",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Vilnius county",
+        "geocode": [
+         {
+          "value": "LT010",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Šiauliai county",
+        "geocode": [
+         {
+          "value": "LT006",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "In many places freezing rain, slippery roads",
+      "effective": "2026-12-02T12:59:37+02:00",
+      "event": "Dangerous freezing rain/drizzle",
+      "expires": "2026-12-03T19:59:59+02:00",
+      "headline": "Dangerous freezing rain/drizzle alert for Alytus county, Kaunas county, Marijampolė county, Panevėžys county, Utena county, Vilnius county, Šiauliai county",
+      "instruction": "Be extra careful when driving or walking outside. Clean and sprinkle sand on the steps and paths near the house.",
+      "language": "en-GB",
+      "onset": "2026-12-03T02:00:00+02:00",
+      "parameter": [
+       {
+        "value": "2; snow-ice",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "senderName": "Lithuanian Hydrometeorological Service under the Ministry of Environment",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "LHMS",
+    "sent": "2026-12-02T12:59:37+02:00",
+    "status": "Actual"
+   },
+   "uuid": "54f10f40-6180-4fca-93b5-7b4e79b40f3e"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.440.0.LT.261202125937_02_002",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Tauragės apskritis",
+        "geocode": [
+         {
+          "value": "LT007",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Telšių apskritis",
+        "geocode": [
+         {
+          "value": "LT008",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Šiaulių apskritis",
+        "geocode": [
+         {
+          "value": "LT006",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-02T12:59:37+02:00",
+      "event": "Apledėjimas",
+      "expires": "2026-12-02T12:59:36+02:00",
+      "language": "lt-LT",
+      "onset": "2026-12-02T12:59:36+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "2; snow-ice",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lietuvos hidrometeologijos tarnyba prie Aplinkos ministerijos",
+      "severity": "Minor",
+      "urgency": "Past"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Tauragė county",
+        "geocode": [
+         {
+          "value": "LT007",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Telšiai county",
+        "geocode": [
+         {
+          "value": "LT008",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Šiauliai county",
+        "geocode": [
+         {
+          "value": "LT006",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-02T12:59:37+02:00",
+      "event": "Minor Snow/Ice Warning",
+      "expires": "2026-12-02T12:59:36+02:00",
+      "language": "en-GB",
+      "onset": "2026-12-02T12:59:36+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "2; snow-ice",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lithuanian Hydrometeorological Service under the Ministry of Environment",
+      "severity": "Minor",
+      "urgency": "Past"
+     }
+    ],
+    "msgType": "Update",
+    "references": "LHMS,2.49.0.0.440.0.LT.261201131950_02_001,2026-12-01T13:19:50+02:00",
+    "scope": "Public",
+    "sender": "LHMS",
+    "sent": "2026-12-02T12:59:37+02:00",
+    "status": "Actual"
+   },
+   "uuid": "ee204be3-8352-4bbb-9530-cf3f16e2cb60"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.440.0.LT.261202125937_04_000",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Kauno apskritis",
+        "geocode": [
+         {
+          "value": "LT002",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Marijampolės apskritis",
+        "geocode": [
+         {
+          "value": "LT004",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Tauragės apskritis",
+        "geocode": [
+         {
+          "value": "LT007",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Telšių apskritis",
+        "geocode": [
+         {
+          "value": "LT008",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Šiaulių apskritis",
+        "geocode": [
+         {
+          "value": "LT006",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Vietomis rūkas.",
+      "effective": "2026-12-02T12:59:37+02:00",
+      "event": "Rūkas",
+      "expires": "2026-12-03T11:59:59+02:00",
+      "headline": "Rūkas: Kauno apskritis, Marijampolės apskritis, Tauragės apskritis, Telšių apskritis, Šiaulių apskritis",
+      "instruction": "Kelyje būkite atidūs, suprastėjęs matomumas gali apsunkinti vairavimo sąlygas. Pėstieji turėtų dėvėti atšvaitus gerai matomose vietose.",
+      "language": "lt-LT",
+      "onset": "2026-12-03T04:00:00+02:00",
+      "parameter": [
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "senderName": "Lietuvos hidrometeologijos tarnyba prie Aplinkos ministerijos",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Kaunas county",
+        "geocode": [
+         {
+          "value": "LT002",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Marijampolė county",
+        "geocode": [
+         {
+          "value": "LT004",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Tauragė county",
+        "geocode": [
+         {
+          "value": "LT007",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Telšiai county",
+        "geocode": [
+         {
+          "value": "LT008",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Šiauliai county",
+        "geocode": [
+         {
+          "value": "LT006",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "In some places fog.",
+      "effective": "2026-12-02T12:59:37+02:00",
+      "event": "Dangerous fog",
+      "expires": "2026-12-03T11:59:59+02:00",
+      "headline": "Dangerous fog alert for Kaunas county, Marijampolė county, Tauragė county, Telšiai county, Šiauliai county",
+      "instruction": "Be careful on the road, reduced visibility can make driving conditions difficult. Pedestrians should wear reflectors in highly visible areas.",
+      "language": "en-GB",
+      "onset": "2026-12-03T04:00:00+02:00",
+      "parameter": [
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "senderName": "Lithuanian Hydrometeorological Service under the Ministry of Environment",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "LHMS",
+    "sent": "2026-12-02T12:59:37+02:00",
+    "status": "Actual"
+   },
+   "uuid": "9b533e2c-cb6b-40d1-ab35-c074767c2fda"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.440.0.LT.261202125937_02_003",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Utenos apskritis",
+        "geocode": [
+         {
+          "value": "LT009",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Vilniaus apskritis",
+        "geocode": [
+         {
+          "value": "LT010",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-02T12:59:37+02:00",
+      "event": "Apledėjimas",
+      "expires": "2026-12-02T12:59:36+02:00",
+      "language": "lt-LT",
+      "onset": "2026-12-02T12:59:36+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "2; snow-ice",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lietuvos hidrometeologijos tarnyba prie Aplinkos ministerijos",
+      "severity": "Minor",
+      "urgency": "Past"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Utena county",
+        "geocode": [
+         {
+          "value": "LT009",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Vilnius county",
+        "geocode": [
+         {
+          "value": "LT010",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-02T12:59:37+02:00",
+      "event": "Minor Snow/Ice Warning",
+      "expires": "2026-12-02T12:59:36+02:00",
+      "language": "en-GB",
+      "onset": "2026-12-02T12:59:36+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "2; snow-ice",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lithuanian Hydrometeorological Service under the Ministry of Environment",
+      "severity": "Minor",
+      "urgency": "Past"
+     }
+    ],
+    "msgType": "Update",
+    "references": "LHMS,2.49.0.0.440.0.LT.261201131950_02_002,2026-12-01T13:19:50+02:00",
+    "scope": "Public",
+    "sender": "LHMS",
+    "sent": "2026-12-02T12:59:37+02:00",
+    "status": "Actual"
+   },
+   "uuid": "601dc15b-82c7-422a-9017-2e623f87bf3b"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.440.0.LT.261202125937_04_001",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Kauno apskritis",
+        "geocode": [
+         {
+          "value": "LT002",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Marijampolės apskritis",
+        "geocode": [
+         {
+          "value": "LT004",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Tauragės apskritis",
+        "geocode": [
+         {
+          "value": "LT007",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Telšių apskritis",
+        "geocode": [
+         {
+          "value": "LT008",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Šiaulių apskritis",
+        "geocode": [
+         {
+          "value": "LT006",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-02T12:59:37+02:00",
+      "event": "Rūkas",
+      "expires": "2026-12-02T12:59:36+02:00",
+      "language": "lt-LT",
+      "onset": "2026-12-02T12:59:36+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lietuvos hidrometeologijos tarnyba prie Aplinkos ministerijos",
+      "severity": "Minor",
+      "urgency": "Past"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Kaunas county",
+        "geocode": [
+         {
+          "value": "LT002",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Marijampolė county",
+        "geocode": [
+         {
+          "value": "LT004",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Tauragė county",
+        "geocode": [
+         {
+          "value": "LT007",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Telšiai county",
+        "geocode": [
+         {
+          "value": "LT008",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Šiauliai county",
+        "geocode": [
+         {
+          "value": "LT006",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-02T12:59:37+02:00",
+      "event": "Minor Fog Warning",
+      "expires": "2026-12-02T12:59:36+02:00",
+      "language": "en-GB",
+      "onset": "2026-12-02T12:59:36+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lithuanian Hydrometeorological Service under the Ministry of Environment",
+      "severity": "Minor",
+      "urgency": "Past"
+     }
+    ],
+    "msgType": "Update",
+    "references": "LHMS,2.49.0.0.440.0.LT.261201131950_04_000,2026-12-01T13:19:50+02:00",
+    "scope": "Public",
+    "sender": "LHMS",
+    "sent": "2026-12-02T12:59:37+02:00",
+    "status": "Actual"
+   },
+   "uuid": "2cfedd56-408b-4db6-b8e0-15d3ea9a2d66"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.440.0.LT.261203143917_04_000",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Alytaus apskritis",
+        "geocode": [
+         {
+          "value": "LT001",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Kauno apskritis",
+        "geocode": [
+         {
+          "value": "LT002",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Marijampolės apskritis",
+        "geocode": [
+         {
+          "value": "LT004",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Vilniaus apskritis",
+        "geocode": [
+         {
+          "value": "LT010",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Vietomis rūkas.",
+      "effective": "2026-12-03T14:39:17+02:00",
+      "event": "Rūkas",
+      "expires": "2026-12-04T10:59:59+02:00",
+      "headline": "Rūkas: Alytaus apskritis, Kauno apskritis, Marijampolės apskritis, Vilniaus apskritis",
+      "instruction": "Kelyje būkite atidūs, suprastėjęs matomumas gali apsunkinti vairavimo sąlygas. Pėstieji turėtų dėvėti atšvaitus gerai matomose vietose.",
+      "language": "lt-LT",
+      "onset": "2026-12-04T00:30:00+02:00",
+      "parameter": [
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "senderName": "Lietuvos hidrometeologijos tarnyba prie Aplinkos ministerijos",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Alytus county",
+        "geocode": [
+         {
+          "value": "LT001",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Kaunas county",
+        "geocode": [
+         {
+          "value": "LT002",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Marijampolė county",
+        "geocode": [
+         {
+          "value": "LT004",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Vilnius county",
+        "geocode": [
+         {
+          "value": "LT010",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "In some places fog.",
+      "effective": "2026-12-03T14:39:17+02:00",
+      "event": "Dangerous fog",
+      "expires": "2026-12-04T10:59:59+02:00",
+      "headline": "Dangerous fog alert for Alytus county, Kaunas county, Marijampolė county, Vilnius county",
+      "instruction": "Be careful on the road, reduced visibility can make driving conditions difficult. Pedestrians should wear reflectors in highly visible areas.",
+      "language": "en-GB",
+      "onset": "2026-12-04T00:30:00+02:00",
+      "parameter": [
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "senderName": "Lithuanian Hydrometeorological Service under the Ministry of Environment",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "LHMS",
+    "sent": "2026-12-03T14:39:17+02:00",
+    "status": "Actual"
+   },
+   "uuid": "fdb02bc4-25da-4752-a9f1-37e77ba15c12"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.440.0.LT.261205124303_04_004",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Alytaus apskritis",
+        "geocode": [
+         {
+          "value": "LT001",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Kauno apskritis",
+        "geocode": [
+         {
+          "value": "LT002",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Panevėžio apskritis",
+        "geocode": [
+         {
+          "value": "LT005",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Utenos apskritis",
+        "geocode": [
+         {
+          "value": "LT009",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Vilniaus apskritis",
+        "geocode": [
+         {
+          "value": "LT010",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-05T12:43:03+02:00",
+      "event": "Rūkas",
+      "expires": "2026-12-05T12:43:01+02:00",
+      "language": "lt-LT",
+      "onset": "2026-12-04T20:00:00+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lietuvos hidrometeologijos tarnyba prie Aplinkos ministerijos",
+      "severity": "Minor",
+      "urgency": "Past"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Alytus county",
+        "geocode": [
+         {
+          "value": "LT001",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Kaunas county",
+        "geocode": [
+         {
+          "value": "LT002",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Panevėžys county",
+        "geocode": [
+         {
+          "value": "LT005",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Utena county",
+        "geocode": [
+         {
+          "value": "LT009",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Vilnius county",
+        "geocode": [
+         {
+          "value": "LT010",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-05T12:43:03+02:00",
+      "event": "Minor Fog Warning",
+      "expires": "2026-12-05T12:43:01+02:00",
+      "language": "en-GB",
+      "onset": "2026-12-04T20:00:00+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lithuanian Hydrometeorological Service under the Ministry of Environment",
+      "severity": "Minor",
+      "urgency": "Past"
+     }
+    ],
+    "msgType": "Update",
+    "references": "LHMS,2.49.0.0.440.0.LT.261204120725_04_001,2026-12-04T12:07:25+02:00",
+    "scope": "Public",
+    "sender": "LHMS",
+    "sent": "2026-12-05T12:43:03+02:00",
+    "status": "Actual"
+   },
+   "uuid": "c33f55e7-237c-45c8-8e17-968b53d0587b"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.440.0.LT.261205124303_04_003",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Klaipėdos apskritis",
+        "geocode": [
+         {
+          "value": "LT003",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Marijampolės apskritis",
+        "geocode": [
+         {
+          "value": "LT004",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Tauragės apskritis",
+        "geocode": [
+         {
+          "value": "LT007",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Telšių apskritis",
+        "geocode": [
+         {
+          "value": "LT008",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Šiaulių apskritis",
+        "geocode": [
+         {
+          "value": "LT006",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-05T12:43:03+02:00",
+      "event": "Rūkas",
+      "expires": "2026-12-05T12:43:01+02:00",
+      "language": "lt-LT",
+      "onset": "2026-12-04T20:00:00+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lietuvos hidrometeologijos tarnyba prie Aplinkos ministerijos",
+      "severity": "Minor",
+      "urgency": "Past"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Klaipėda county",
+        "geocode": [
+         {
+          "value": "LT003",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Marijampolė county",
+        "geocode": [
+         {
+          "value": "LT004",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Tauragė county",
+        "geocode": [
+         {
+          "value": "LT007",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Telšiai county",
+        "geocode": [
+         {
+          "value": "LT008",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Šiauliai county",
+        "geocode": [
+         {
+          "value": "LT006",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-05T12:43:03+02:00",
+      "event": "Minor Fog Warning",
+      "expires": "2026-12-05T12:43:01+02:00",
+      "language": "en-GB",
+      "onset": "2026-12-04T20:00:00+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lithuanian Hydrometeorological Service under the Ministry of Environment",
+      "severity": "Minor",
+      "urgency": "Past"
+     }
+    ],
+    "msgType": "Update",
+    "references": "LHMS,2.49.0.0.440.0.LT.261204120725_04_000,2026-12-04T12:07:25+02:00",
+    "scope": "Public",
+    "sender": "LHMS",
+    "sent": "2026-12-05T12:43:03+02:00",
+    "status": "Actual"
+   },
+   "uuid": "7c2542ae-2000-47bd-aa10-0bb7bd6a3ed6"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.440.0.LT.261205124730_04_000",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Alytaus apskritis",
+        "geocode": [
+         {
+          "value": "LT001",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Kauno apskritis",
+        "geocode": [
+         {
+          "value": "LT002",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Panevėžio apskritis",
+        "geocode": [
+         {
+          "value": "LT005",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Utenos apskritis",
+        "geocode": [
+         {
+          "value": "LT009",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Vilniaus apskritis",
+        "geocode": [
+         {
+          "value": "LT010",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Vietomis rūkas",
+      "effective": "2026-12-05T12:47:30+02:00",
+      "event": "Rūkas",
+      "expires": "2026-12-06T09:59:59+02:00",
+      "instruction": "Kelyje būkite atidūs, suprastėjęs matomumas gali apsunkinti vairavimo sąlygas. Pėstieji turėtų dėvėti atšvaitus gerai matomose vietose.",
+      "language": "lt-LT",
+      "onset": "2026-12-05T20:00:00+02:00",
+      "parameter": [
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "senderName": "Lietuvos hidrometeologijos tarnyba prie Aplinkos ministerijos",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Alytus county",
+        "geocode": [
+         {
+          "value": "LT001",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Kaunas county",
+        "geocode": [
+         {
+          "value": "LT002",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Panevėžys county",
+        "geocode": [
+         {
+          "value": "LT005",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Utena county",
+        "geocode": [
+         {
+          "value": "LT009",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Vilnius county",
+        "geocode": [
+         {
+          "value": "LT010",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "In some places fog",
+      "effective": "2026-12-05T12:47:30+02:00",
+      "event": "Dangerous fog",
+      "expires": "2026-12-06T09:59:59+02:00",
+      "instruction": "Be careful on the road, reduced visibility can make driving conditions difficult. Pedestrians should wear reflectors in highly visible areas.",
+      "language": "en-GB",
+      "onset": "2026-12-05T20:00:00+02:00",
+      "parameter": [
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "senderName": "Lithuanian Hydrometeorological Service under the Ministry of Environment",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "LHMS",
+    "sent": "2026-12-05T12:47:30+02:00",
+    "status": "Actual"
+   },
+   "uuid": "fef39b02-edf7-4afd-b736-6f07af66a19b"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.440.0.LT.261205124730_04_001",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Klaipėdos apskritis",
+        "geocode": [
+         {
+          "value": "LT003",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Marijampolės apskritis",
+        "geocode": [
+         {
+          "value": "LT004",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Tauragės apskritis",
+        "geocode": [
+         {
+          "value": "LT007",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Telšių apskritis",
+        "geocode": [
+         {
+          "value": "LT008",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Šiaulių apskritis",
+        "geocode": [
+         {
+          "value": "LT006",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Daug kur rūkas",
+      "effective": "2026-12-05T12:47:30+02:00",
+      "event": "Rūkas",
+      "expires": "2026-12-05T18:59:59+02:00",
+      "headline": "Rūkas: Klaipėdos apskritis, Marijampolės apskritis, Tauragės apskritis, Telšių apskritis, Šiaulių apskritis",
+      "instruction": "Kelyje būkite atidūs, suprastėjęs matomumas gali apsunkinti vairavimo sąlygas. Pėstieji turėtų dėvėti atšvaitus gerai matomose vietose.",
+      "language": "lt-LT",
+      "onset": "2026-12-05T12:47:29+02:00",
+      "parameter": [
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "senderName": "Lietuvos hidrometeologijos tarnyba prie Aplinkos ministerijos",
+      "severity": "Moderate",
+      "urgency": "Immediate"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Klaipėda county",
+        "geocode": [
+         {
+          "value": "LT003",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Marijampolė county",
+        "geocode": [
+         {
+          "value": "LT004",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Tauragė county",
+        "geocode": [
+         {
+          "value": "LT007",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Telšiai county",
+        "geocode": [
+         {
+          "value": "LT008",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Šiauliai county",
+        "geocode": [
+         {
+          "value": "LT006",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "In many places fog",
+      "effective": "2026-12-05T12:47:30+02:00",
+      "event": "Dangerous fog",
+      "expires": "2026-12-05T18:59:59+02:00",
+      "headline": "Dangerous fog alert for Klaipėda county, Marijampolė county, Tauragė county, Telšiai county, Šiauliai county",
+      "instruction": "Be careful on the road, reduced visibility can make driving conditions difficult. Pedestrians should wear reflectors in highly visible areas.",
+      "language": "en-GB",
+      "onset": "2026-12-05T12:47:29+02:00",
+      "parameter": [
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "senderName": "Lithuanian Hydrometeorological Service under the Ministry of Environment",
+      "severity": "Moderate",
+      "urgency": "Immediate"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "LHMS",
+    "sent": "2026-12-05T12:47:30+02:00",
+    "status": "Actual"
+   },
+   "uuid": "226a49ff-3859-488b-90e9-ee00223a8d3e"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.440.0.LT.261205124730_04_002",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Alytaus apskritis",
+        "geocode": [
+         {
+          "value": "LT001",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Vilniaus apskritis",
+        "geocode": [
+         {
+          "value": "LT010",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-05T12:47:30+02:00",
+      "event": "Rūkas",
+      "expires": "2026-12-05T12:47:29+02:00",
+      "language": "lt-LT",
+      "onset": "2026-12-05T12:47:29+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lietuvos hidrometeologijos tarnyba prie Aplinkos ministerijos",
+      "severity": "Minor",
+      "urgency": "Past"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Alytus county",
+        "geocode": [
+         {
+          "value": "LT001",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Vilnius county",
+        "geocode": [
+         {
+          "value": "LT010",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-05T12:47:30+02:00",
+      "event": "Minor Fog Warning",
+      "expires": "2026-12-05T12:47:29+02:00",
+      "language": "en-GB",
+      "onset": "2026-12-05T12:47:29+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lithuanian Hydrometeorological Service under the Ministry of Environment",
+      "severity": "Minor",
+      "urgency": "Past"
+     }
+    ],
+    "msgType": "Update",
+    "references": "LHMS,2.49.0.0.440.0.LT.261205124303_04_000,2026-12-05T12:43:03+02:00",
+    "scope": "Public",
+    "sender": "LHMS",
+    "sent": "2026-12-05T12:47:30+02:00",
+    "status": "Actual"
+   },
+   "uuid": "aa4d14ec-2947-4003-b104-d2c27f0327be"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.440.0.LT.261205124730_04_003",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Kauno apskritis",
+        "geocode": [
+         {
+          "value": "LT002",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Panevėžio apskritis",
+        "geocode": [
+         {
+          "value": "LT005",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Utenos apskritis",
+        "geocode": [
+         {
+          "value": "LT009",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-05T12:47:30+02:00",
+      "event": "Rūkas",
+      "expires": "2026-12-05T12:47:29+02:00",
+      "language": "lt-LT",
+      "onset": "2026-12-05T12:47:29+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lietuvos hidrometeologijos tarnyba prie Aplinkos ministerijos",
+      "severity": "Minor",
+      "urgency": "Past"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Kaunas county",
+        "geocode": [
+         {
+          "value": "LT002",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Panevėžys county",
+        "geocode": [
+         {
+          "value": "LT005",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Utena county",
+        "geocode": [
+         {
+          "value": "LT009",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-05T12:47:30+02:00",
+      "event": "Minor Fog Warning",
+      "expires": "2026-12-05T12:47:29+02:00",
+      "language": "en-GB",
+      "onset": "2026-12-05T12:47:29+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lithuanian Hydrometeorological Service under the Ministry of Environment",
+      "severity": "Minor",
+      "urgency": "Past"
+     }
+    ],
+    "msgType": "Update",
+    "references": "LHMS,2.49.0.0.440.0.LT.261205124303_04_001,2026-12-05T12:43:03+02:00",
+    "scope": "Public",
+    "sender": "LHMS",
+    "sent": "2026-12-05T12:47:30+02:00",
+    "status": "Actual"
+   },
+   "uuid": "f0542a67-57fe-49a7-87ba-bd983dade7fa"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.440.0.LT.261205124730_04_004",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Klaipėdos apskritis",
+        "geocode": [
+         {
+          "value": "LT003",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Marijampolės apskritis",
+        "geocode": [
+         {
+          "value": "LT004",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Tauragės apskritis",
+        "geocode": [
+         {
+          "value": "LT007",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Telšių apskritis",
+        "geocode": [
+         {
+          "value": "LT008",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Šiaulių apskritis",
+        "geocode": [
+         {
+          "value": "LT006",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-05T12:47:30+02:00",
+      "event": "Rūkas",
+      "expires": "2026-12-05T12:47:28+02:00",
+      "language": "lt-LT",
+      "onset": "2026-12-05T12:43:02+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lietuvos hidrometeologijos tarnyba prie Aplinkos ministerijos",
+      "severity": "Minor",
+      "urgency": "Past"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Klaipėda county",
+        "geocode": [
+         {
+          "value": "LT003",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Marijampolė county",
+        "geocode": [
+         {
+          "value": "LT004",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Tauragė county",
+        "geocode": [
+         {
+          "value": "LT007",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Telšiai county",
+        "geocode": [
+         {
+          "value": "LT008",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Šiauliai county",
+        "geocode": [
+         {
+          "value": "LT006",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Unlikely",
+      "effective": "2026-12-05T12:47:30+02:00",
+      "event": "Minor Fog Warning",
+      "expires": "2026-12-05T12:47:28+02:00",
+      "language": "en-GB",
+      "onset": "2026-12-05T12:43:02+02:00",
+      "parameter": [
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "AllClear"
+      ],
+      "senderName": "Lithuanian Hydrometeorological Service under the Ministry of Environment",
+      "severity": "Minor",
+      "urgency": "Past"
+     }
+    ],
+    "msgType": "Update",
+    "references": "LHMS,2.49.0.0.440.0.LT.261205124303_04_002,2026-12-05T12:43:03+02:00",
+    "scope": "Public",
+    "sender": "LHMS",
+    "sent": "2026-12-05T12:47:30+02:00",
+    "status": "Actual"
+   },
+   "uuid": "983d6d12-1a5e-4d6c-b318-db4ee0df186c"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.440.0.LT.261206120034_01_001",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Klaipėdos apskritis",
+        "geocode": [
+         {
+          "value": "LT003",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Naktį pietvakarių, vakarų, dieną vakarų, šiaurės vakarų vėjo gūsiai vietomis sieks 15-20 m/s.",
+      "effective": "2026-12-06T12:00:34+02:00",
+      "event": "Smarkus vėjas",
+      "expires": "2026-12-08T19:59:59+02:00",
+      "headline": "Smarkus vėjas: Klaipėdos apskritis",
+      "instruction": "Išneškite iš balkonų ir kiemų daiktus, kuriuos gali pakelti vėjas, arba juos gerai pritvirtinkite. Jei privalote eiti į lauką, tinkamai apsirenkite. Nestatykite automobilių prie medžių.",
+      "language": "lt-LT",
+      "onset": "2026-12-07T20:00:00+02:00",
+      "parameter": [
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "senderName": "Lietuvos hidrometeologijos tarnyba prie Aplinkos ministerijos",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Klaipėda county",
+        "geocode": [
+         {
+          "value": "LT003",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "At night south-west, west, in daytime west, north-west wind gusts in some places 15-20 m/s.",
+      "effective": "2026-12-06T12:00:34+02:00",
+      "event": "Dangerous wind",
+      "expires": "2026-12-08T19:59:59+02:00",
+      "headline": "Dangerous wind alert for Klaipėda county",
+      "instruction": "Remove items from balconies and yards that can be blown away by the wind, or secure them well. If you must go outside, dress appropriately. Do not park cars near trees.",
+      "language": "en-GB",
+      "onset": "2026-12-07T20:00:00+02:00",
+      "parameter": [
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "senderName": "Lithuanian Hydrometeorological Service under the Ministry of Environment",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "LHMS",
+    "sent": "2026-12-06T12:00:34+02:00",
+    "status": "Actual"
+   },
+   "uuid": "ccfaa39c-2f6c-4133-9be7-68480c767fca"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.440.0.LT.261206120034_01_000",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Klaipėdos apskritis",
+        "geocode": [
+         {
+          "value": "LT003",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Pietvakarių vėjo gūsiai vietomis sieks 15-17 m/s.",
+      "effective": "2026-12-06T12:00:34+02:00",
+      "event": "Smarkus vėjas",
+      "expires": "2026-12-07T19:59:59+02:00",
+      "headline": "Smarkus vėjas: Klaipėdos apskritis",
+      "instruction": "Išneškite iš balkonų ir kiemų daiktus, kuriuos gali pakelti vėjas, arba juos gerai pritvirtinkite. Jei privalote eiti į lauką, tinkamai apsirenkite. Nestatykite automobilių prie medžių.",
+      "language": "lt-LT",
+      "onset": "2026-12-07T12:00:00+02:00",
+      "parameter": [
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "senderName": "Lietuvos hidrometeologijos tarnyba prie Aplinkos ministerijos",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Klaipėda county",
+        "geocode": [
+         {
+          "value": "LT003",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "South-west wind gusts locally 15-17 m/s.",
+      "effective": "2026-12-06T12:00:34+02:00",
+      "event": "Dangerous wind",
+      "expires": "2026-12-07T19:59:59+02:00",
+      "headline": "Dangerous wind alert for Klaipėda county",
+      "instruction": "Remove items from balconies and yards that can be blown away by the wind, or secure them well. If you must go outside, dress appropriately. Do not park cars near trees.",
+      "language": "en-GB",
+      "onset": "2026-12-07T12:00:00+02:00",
+      "parameter": [
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "senderName": "Lithuanian Hydrometeorological Service under the Ministry of Environment",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "LHMS",
+    "sent": "2026-12-06T12:00:34+02:00",
+    "status": "Actual"
+   },
+   "uuid": "ad1c8bb0-5370-4939-9513-c51084ceb865"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.440.0.LT.261206120034_04_000",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Kauno apskritis",
+        "geocode": [
+         {
+          "value": "LT002",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Klaipėdos apskritis",
+        "geocode": [
+         {
+          "value": "LT003",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Tauragės apskritis",
+        "geocode": [
+         {
+          "value": "LT007",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Telšių apskritis",
+        "geocode": [
+         {
+          "value": "LT008",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Šiaulių apskritis",
+        "geocode": [
+         {
+          "value": "LT006",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Vietomis rūkas.",
+      "effective": "2026-12-06T12:00:34+02:00",
+      "event": "Rūkas",
+      "expires": "2026-12-07T09:59:59+02:00",
+      "headline": "Rūkas: Kauno apskritis, Klaipėdos apskritis, Tauragės apskritis, Telšių apskritis, Šiaulių apskritis",
+      "instruction": "Kelyje būkite atidūs, suprastėjęs matomumas gali apsunkinti vairavimo sąlygas. Pėstieji turėtų dėvėti atšvaitus gerai matomose vietose.",
+      "language": "lt-LT",
+      "onset": "2026-12-07T00:00:00+02:00",
+      "parameter": [
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "senderName": "Lietuvos hidrometeologijos tarnyba prie Aplinkos ministerijos",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Kaunas county",
+        "geocode": [
+         {
+          "value": "LT002",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Klaipėda county",
+        "geocode": [
+         {
+          "value": "LT003",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Tauragė county",
+        "geocode": [
+         {
+          "value": "LT007",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Telšiai county",
+        "geocode": [
+         {
+          "value": "LT008",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       },
+       {
+        "areaDesc": "Šiauliai county",
+        "geocode": [
+         {
+          "value": "LT006",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Locally fog.",
+      "effective": "2026-12-06T12:00:34+02:00",
+      "event": "Dangerous fog",
+      "expires": "2026-12-07T09:59:59+02:00",
+      "headline": "Dangerous fog alert for Kaunas county, Klaipėda county, Tauragė county, Telšiai county, Šiauliai county",
+      "instruction": "Be careful on the road, reduced visibility can make driving conditions difficult. Pedestrians should wear reflectors in highly visible areas.",
+      "language": "en-GB",
+      "onset": "2026-12-07T00:00:00+02:00",
+      "parameter": [
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "senderName": "Lithuanian Hydrometeorological Service under the Ministry of Environment",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "LHMS",
+    "sent": "2026-12-06T12:00:34+02:00",
+    "status": "Actual"
+   },
+   "uuid": "9ff83c0c-6401-4c7b-907e-e7bdf7e48cdb"
+  }
+ ]
+}
