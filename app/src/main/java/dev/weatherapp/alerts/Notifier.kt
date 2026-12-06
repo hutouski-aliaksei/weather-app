@@ -112,7 +112,7 @@ object Notifier {
         val title = context.getString(R.string.n_warning_title, warningLevel(context, w.level), warningType(context, w.type))
         val text = listOfNotNull(
             context.getString(R.string.n_warning_until, until.format(DateTimeFormatter.ofPattern("d MMM HH:mm"))),
-            place.name, w.eventEnglish,
+            place.name, w.eventEnglish?.takeIf { context.resources.configuration.locales[0].language == "en" },
         ).joinToString(" · ")
         post(context, 200 + (w.id.hashCode() and 0xFFF), CH_WARNINGS, key, title, text)
     }

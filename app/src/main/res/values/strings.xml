@@ -52,7 +52,6 @@
     <string name="pressure_normal">Normal</string>
     <string name="pressure_high">High</string>
     <string name="tile_uv_today">UV index today</string>
-    <string name="tile_uv">UV index</string>
     <string name="uv_low">Low</string>
     <string name="uv_moderate">Moderate</string>
     <string name="uv_high">High</string>
@@ -120,6 +119,8 @@
     <string name="location_off_title">Location is turned off</string>
     <string name="location_off_text">Turn on location in the phone settings, or find a city.</string>
     <string name="open_location_settings">Open settings</string>
+    <string name="location_off_bar">Location is off: weather for the last known place</string>
+    <string name="location_turn_on">Turn on</string>
     <string name="no_places_title">No places yet</string>
     <string name="no_places_text">Find a city or use your location.</string>
     <string name="use_my_location">Use my location</string>

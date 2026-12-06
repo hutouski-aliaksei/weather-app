@@ -74,10 +74,7 @@ internal fun HourlyChartCard(f: Forecast) {
     val times = hours.mapIndexed { i, h -> if (i == 0) now else h.time.format(hourFmt) }
 
     Card(padding = PaddingValues(top = 16.dp, bottom = 12.dp), gap = 12.dp) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-            SectionTitle(R.string.hourly_title)
-            Text(stringResource(R.string.chart_hint), fontSize = 13.sp, color = wc.mute)
-        }
+        HeaderWithHint(R.string.hourly_title, stringResource(R.string.chart_hint), Modifier.padding(horizontal = 16.dp))
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
             Canvas(Modifier.width(COLUMN * hours.size).height(176.dp).clearAndSetSemantics { contentDescription = summary }) {
                 val col = COLUMN.toPx()

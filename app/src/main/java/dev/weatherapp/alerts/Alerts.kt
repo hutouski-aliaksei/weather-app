@@ -166,7 +166,12 @@ object DailyAlarms {
 
     /** Alarms are lost on reboot and must follow clock and time zone changes. */
     class RescheduleReceiver : BroadcastReceiver() {
+        private val actions = setOf(
+            Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_MY_PACKAGE_REPLACED,
+        )
+
         override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action !in actions) return
             val pending = goAsync()
             CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
                 try { schedule(context, context.container.settings.settings.first().notify) } finally { pending.finish() }

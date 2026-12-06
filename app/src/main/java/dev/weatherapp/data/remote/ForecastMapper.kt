@@ -13,19 +13,24 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 
 /** Converts Open-Meteo responses into the app's model. Pure, so it is unit-tested on saved samples. */
 object ForecastMapper {
 
-    fun map(place: Place, dto: ForecastDto, air: AirQualityDto?, fetchedAt: Instant): Forecast {
+    /**
+     * [now]: when the forecast is shown. A saved forecast read later (no network) starts at
+     * the hour and the day of [now], not of the download, so passed hours are not shown.
+     */
+    fun map(place: Place, dto: ForecastDto, air: AirQualityDto?, fetchedAt: Instant, now: Instant = fetchedAt): Forecast {
         val zone = runCatching { ZoneId.of(dto.timezone) }.getOrDefault(ZoneId.of("UTC"))
         val current = mapCurrent(dto.current)
-        val currentHour = current.time.withMinute(0)
+        val currentHour = maxOf(current.time, LocalDateTime.ofInstant(now, zone)).truncatedTo(ChronoUnit.HOURS)
 
         val hours = dto.hourly.time.indices.map { i -> mapHour(dto.hourly, i) }
         val hourly = hours.filter { !it.time.isBefore(currentHour) }
 
-        val today = current.time.toLocalDate()
+        val today = currentHour.toLocalDate()
         val hoursByDate = hours.groupBy { it.time.toLocalDate() }
         val days = dto.daily.time.indices.map { i ->
             val day = mapDay(dto.daily, i)

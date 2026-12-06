@@ -52,7 +52,6 @@
     <string name="pressure_normal">Нормальное</string>
     <string name="pressure_high">Высокое</string>
     <string name="tile_uv_today">УФ-индекс сегодня</string>
-    <string name="tile_uv">УФ-индекс</string>
     <string name="uv_low">Низкий</string>
     <string name="uv_moderate">Умеренный</string>
     <string name="uv_high">Высокий</string>
@@ -120,6 +119,8 @@
     <string name="location_off_title">Геолокация выключена</string>
     <string name="location_off_text">Включите геолокацию в настройках телефона или найдите город.</string>
     <string name="open_location_settings">Открыть настройки</string>
+    <string name="location_off_bar">Геолокация выключена: погода для последнего известного места</string>
+    <string name="location_turn_on">Включить</string>
     <string name="no_places_title">Пока нет ни одного места</string>
     <string name="no_places_text">Найдите город или используйте своё местоположение.</string>
     <string name="use_my_location">Использовать моё местоположение</string>

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -128,7 +129,7 @@ fun LocationsScreen(
             }
         }
         Row(
-            Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 16.dp).height(52.dp).clip(RoundedCornerShape(26.dp))
+            Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 16.dp).heightIn(min = 52.dp).clip(RoundedCornerShape(26.dp))
                 .background(wc.accent).clickable(onClick = onSearch),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
@@ -143,12 +144,12 @@ fun LocationsScreen(
 @Composable
 private fun SearchField(onSearch: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(16.dp)).background(wc.card).clickable(onClick = onSearch).padding(horizontal = 16.dp),
+        Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(RoundedCornerShape(16.dp)).background(wc.card).clickable(onClick = onSearch).padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         LineIcon(SEARCH, Modifier.size(20.dp), wc.mute, strokeWidth = 2f)
-        Text(stringResource(R.string.search_hint), fontSize = 16.sp, color = wc.mute)
+        Text(stringResource(R.string.search_hint), fontSize = 16.sp, color = wc.mute, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

@@ -44,6 +44,16 @@ class ForecastMapperTest {
     }
 
     @Test
+    fun `a saved forecast read later starts at the hour and day it is shown`() {
+        // Downloaded at 12:30 Vilnius time, shown offline at 00:10 the next night.
+        val f = ForecastMapper.map(Fixtures.vilnius, Fixtures.forecast(), null, fetchedAt, Instant.parse("2026-12-06T22:10:00Z"))
+
+        assertEquals(LocalDateTime.of(2026, 12, 7, 0, 0), f.hourly.first().time)
+        assertEquals(LocalDate.of(2026, 12, 7), f.daily.first().date)
+        assertEquals(LocalDate.of(2026, 12, 6), f.yesterday?.date)
+    }
+
+    @Test
     fun `daily covers 14 days from today and keeps yesterday separately`() {
         val f = ForecastMapper.map(Fixtures.vilnius, Fixtures.forecast(), null, fetchedAt)
 

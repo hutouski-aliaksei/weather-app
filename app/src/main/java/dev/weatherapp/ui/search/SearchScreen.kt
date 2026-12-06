@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
@@ -91,7 +92,7 @@ fun SearchScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(Modifier.weight(1f)) {
-                    if (search.query.isEmpty()) Text(stringResource(R.string.search_hint), fontSize = 17.sp, color = wc.mute)
+                    if (search.query.isEmpty()) Text(stringResource(R.string.search_hint), fontSize = 17.sp, color = wc.mute, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     BasicTextField(
                         state = field,
                         lineLimits = TextFieldLineLimits.SingleLine,
@@ -116,7 +117,7 @@ fun SearchScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Row(
-                Modifier.fillMaxWidth().height(56.dp).clip(RoundedCornerShape(16.dp)).background(wc.accentSoft).clickable(onClick = onUseLocation).padding(horizontal = 16.dp),
+                Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(16.dp)).background(wc.accentSoft).clickable(onClick = onUseLocation).padding(horizontal = 16.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {

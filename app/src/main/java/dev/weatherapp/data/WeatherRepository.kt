@@ -93,7 +93,7 @@ class WeatherRepository(
     private fun age(c: CachedForecast): Duration = Duration.between(Instant.ofEpochMilli(c.fetchedAtEpochMs), now())
 
     private fun CachedForecast.toForecast(place: Place) =
-        ForecastMapper.map(place, forecast, air, Instant.ofEpochMilli(fetchedAtEpochMs))
+        ForecastMapper.map(place, forecast, air, Instant.ofEpochMilli(fetchedAtEpochMs), now())
 
     private suspend fun <T> runCatchingNonCancel(block: suspend () -> T): T? = try {
         block()
