@@ -4,6 +4,13 @@ import android.app.Application
 import android.content.Context
 import androidx.datastore.preferences.preferencesDataStore
 import dev.weatherapp.core.location.LocationProvider
+import dev.weatherapp.core.settings.SettingsStore
+import dev.weatherapp.work.RefreshWorker
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.launch
 import dev.weatherapp.data.WeatherRepository
 import dev.weatherapp.data.local.ForecastCache
 import dev.weatherapp.data.local.PlacesStore
@@ -25,15 +32,25 @@ class AppContainer(context: Context) {
     val weather = WeatherRepository(client, cache)
     val places = PlacesStore(context.settingsStore)
     val location = LocationProvider(context)
+    val settings = SettingsStore(context.settingsStore)
 }
 
 class WeatherApplication : Application() {
     lateinit var container: AppContainer
         private set
 
+    /** Lives as long as the process; for work that follows settings changes. */
+    private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        // Keep the background refresh in step with the refresh settings.
+        appScope.launch {
+            container.settings.settings
+                .distinctUntilChangedBy { it.refresh to it.wifiOnly }
+                .collect { RefreshWorker.apply(this@WeatherApplication, it) }
+        }
     }
 }
 

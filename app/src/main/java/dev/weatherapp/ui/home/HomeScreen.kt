@@ -76,7 +76,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -93,6 +96,10 @@ import dev.weatherapp.core.model.WeatherCondition
 import dev.weatherapp.core.units.TemperatureUnit
 import dev.weatherapp.core.units.Units
 import dev.weatherapp.ui.icons.WeatherIcon
+import dev.weatherapp.core.units.PrecipitationUnit
+import dev.weatherapp.core.units.PressureUnit
+import dev.weatherapp.core.units.WindUnit
+import dev.weatherapp.ui.theme.LocalUnits
 import dev.weatherapp.ui.theme.wc
 import java.time.Duration
 import java.time.LocalDate
@@ -102,7 +109,41 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 // The settings screen (stage 3.5) makes units configurable; until then the agreed defaults.
-internal fun temp(c: Double) = Units.formatTemperature(c, TemperatureUnit.CELSIUS)
+@Composable
+internal fun temp(c: Double) = Units.formatTemperature(c, LocalUnits.current.temperature)
+
+/** A temperature difference in the user's scale, whole degrees. */
+@Composable
+private fun tempDelta(dC: Int): Int =
+    if (LocalUnits.current.temperature == TemperatureUnit.FAHRENHEIT) (dC * 9.0 / 5.0).roundToInt() else dC
+
+@Composable
+private fun wind(kmh: Double): String {
+    val u = LocalUnits.current.wind
+    val label = stringResource(when (u) { WindUnit.KMH -> R.string.unit_kmh; WindUnit.MS -> R.string.unit_ms; WindUnit.MPH -> R.string.unit_mph })
+    return "${Units.wind(kmh, u).roundToInt()} $label"
+}
+
+@Composable
+private fun gust(kmh: Double): String = Units.wind(kmh, LocalUnits.current.wind).roundToInt().toString()
+
+@Composable
+private fun pressure(hpa: Double): String {
+    val u = LocalUnits.current.pressure
+    val label = stringResource(if (u == PressureUnit.HPA) R.string.unit_hpa else R.string.unit_mmhg)
+    return "${Units.pressure(hpa, u).roundToInt()} $label"
+}
+
+@Composable
+private fun precipitation(mm: Double): String {
+    val u = LocalUnits.current.precipitation
+    val loc = locale()
+    return if (u == PrecipitationUnit.MM) "${mmText(mm, loc)} ${stringResource(R.string.unit_mm)}"
+    else {
+        val inch = Units.precipitation(mm, u)
+        "${if (inch < 0.005) "0" else String.format(loc, "%.2f", inch)} ${stringResource(R.string.unit_inch)}"
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -111,10 +152,10 @@ fun HomeScreen(
     onLocations: () -> Unit,
     onSearch: () -> Unit,
     onRadar: () -> Unit,
+    onSettings: () -> Unit,
     requestLocation: () -> Unit,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
-    val context = LocalContext.current
     LifecycleResumeEffect(Unit) {
         vm.onResume()
         onPauseOrDispose { }
@@ -136,7 +177,7 @@ fun HomeScreen(
             count = state.pages.size,
             selected = pagerState.currentPage,
             onLocations = onLocations,
-            onSettings = { Toast.makeText(context, R.string.coming_settings, Toast.LENGTH_SHORT).show() },
+            onSettings = onSettings,
         )
         when {
             !state.ready -> Unit
@@ -337,8 +378,8 @@ private fun CurrentCard(state: ForecastState, f: Forecast) {
             HomeLogic.warmerThanYesterday(today, f.yesterday)?.let { d ->
                 val text = when {
                     d == 0 -> stringResource(R.string.home_same_as_yesterday)
-                    d > 0 -> stringResource(R.string.home_warmer, "$d°")
-                    else -> stringResource(R.string.home_colder, "${-d}°")
+                    d > 0 -> stringResource(R.string.home_warmer, "${tempDelta(d)}°")
+                    else -> stringResource(R.string.home_colder, "${tempDelta(-d)}°")
                 }
                 Text(text, fontSize = 14.sp, color = wc.ink2)
             }
@@ -484,21 +525,19 @@ private fun DetailTiles(f: Forecast) {
     val today = f.daily.firstOrNull()
     val loc = locale()
     val compass = stringArrayResource(R.array.compass_points)
-    val kmh = stringResource(R.string.unit_kmh)
-    val mm = stringResource(R.string.unit_mm)
     val km = stringResource(R.string.unit_km)
     val uvMax = today?.uvIndexMax ?: c.uvIndex
     val tiles = listOf(
-        Tile(R.string.tile_wind, "${c.windKmh.roundToInt()} $kmh", stringResource(R.string.tile_wind_sub, compass[Units.compassIndex(c.windDirectionDeg)], c.gustKmh.roundToInt().toString())),
+        Tile(R.string.tile_wind, wind(c.windKmh), stringResource(R.string.tile_wind_sub, compass[Units.compassIndex(c.windDirectionDeg)], gust(c.gustKmh))),
         Tile(R.string.tile_humidity, "${c.humidityPct}%", stringResource(R.string.tile_dew_point, temp(c.dewPointC))),
-        Tile(R.string.tile_pressure, "${c.pressureHpa.roundToInt()} ${stringResource(R.string.unit_hpa)}", stringResource(HomeLogic.pressureLevel(c.pressureHpa).labelRes())),
+        Tile(R.string.tile_pressure, pressure(c.pressureHpa), stringResource(HomeLogic.pressureLevel(c.pressureHpa).labelRes())),
         Tile(R.string.tile_uv_today, uvMax.roundToInt().toString(), stringResource(HomeLogic.uvLevel(uvMax).labelRes())),
         Tile(
             R.string.tile_visibility,
             if (c.visibilityM < 1000) "${String.format(loc, "%.1f", c.visibilityM / 1000)} $km" else "${(c.visibilityM / 1000).roundToInt()} $km",
             stringResource(HomeLogic.visibilityLevel(c.visibilityM).labelRes()),
         ),
-        Tile(R.string.tile_precipitation, "${mmText(c.precipitationMm, loc)} $mm", stringResource(R.string.tile_precip_today, "${mmText(today?.precipitationSumMm ?: 0.0, loc)} $mm")),
+        Tile(R.string.tile_precipitation, precipitation(c.precipitationMm), stringResource(R.string.tile_precip_today, precipitation(today?.precipitationSumMm ?: 0.0))),
     )
     Card(padding = PaddingValues(horizontal = 16.dp, vertical = 4.dp), gap = 0.dp) {
         tiles.chunked(2).forEachIndexed { i, row ->
@@ -507,7 +546,16 @@ private fun DetailTiles(f: Forecast) {
                 row.forEach { t ->
                     Column(Modifier.weight(1f).padding(vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(stringResource(t.key), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = wc.ink2)
-                        Text(t.value, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = wc.ink)
+                        // "775 мм рт. ст.": the number large, the unit smaller so long units fit half the width.
+                        val number = t.value.substringBefore(' ')
+                        val unit = t.value.substringAfter(' ', "")
+                        Text(
+                            buildAnnotatedString {
+                                append(number)
+                                if (unit.isNotEmpty()) withStyle(SpanStyle(fontSize = 15.sp, fontWeight = FontWeight.Medium)) { append(" $unit") }
+                            },
+                            fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = wc.ink,
+                        )
                         Text(t.sub, fontSize = 13.sp, color = wc.mute)
                     }
                 }
@@ -681,7 +729,8 @@ private fun FlowLine(content: @Composable () -> Unit) {
 }
 
 internal const val MENU = "M4 7h16M4 12h16M4 17h10"
-internal const val GEAR = "M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"
+/** Settings: an 8-tooth gear with a hub hole (24x24, drawn as an outline). */
+internal const val GEAR = "M18.69 9.95L21.14 10.31L21.14 13.69L18.69 14.05L18.18 15.29L19.66 17.27L17.27 19.66L15.29 18.18L14.05 18.69L13.69 21.14L10.31 21.14L9.95 18.69L8.71 18.18L6.73 19.66L4.34 17.27L5.82 15.29L5.31 14.05L2.86 13.69L2.86 10.31L5.31 9.95L5.82 8.71L4.34 6.73L6.73 4.34L8.71 5.82L9.95 5.31L10.31 2.86L13.69 2.86L14.05 5.31L15.29 5.82L17.27 4.34L19.66 6.73L18.18 8.71ZM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z"
 internal const val ARROW = "M12 2l7 19-7-4-7 4z"
 internal const val RADAR = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10zM12 12l6-6"
 internal const val CHEVRON = "M9 5l7 7-7 7"

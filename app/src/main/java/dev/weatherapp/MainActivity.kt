@@ -25,8 +25,16 @@ import dev.weatherapp.ui.locations.LocationsScreen
 import dev.weatherapp.ui.radar.RadarScreen
 import dev.weatherapp.ui.search.SearchScreen
 import dev.weatherapp.ui.theme.WeatherTheme
+import dev.weatherapp.ui.theme.LocalUnits
+import dev.weatherapp.ui.settings.AboutScreen
+import dev.weatherapp.ui.settings.SettingsScreen
+import dev.weatherapp.core.settings.ThemeMode
+import android.graphics.Color
+import androidx.activity.SystemBarStyle
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.CompositionLocalProvider
 
-private enum class Screen { HOME, LOCATIONS, SEARCH, RADAR }
+private enum class Screen { HOME, LOCATIONS, SEARCH, RADAR, SETTINGS, ABOUT }
 
 class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
@@ -35,7 +43,19 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            WeatherTheme {
+            // Nothing is drawn until the settings are read, so a forced theme never flashes the other one.
+            val settings = container.settings.settings.collectAsStateWithLifecycle(null).value ?: return@setContent
+            val dark = when (settings.theme) {
+                ThemeMode.SYSTEM -> isSystemInDarkTheme()
+                ThemeMode.LIGHT -> false
+                ThemeMode.DARK -> true
+            }
+            // Status and navigation bar icons follow the app's theme, not only the system's.
+            LaunchedEffect(dark) {
+                val bars = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
+            }
+            WeatherTheme(dark = dark) { CompositionLocalProvider(LocalUnits provides settings.units) {
                 val state by vm.state.collectAsStateWithLifecycle()
                 var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
                 // Search opened from the locations list returns there; from the main screen, home.
@@ -58,7 +78,11 @@ class MainActivity : ComponentActivity() {
                 }
 
                 BackHandler(enabled = screen != Screen.HOME) {
-                    screen = if (screen == Screen.SEARCH) searchFrom else Screen.HOME
+                    screen = when (screen) {
+                        Screen.SEARCH -> searchFrom
+                        Screen.ABOUT -> Screen.SETTINGS
+                        else -> Screen.HOME
+                    }
                 }
                 when (screen) {
                     Screen.HOME -> HomeScreen(
@@ -66,8 +90,11 @@ class MainActivity : ComponentActivity() {
                         onLocations = { screen = Screen.LOCATIONS },
                         onSearch = { searchFrom = Screen.HOME; screen = Screen.SEARCH },
                         onRadar = { screen = Screen.RADAR },
+                        onSettings = { screen = Screen.SETTINGS },
                         requestLocation = requestLocation,
                     )
+                    Screen.SETTINGS -> SettingsScreen(onBack = { screen = Screen.HOME }, onAbout = { screen = Screen.ABOUT })
+                    Screen.ABOUT -> AboutScreen(onBack = { screen = Screen.SETTINGS })
                     Screen.RADAR -> RadarScreen(
                         center = state.pages.getOrNull(state.selected)?.place,
                         myLocation = (state.current as? CurrentLocation.Ready)?.place,
@@ -91,7 +118,7 @@ class MainActivity : ComponentActivity() {
                         },
                     )
                 }
-            }
+            } }
         }
     }
 }

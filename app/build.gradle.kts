@@ -74,6 +74,7 @@ dependencies {
     implementation(libs.suncalc)
     implementation(libs.play.services.location)
     implementation(libs.maplibre.android)
+    implementation(libs.androidx.work.runtime)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
