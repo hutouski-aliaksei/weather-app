@@ -12,12 +12,16 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import dev.weatherapp.widget.WidgetUpdater
+import dev.weatherapp.alerts.DailyAlarms
+import dev.weatherapp.alerts.Notifier
 import kotlinx.coroutines.launch
 import dev.weatherapp.data.WeatherRepository
 import dev.weatherapp.data.local.ForecastCache
 import dev.weatherapp.data.local.PlacesStore
 import dev.weatherapp.data.remote.OpenMeteoClient
 import dev.weatherapp.data.remote.RainViewerClient
+import dev.weatherapp.data.remote.MeteoAlarmClient
+import dev.weatherapp.data.WarningsRepository
 import java.io.File
 
 private val Context.settingsStore by preferencesDataStore(name = "settings")
@@ -27,6 +31,7 @@ class AppContainer(context: Context) {
     private val userAgent = "WeatherApp/${BuildConfig.VERSION_NAME} (Android)"
     private val client = OpenMeteoClient(userAgent = userAgent)
     val radar = RainViewerClient(userAgent = userAgent)
+    val warnings = WarningsRepository(MeteoAlarmClient(userAgent = userAgent))
 
     // filesDir, not cacheDir: the system may purge the cache, and offline display relies on it.
     private val cache = ForecastCache(File(context.filesDir, "forecast"))
@@ -47,6 +52,11 @@ class WeatherApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        Notifier.createChannels(this)
+        // Morning forecast and walk alarms follow their settings.
+        appScope.launch {
+            container.settings.settings.distinctUntilChangedBy { it.notify }.collect { DailyAlarms.schedule(this@WeatherApplication, it.notify) }
+        }
         // Keep the background refresh in step with the refresh settings.
         appScope.launch {
             container.settings.settings

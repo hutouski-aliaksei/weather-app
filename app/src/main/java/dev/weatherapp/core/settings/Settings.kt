@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import dev.weatherapp.core.units.PrecipitationUnit
 import dev.weatherapp.core.units.PressureUnit
@@ -19,7 +20,23 @@ enum class RefreshInterval(val minutes: Long?) { M15(15), M30(30), H1(60), H3(18
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
+/** Notifications (stage 3.8). Times are minutes after midnight, local time. */
+data class NotifySettings(
+    val rainSoon: Boolean = true,
+    val change: Boolean = true,
+    val warnings: Boolean = true,
+    val morning: Boolean = false,
+    val morningAt: Int = 7 * 60 + 30,
+    val walk: Boolean = false,
+    val walkAt: Int = 18 * 60,
+    /** "current" for my location, else a bookmark id. */
+    val placeKey: String = "current",
+) {
+    val any get() = rainSoon || change || warnings || morning || walk
+}
+
 data class AppSettings(
+    val notify: NotifySettings = NotifySettings(),
     val refresh: RefreshInterval = RefreshInterval.H1,
     /** Background refresh only on Wi-Fi; on mobile data the app refreshes when opened. */
     val wifiOnly: Boolean = false,
@@ -42,6 +59,14 @@ class SettingsStore(private val store: DataStore<Preferences>) {
             p[PRESSURE] = s.units.pressure.name
             p[PRECIPITATION] = s.units.precipitation.name
             p[THEME] = s.theme.name
+            p[N_RAIN] = s.notify.rainSoon
+            p[N_CHANGE] = s.notify.change
+            p[N_WARN] = s.notify.warnings
+            p[N_MORNING] = s.notify.morning
+            p[N_MORNING_AT] = s.notify.morningAt
+            p[N_WALK] = s.notify.walk
+            p[N_WALK_AT] = s.notify.walkAt
+            p[N_PLACE] = s.notify.placeKey
         }
     }
 
@@ -55,6 +80,13 @@ class SettingsStore(private val store: DataStore<Preferences>) {
             precipitation = p[PRECIPITATION].toEnum(PrecipitationUnit.MM),
         ),
         theme = p[THEME].toEnum(ThemeMode.SYSTEM),
+        notify = NotifySettings().let { d ->
+            NotifySettings(
+                rainSoon = p[N_RAIN] ?: d.rainSoon, change = p[N_CHANGE] ?: d.change, warnings = p[N_WARN] ?: d.warnings,
+                morning = p[N_MORNING] ?: d.morning, morningAt = p[N_MORNING_AT] ?: d.morningAt,
+                walk = p[N_WALK] ?: d.walk, walkAt = p[N_WALK_AT] ?: d.walkAt, placeKey = p[N_PLACE] ?: d.placeKey,
+            )
+        },
     )
 
     private companion object {
@@ -65,6 +97,14 @@ class SettingsStore(private val store: DataStore<Preferences>) {
         val PRESSURE = stringPreferencesKey("unit_pressure")
         val PRECIPITATION = stringPreferencesKey("unit_precipitation")
         val THEME = stringPreferencesKey("theme")
+        val N_RAIN = booleanPreferencesKey("notify_rain_soon")
+        val N_CHANGE = booleanPreferencesKey("notify_change")
+        val N_WARN = booleanPreferencesKey("notify_warnings")
+        val N_MORNING = booleanPreferencesKey("notify_morning")
+        val N_MORNING_AT = intPreferencesKey("notify_morning_at")
+        val N_WALK = booleanPreferencesKey("notify_walk")
+        val N_WALK_AT = intPreferencesKey("notify_walk_at")
+        val N_PLACE = stringPreferencesKey("notify_place")
     }
 }
 

@@ -92,6 +92,7 @@ object ForecastMapper {
             humidityPct = h.humidity.getOrNull(i) ?: 0,
             uvIndex = h.uvIndex.getOrNull(i) ?: 0.0,
             isDay = isDay,
+            feelsLikeC = h.apparentTemperature.getOrNull(i) ?: temp ?: Double.NaN,
         )
     }
 

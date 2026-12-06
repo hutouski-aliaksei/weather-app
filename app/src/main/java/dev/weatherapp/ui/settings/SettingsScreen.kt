@@ -151,6 +151,7 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, vm: SettingsViewMode
                     localeManager.applicationLocales = if (v == Language.SYSTEM) LocaleList.getEmptyLocaleList() else LocaleList.forLanguageTags(v.tag)
                 }
             }
+            NotificationsGroup(s.notify) { change -> vm.update { it.copy(notify = change(it.notify)) } }
             Group(R.string.settings_group_about) {
                 Link(stringResource(R.string.about_title), stringResource(R.string.about_sub), last = true, onClick = onAbout)
             }
@@ -217,15 +218,19 @@ private fun <T> Choice(
 }
 
 @Composable
-private fun Toggle(@StringRes title: Int, @StringRes sub: Int, on: Boolean, last: Boolean = false, onChange: (Boolean) -> Unit) {
+private fun Toggle(@StringRes title: Int, @StringRes sub: Int, on: Boolean, last: Boolean = false, onChange: (Boolean) -> Unit) =
+    Toggle(stringResource(title), stringResource(sub), on, last, onChange)
+
+@Composable
+internal fun Toggle(title: String, sub: String, on: Boolean, last: Boolean = false, onChange: (Boolean) -> Unit) {
     Row(
         Modifier.fillMaxWidth().heightIn(min = 44.dp).toggleable(value = on, role = Role.Switch, onValueChange = onChange).padding(vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(stringResource(title), fontSize = 16.sp, color = wc.ink)
-            Text(stringResource(sub), fontSize = 13.sp, lineHeight = 18.sp, color = wc.mute)
+            Text(title, fontSize = 16.sp, color = wc.ink)
+            Text(sub, fontSize = 13.sp, lineHeight = 18.sp, color = wc.mute)
         }
         Switch(
             checked = on, onCheckedChange = null,

@@ -12,6 +12,7 @@ import dev.weatherapp.container
 import dev.weatherapp.core.settings.AppSettings
 import dev.weatherapp.data.ForecastResult
 import dev.weatherapp.widget.WidgetUpdater
+import dev.weatherapp.alerts.AlertChecker
 import kotlinx.coroutines.flow.first
 import java.time.Duration
 import java.util.concurrent.TimeUnit
@@ -32,6 +33,7 @@ class RefreshWorker(context: Context, params: WorkerParameters) : CoroutineWorke
         // A forecast fetched a few minutes ago (e.g. the app was just open) is fresh enough.
         val results = places.map { c.weather.load(it, maxAge = Duration.ofMinutes(10)) }
         WidgetUpdater.updateAll(applicationContext)
+        AlertChecker.check(applicationContext)
         return if (results.all { it !is ForecastResult.Ready }) Result.retry() else Result.success()
     }
 

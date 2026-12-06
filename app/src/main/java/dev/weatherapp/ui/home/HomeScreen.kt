@@ -16,6 +16,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.text.style.TextOverflow
 import dev.weatherapp.core.model.Place
 import dev.weatherapp.ui.AppViewModel
+import dev.weatherapp.alerts.Notifier
+import dev.weatherapp.data.remote.WeatherWarning
 import dev.weatherapp.ui.CurrentLocation
 import dev.weatherapp.ui.ForecastState
 import dev.weatherapp.ui.Page
@@ -264,6 +266,7 @@ private fun HomeContent(fs: ForecastState, f: Forecast, onBookmark: (() -> Unit)
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (onBookmark != null) item { PreviewBar(onBookmark) }
+        fs.warnings.forEach { w -> item { WarningBanner(w) } }
         item { CurrentCard(fs, f) }
         item { HourlyCard(f) }
         item { DailyCard(f) }
@@ -279,6 +282,35 @@ private fun HomeContent(fs: ForecastState, f: Forecast, onBookmark: (() -> Unit)
         }
     }
 }
+
+/** Official MeteoAlarm warning, as in the dark home mockup: yellow, orange or red. */
+@Composable
+private fun WarningBanner(w: WeatherWarning) {
+    val context = LocalContext.current
+    val (bg, ink) = when (w.level) {
+        4 -> if (wc.dark) Color(0xFF4A1A1A) to Color(0xFFFFB3B3) else Color(0xFFFFD9D9) to Color(0xFF8F1D1D)
+        3 -> if (wc.dark) Color(0xFF45291A) to Color(0xFFFFC08A) else Color(0xFFFFE2CC) to Color(0xFF8A3B00)
+        else -> if (wc.dark) Color(0xFF3B3214) to Color(0xFFFFE08A) else Color(0xFFFFF3C4) to Color(0xFF5C4300)
+    }
+    val until = java.time.LocalDateTime.ofInstant(w.expires, java.time.ZoneId.systemDefault())
+    val title = stringResource(R.string.n_warning_title, Notifier.warningLevel(context, w.level), Notifier.warningType(context, w.type))
+    val sub = listOfNotNull(
+        stringResource(R.string.home_warning_until, until.format(DateTimeFormatter.ofPattern("d MMM HH:mm", locale())).replace(".", "")),
+        w.eventEnglish, "MeteoAlarm",
+    ).joinToString(" · ")
+    Row(
+        Modifier.fillMaxWidth().background(bg, RoundedCornerShape(16.dp)).padding(horizontal = 14.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        LineIcon(WARNING, Modifier.size(22.dp), ink, strokeWidth = 2f)
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = ink)
+            Text(sub, fontSize = 14.sp, lineHeight = 19.sp, color = ink)
+        }
+    }
+}
+
+private const val WARNING = "M12 3l10 18H2z M12 10v5 M12 18v0.01"
 
 /** On a search result that is not bookmarked yet. */
 @Composable

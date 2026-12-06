@@ -88,7 +88,7 @@ class OpenMeteoClient(engine: HttpClientEngine = OkHttp.create(), userAgent: Str
 
         private const val CURRENT = "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation," +
             "weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,visibility,dew_point_2m,uv_index"
-        private const val HOURLY = "temperature_2m,weather_code,precipitation_probability,precipitation,wind_speed_10m," +
+        private const val HOURLY = "temperature_2m,apparent_temperature,weather_code,precipitation_probability,precipitation,wind_speed_10m," +
             "wind_direction_10m,wind_gusts_10m,relative_humidity_2m,uv_index,is_day"
         private const val DAILY = "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max," +
             "precipitation_sum,uv_index_max,sunrise,sunset,daylight_duration,wind_speed_10m_max,wind_gusts_10m_max," +

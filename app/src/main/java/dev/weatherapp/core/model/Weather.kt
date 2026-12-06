@@ -68,6 +68,8 @@ data class HourWeather(
     val humidityPct: Int,
     val uvIndex: Double,
     val isDay: Boolean,
+    /** "Feels like"; the air temperature when the source has none. */
+    val feelsLikeC: Double = temperatureC,
 )
 
 data class DayWeather(

@@ -102,6 +102,20 @@ class MainActivity : ComponentActivity() {
                     if (!state.locationAsked || shouldShowRequestPermissionRationale(coarse)) permission.launch(coarse)
                     else startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
                 }
+                // After the location question: ask once for notifications (rain soon, changes, warnings are on by default).
+                val notifyAsk = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+                LaunchedEffect(state.locationAsked, state.current) {
+                    val prompts = getSharedPreferences("prompts", MODE_PRIVATE)
+                    // Only once the location question is settled (answered, or not needed), so the two dialogs never overlap.
+                    val locationSettled = state.ready && (state.locationAsked || state.current != CurrentLocation.NoPermission)
+                    if (locationSettled && settings.notify.any &&
+                        !prompts.getBoolean("notifications", false) &&
+                        checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+                    ) {
+                        prompts.edit().putBoolean("notifications", true).apply()
+                        notifyAsk.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    }
+                }
                 // First launch: ask once, right away, so "my location" just works.
                 LaunchedEffect(state.ready, state.current, state.locationAsked) {
                     if (state.ready && state.current == CurrentLocation.NoPermission && !state.locationAsked) {

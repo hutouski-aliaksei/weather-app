@@ -50,6 +50,8 @@ data class HourlyDto(
     @SerialName("relative_humidity_2m") val humidity: List<Int?>,
     @SerialName("uv_index") val uvIndex: List<Double?>,
     @SerialName("is_day") val isDay: List<Int?>,
+    /** Added in stage 3.8 (walk notification); empty in forecasts saved before. */
+    @SerialName("apparent_temperature") val apparentTemperature: List<Double?> = emptyList(),
 )
 
 @Serializable

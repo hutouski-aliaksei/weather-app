@@ -11,6 +11,7 @@ import dev.weatherapp.core.location.LocationProvider
 import dev.weatherapp.core.model.Forecast
 import dev.weatherapp.core.model.Place
 import dev.weatherapp.data.ForecastResult
+import dev.weatherapp.data.remote.WeatherWarning
 import dev.weatherapp.widget.WidgetUpdater
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -36,6 +37,8 @@ data class ForecastState(
     val offline: Boolean = false,
     /** Nothing to show: nothing saved and the download failed. */
     val failed: Boolean = false,
+    /** Official warnings in force for the place (MeteoAlarm, Lithuania). */
+    val warnings: List<WeatherWarning> = emptyList(),
 )
 
 data class AppUiState(
@@ -66,6 +69,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val weather = app.container.weather
     private val store = app.container.places
     private val location = app.container.location
+    private val warningsRepo = app.container.warnings
 
     private val _state = MutableStateFlow(AppUiState())
     val state: StateFlow<AppUiState> = _state.asStateFlow()
@@ -232,6 +236,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             is ForecastResult.Failed -> edit(place.id) { it.copy(offline = true, failed = it.forecast == null) }
         }
         edit(place.id) { it.copy(refreshing = false) }
+        val warnings = runCatching { warningsRepo.forPlace(place) }.getOrDefault(emptyList())
+        edit(place.id) { it.copy(warnings = warnings) }
     }
 
     private suspend fun put(place: Place, forecast: Forecast) {
