@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker preview only: a wallpaper-like backdrop so the glass widget's white text is visible. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="315" android:startColor="#FF1B2A6B" android:centerColor="#FF7A4AA8" android:endColor="#FFE0876A" />
+    <corners android:radius="28dp" />
+</shape>

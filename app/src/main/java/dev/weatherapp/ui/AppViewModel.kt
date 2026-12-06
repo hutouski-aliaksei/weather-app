@@ -11,6 +11,7 @@ import dev.weatherapp.core.location.LocationProvider
 import dev.weatherapp.core.model.Forecast
 import dev.weatherapp.core.model.Place
 import dev.weatherapp.data.ForecastResult
+import dev.weatherapp.widget.WidgetUpdater
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -101,7 +102,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun AppUiState.rebuilt(): AppUiState {
         val pages = Pages.build(useLocation, current, bookmarks, preview)
-        return copy(pages = pages, selected = selected.coerceIn(0, (pages.size - 1).coerceAtLeast(0)))
+        var sel = selected
+        pendingPlace?.let { key ->
+            val i = if (key == "current") pages.indexOfFirst { it is Page.Current } else pages.indexOfFirst { it.place?.id == key }
+            if (i >= 0 || ready) pendingPlace = null
+            if (i >= 0) sel = i
+        }
+        return copy(pages = pages, selected = sel.coerceIn(0, (pages.size - 1).coerceAtLeast(0)))
     }
 
     // ------------------------------------------------------------ location
@@ -193,7 +200,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         edit(place.id) { it.copy(refreshing = true) }
         val result = withContext(Dispatchers.Default) { weather.load(place, force = force) }
         when (result) {
-            is ForecastResult.Ready -> { put(place, result.forecast); edit(place.id) { it.copy(offline = false, failed = false) } }
+            is ForecastResult.Ready -> {
+                put(place, result.forecast)
+                edit(place.id) { it.copy(offline = false, failed = false) }
+                WidgetUpdater.updateAll(getApplication()) // widgets show the same fresh data
+            }
             is ForecastResult.Stale -> { put(place, result.forecast); edit(place.id) { it.copy(offline = true, failed = false) } }
             is ForecastResult.Failed -> edit(place.id) { it.copy(offline = true, failed = it.forecast == null) }
         }
@@ -218,6 +229,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // ------------------------------------------------------------ pages and bookmarks
+
+    /** Place to show once the pages are known (a widget tap can arrive before they are read). */
+    private var pendingPlace: String? = null
+
+    /** From a widget: "current" or a bookmark id. */
+    fun openFromWidget(key: String) {
+        pendingPlace = key
+        _state.update { it.rebuilt() }
+    }
 
     fun select(index: Int) = _state.update { it.copy(selected = index.coerceIn(0, (it.pages.size - 1).coerceAtLeast(0))) }
 

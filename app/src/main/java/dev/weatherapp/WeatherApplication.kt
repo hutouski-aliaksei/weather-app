@@ -9,7 +9,9 @@ import dev.weatherapp.work.RefreshWorker
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChangedBy
+import dev.weatherapp.widget.WidgetUpdater
 import kotlinx.coroutines.launch
 import dev.weatherapp.data.WeatherRepository
 import dev.weatherapp.data.local.ForecastCache
@@ -50,6 +52,14 @@ class WeatherApplication : Application() {
             container.settings.settings
                 .distinctUntilChangedBy { it.refresh to it.wifiOnly }
                 .collect { RefreshWorker.apply(this@WeatherApplication, it) }
+        }
+        // Widgets follow units, theme, bookmarks and the "my location" place.
+        appScope.launch {
+            combine(
+                container.settings.settings.distinctUntilChangedBy { it.units to it.theme },
+                container.places.places,
+                container.places.lastCurrentPlace,
+            ) { _, _, _ -> }.collect { WidgetUpdater.updateAll(this@WeatherApplication) }
         }
     }
 }

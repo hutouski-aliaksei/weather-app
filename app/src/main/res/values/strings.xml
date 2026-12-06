@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Weather</string>
-    <string name="widget_test_name">Test: glass widget</string>
-    <string name="widget_test_desc">Prototype for checking icon animation and the glass look</string>
-    <string name="widget_test_temp">3°</string>
-    <string name="widget_test_city">Vilnius</string>
-    <string name="widget_test_line">↑3° ↓1° · Feels −1°</string>
     <string name="cond_clear_day">Clear</string>
     <string name="cond_clear_night">Clear</string>
     <string name="cond_partly_day">Partly cloudy</string>
@@ -212,6 +207,26 @@
     <string name="credit_onest">Typeface, SIL Open Font License 1.1</string>
     <string name="credit_libs">Apache License 2.0</string>
     <string name="about_disclaimer">Forecasts are computed by weather models and can be wrong. Do not rely on them where safety is at stake; follow official warnings.</string>
+    <string name="widget_clean_name">Weather · Clean</string>
+    <string name="widget_clean_desc">Current weather and today\'s forecast; 2×2, 4×2 or 4×1</string>
+    <string name="widget_glass_name">Weather · Glass</string>
+    <string name="widget_glass_desc">3D glass look with realistic animated icons</string>
+    <string name="widget_no_data">Open the app to load the forecast</string>
+    <string name="widget_hi_lo">↑%1$s ↓%2$s</string>
+    <string name="widget_feels">Feels %1$s</string>
+    <string name="widget_precip_none">No precipitation today</string>
+    <string name="widget_precip_until">%1$s until %2$d:00, up to %3$d%%</string>
+    <string name="widget_precip_span">%1$s %2$d–%3$d h, up to %4$d%%</string>
+    <string name="widget_precip_from">%1$s from %2$d h, up to %3$d%%</string>
+    <string name="widget_line_until">%1$s · until %2$s</string>
+    <string name="widget_line_later">%1$s · %2$s from %3$s</string>
+    <string name="widget_cfg_place">Place</string>
+    <string name="widget_cfg_look">Look</string>
+    <string name="widget_cfg_bare">No backing</string>
+    <string name="widget_cfg_bare_sub">Only the icon and text, right on the wallpaper</string>
+    <string name="widget_cfg_opacity">Widget background</string>
+    <string name="widget_cfg_opacity_hint">Below 45% the text turns white with a shadow so it reads on any wallpaper.</string>
+    <string name="widget_cfg_opacity_glass">0% is nearly clear glass, 100% dense frosted glass.</string>
     <string-array name="compass_points">
         <item>N</item>
         <item>NNE</item>

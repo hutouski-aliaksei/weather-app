@@ -16,22 +16,44 @@
 
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
         <receiver
-            android:name=".widget.GlassTestWidget"
+            android:name=".widget.CleanWidget"
             android:exported="false"
-            android:label="@string/widget_test_name">
+            android:label="@string/widget_clean_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_glass_test_info" />
+                android:resource="@xml/widget_clean_info" />
         </receiver>
+        <receiver
+            android:name=".widget.GlassWidget"
+            android:exported="false"
+            android:label="@string/widget_glass_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_glass_info" />
+        </receiver>
+        <!-- Started by the launcher when a widget is placed or reconfigured, so it must be exported. -->
+        <activity
+            android:name=".widget.WidgetConfigActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
     </application>
 </manifest>

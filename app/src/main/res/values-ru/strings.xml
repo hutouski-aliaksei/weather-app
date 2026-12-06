@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Погода</string>
-    <string name="widget_test_name">Тест: стеклянный виджет</string>
-    <string name="widget_test_desc">Прототип для проверки анимации иконок и стекла</string>
-    <string name="widget_test_temp">3°</string>
-    <string name="widget_test_city">Вильнюс</string>
-    <string name="widget_test_line">↑3° ↓1° · Как −1°</string>
     <string name="cond_clear_day">Ясно</string>
     <string name="cond_clear_night">Ясно</string>
     <string name="cond_partly_day">Малооблачно</string>
@@ -212,6 +207,26 @@
     <string name="credit_onest">Шрифт, SIL Open Font License 1.1</string>
     <string name="credit_libs">Apache License 2.0</string>
     <string name="about_disclaimer">Прогнозы рассчитаны погодными моделями и могут ошибаться. Не полагайтесь на них там, где речь о безопасности, — следите за официальными предупреждениями.</string>
+    <string name="widget_clean_name">Погода · Чистый</string>
+    <string name="widget_clean_desc">Погода сейчас и прогноз на сегодня; 2×2, 4×2 или 4×1</string>
+    <string name="widget_glass_name">Погода · Стекло</string>
+    <string name="widget_glass_desc">Объёмное стекло и реалистичные анимированные иконки</string>
+    <string name="widget_no_data">Откройте приложение, чтобы загрузить прогноз</string>
+    <string name="widget_hi_lo">↑%1$s ↓%2$s</string>
+    <string name="widget_feels">Как %1$s</string>
+    <string name="widget_precip_none">Без осадков в ближайшие сутки</string>
+    <string name="widget_precip_until">%1$s до %2$d ч, до %3$d%%</string>
+    <string name="widget_precip_span">%1$s %2$d–%3$d ч, до %4$d%%</string>
+    <string name="widget_precip_from">%1$s с %2$d ч, до %3$d%%</string>
+    <string name="widget_line_until">%1$s · до %2$s</string>
+    <string name="widget_line_later">%1$s · %2$s с %3$s</string>
+    <string name="widget_cfg_place">Место</string>
+    <string name="widget_cfg_look">Вид</string>
+    <string name="widget_cfg_bare">Без подложки</string>
+    <string name="widget_cfg_bare_sub">Только объёмная иконка и текст прямо на обоях</string>
+    <string name="widget_cfg_opacity">Фон виджета</string>
+    <string name="widget_cfg_opacity_hint">Ниже 45% текст становится белым с тенью, чтобы читаться на любых обоях.</string>
+    <string name="widget_cfg_opacity_glass">0% — почти прозрачное стекло, 100% — плотное матовое.</string>
     <string-array name="compass_points">
         <item>С</item>
         <item>ССВ</item>

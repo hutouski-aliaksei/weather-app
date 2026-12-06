@@ -39,8 +39,27 @@ private enum class Screen { HOME, LOCATIONS, SEARCH, RADAR, SETTINGS, ABOUT }
 class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
 
+    /** A widget tap: show the widget's place. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        openFromWidget(intent)
+    }
+
+    private fun openFromWidget(intent: Intent?) {
+        intent?.getStringExtra(EXTRA_PLACE)?.let { vm.openFromWidget(it) }
+        intent?.removeExtra(EXTRA_PLACE)
+        widgetOpened = true
+    }
+
+    private var widgetOpened by mutableStateOf(false)
+
+    companion object {
+        const val EXTRA_PLACE = "dev.weatherapp.PLACE"
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) openFromWidget(intent)
         enableEdgeToEdge()
         setContent {
             // Nothing is drawn until the settings are read, so a forced theme never flashes the other one.
@@ -58,6 +77,8 @@ class MainActivity : ComponentActivity() {
             WeatherTheme(dark = dark) { CompositionLocalProvider(LocalUnits provides settings.units) {
                 val state by vm.state.collectAsStateWithLifecycle()
                 var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
+                // Opened from a widget: always land on the main screen.
+                LaunchedEffect(widgetOpened) { if (widgetOpened) { screen = Screen.HOME; widgetOpened = false } }
                 // Search opened from the locations list returns there; from the main screen, home.
                 var searchFrom by rememberSaveable { mutableStateOf(Screen.HOME) }
 

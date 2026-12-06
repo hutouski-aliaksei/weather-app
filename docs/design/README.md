@@ -16,7 +16,7 @@
 
 ## Шаг 2.4: проверка виджета на телефоне (Samsung SM-G990B2, Android 16)
 
-Прототип: `GlassTestWidget` + `res/layout/widget_glass_test.xml`, иконки `avd_glass_rain` / `avd_glass_thunder` генерирует [`tools/gen_avd.py`](../../tools/gen_avd.py).
+Прототип этапа 2.4 (`GlassTestWidget`) в этапе 3.6 заменён настоящими виджетами `CleanWidget` и `GlassWidget` (`app/src/main/java/dev/weatherapp/widget/`). Иконки виджетов (108 AVD: «Чистый» светлый/тёмный и «Стекло», ночные — в 8 фазах луны) генерирует [`tools/gen_widget_icons.py`](../../tools/gen_widget_icons.py), разметку 2×1, 2×2, 4×1, 4×2 — [`tools/gen_widget_layouts.py`](../../tools/gen_widget_layouts.py). В разметке виджетов нельзя `Space` и простой `View`.
 
 - **Анимация в виджете работает.** Иконка — `AnimatedVectorDrawable` в неопределённом `ProgressBar`; лаунчер сам крутит анимацию, приложение не будит. Проверено сравнением кадров: обои неподвижны, области капель и молнии меняются.
 - **Градиенты, клиппинг и прозрачность** векторных иконок в виджете отображаются корректно — реалистичный стиль переносится почти один в один.
