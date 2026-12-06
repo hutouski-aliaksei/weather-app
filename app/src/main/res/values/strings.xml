@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weather</string>
+    <string name="hello">Stage 0: the build works.</string>
+    <string name="build_info">Version %1$s · Android %2$s · %3$s</string>
+</resources>

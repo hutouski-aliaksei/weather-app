@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Погода</string>
+    <string name="hello">Этап 0: сборка работает.</string>
+    <string name="build_info">Версия %1$s · Android %2$s · %3$s</string>
+</resources>
