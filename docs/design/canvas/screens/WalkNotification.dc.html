@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Уведомление «Прогулка»</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.bare .gl:not(.ctl){background:none!important;border-color:transparent;box-shadow:none;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.bare .gl:not(.ctl)::before,.bare .gl:not(.ctl)::after{display:none}
+.bare .ts{text-shadow:0 1px 2px rgba(6,10,30,.7),0 0 12px rgba(6,10,30,.45)}
+.bare .tg{filter:drop-shadow(0 2px 3px rgba(6,10,30,.7)) drop-shadow(0 0 10px rgba(6,10,30,.35))}
+.bare .chip{background:none!important;box-shadow:none!important;padding-left:0!important}
+.bare .sep{border-left-color:transparent!important}
+.seg{flex:1;min-height:40px;border-radius:20px;font:inherit;font-size:14px;cursor:pointer}
+.wi-fall{animation:wifall 1.5s ease-in infinite}.wi-hail{animation:wihail 1.6s ease-in infinite}.wi-bob{animation:wibob 3.2s ease-in-out infinite alternate}
+.wi-flake{animation:wiflake 2.6s linear infinite;transform-box:fill-box;transform-origin:center}.wi-spin{animation:wispin 40s linear infinite;transform-box:fill-box;transform-origin:center}
+.wi-flash{animation:wiflash 3s linear infinite}.wi-strike,.wi-cglow{opacity:0;animation:wistrike 4.2s linear infinite}
+.wi-fog{animation:wifog 4s ease-in-out infinite alternate}.wi-fog2{animation-delay:-2s}
+.wi-wind{animation:wisway 2.6s ease-in-out infinite alternate}.wi-wind2{animation-delay:-.9s}.wi-wind3{animation-delay:-1.7s}
+@keyframes wifall{0%{transform:translateY(-5px);opacity:0}20%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+@keyframes wiflake{0%{transform:translate(-1px,-5px) rotate(0deg);opacity:0}25%{opacity:1}100%{transform:translate(2px,8px) rotate(120deg);opacity:0}}
+@keyframes wihail{0%{transform:translateY(-6px);opacity:0}15%{opacity:1}65%{transform:translateY(7px)}78%{transform:translateY(4px)}90%{transform:translateY(7px);opacity:1}100%{transform:translateY(7px);opacity:0}}
+@keyframes wibob{from{transform:translateY(-1px)}to{transform:translateY(1px)}}
+@keyframes wispin{to{transform:rotate(360deg)}}
+@keyframes wiflow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes widrift{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+@keyframes wipulse{from{transform:scale(.93);opacity:.8}to{transform:scale(1.05);opacity:1}}
+@keyframes witw{from{opacity:.2;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+.nb{background:#fbfbf9;border-radius:24px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;color:#16181b;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.act{flex:1;min-height:40px;border:0;border-radius:20px;background:#eceeea;font:inherit;font-size:14px;font-weight:600;color:#16181b}
+</style>
+</helmet>
+<div style="width:390px;height:1180px;box-sizing:border-box;font-family:Onest,system-ui,sans-serif;background:linear-gradient(180deg,#2c3644 0%,#3d4a5a 46%,#f1f2ef 46%);padding:20px 12px 24px;display:flex;flex-direction:column;gap:10px">
+
+<div style="display:flex;justify-content:space-between;align-items:baseline;color:#fff;padding:0 6px 6px">
+<span style="font-size:34px;font-weight:500;letter-spacing:-1px">17:59</span><span style="font-size:13px;opacity:.85">Воскресенье, 6 декабря</span>
+</div>
+
+<sc-for list="{{items}}" as="n" hint-placeholder-count="3">
+<div class="nb">
+<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#5c636b">
+<span style="{{n.dot}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="2"/><path d="M11 21l2-6-3-3 2-5 3 4h4M8 13l-2 8"/></svg></span>
+<span>Погода · Прогулка · Вильнюс</span><span style="margin-left:auto">{{n.when}}</span>
+</div>
+<div style="display:flex;gap:12px;align-items:flex-start">
+<div style="flex:1;display:flex;flex-direction:column;gap:3px">
+<div style="font-size:16px;font-weight:600;line-height:1.3">{{n.title}}</div>
+<div style="font-size:14px;line-height:1.45;color:#3d434a">{{n.body}}</div>
+</div>
+<div style="flex:none;line-height:0"><dc-import name="WeatherIcon" kind="{{n.icon}}" look="clean" size="44" hint-size="44px,44px"></dc-import></div>
+</div>
+<sc-if value="{{n.actions}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;gap:8px;margin-top:4px"><button class="act">Прогноз по часам</button><button class="act">Время уведомления</button></div>
+</sc-if>
+</div>
+</sc-for>
+
+<div style="font-size:13px;color:#5c636b;line-height:1.45;padding:8px 6px 0">Три варианта одного уведомления: оно приходит раз в день в выбранное время и оценивает следующий час.</div>
+
+<section style="background:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;color:#16181b">
+<h2 style="margin:0;font-size:17px;font-weight:600">Как оценивается час</h2>
+<sc-for list="{{rules}}" as="r" hint-placeholder-count="3">
+<div style="display:flex;gap:10px;align-items:flex-start">
+<span style="{{r.dot}}"></span>
+<div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:15px;font-weight:600">{{r.t}}</div><div style="font-size:13px;color:#5c636b;line-height:1.45">{{r.d}}</div></div>
+</div>
+</sc-for>
+<div style="font-size:13px;color:#5c636b;line-height:1.45;border-top:1px solid #eceeea;padding-top:10px">Перед показом прогноз обновляется. Без сети — по данным не старше 3 часов, иначе уведомление пропускается. Если телефон был выключен и время прошло больше чем на 30 минут, вчерашнее уведомление не догоняет.</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dot = (c, s) => ({ flex: 'none', width: s + 'px', height: s + 'px', borderRadius: (s / 2) + 'px', background: c, display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: s > 16 ? '0' : '3px' });
+    const G = '#2e9d5b', Y = '#c98400', R = '#d0473c';
+    return {
+      items: [
+        { dot: dot(G, 20), when: '18:00', icon: 'overcast', actions: true, title: 'Хорошо для прогулки · 18–19 ч', body: '3°, как −1°, без осадков, ветер 13 км/ч. Уже темно, солнце село в 15:54.' },
+        { dot: dot(Y, 20), when: '18:00', icon: 'drizzle', actions: false, title: 'Можно, но возьмите зонт · 18–19 ч', body: '3°, как −1°, морось до 45 %, ветер 13 км/ч.' },
+        { dot: dot(R, 20), when: '18:00', icon: 'rain', actions: false, title: 'Лучше не сейчас · 18–19 ч', body: 'Дождь до 90 %, порывы до 58 км/ч. Лучше после 21:00: 2°, без осадков.' }
+      ],
+      rules: [
+        { dot: dot(G, 12), t: 'Хорошо для прогулки', d: 'Ни одного ограничения из списков ниже.' },
+        { dot: dot(Y, 12), t: 'Можно, но…', d: 'Осадки 30–59 % или морось · «как» от −15 до −5° или от +26 до +30° · порывы 40–54 км/ч · UV 6–7 · воздух «умеренный». Причина в тексте: «возьмите зонт», «оденьтесь теплее».' },
+        { dot: dot(R, 12), t: 'Лучше не сейчас', d: 'Осадки от 60 % или от 0,5 мм/ч · гроза, ледяной дождь, метель · «как» ниже −15° или выше +30° · порывы от 55 км/ч · UV от 8 · воздух «плохой». Подсказывается ближайший хороший час до конца дня.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

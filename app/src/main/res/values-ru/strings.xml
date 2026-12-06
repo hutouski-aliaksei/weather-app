@@ -8,4 +8,6 @@
     <string name="widget_test_temp">3°</string>
     <string name="widget_test_city">Вильнюс</string>
     <string name="widget_test_line">↑3° ↓1° · Как −1°</string>
+    <string name="debug_title">Проверка слоя данных (этап 3.1)</string>
+    <string name="debug_refresh">Обновить из сети</string>
 </resources>

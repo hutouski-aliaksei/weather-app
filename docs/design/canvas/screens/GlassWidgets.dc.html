@@ -18,6 +18,13 @@ body{margin:0}
 .pop{position:absolute;line-height:0;pointer-events:none;filter:drop-shadow(0 10px 12px rgba(10,16,50,.35))}
 .tg{background:linear-gradient(180deg,#ffffff 30%,#cfdcff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 5px rgba(16,24,70,.45))}
 .ts{text-shadow:0 1px 3px rgba(16,24,70,.45)}
+.bare .gl:not(.ctl){background:none!important;border-color:transparent;box-shadow:none;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.bare .gl:not(.ctl)::before,.bare .gl:not(.ctl)::after{display:none}
+.bare .ts{text-shadow:0 1px 2px rgba(6,10,30,.7),0 0 12px rgba(6,10,30,.45)}
+.bare .tg{filter:drop-shadow(0 2px 3px rgba(6,10,30,.7)) drop-shadow(0 0 10px rgba(6,10,30,.35))}
+.bare .chip{background:none!important;box-shadow:none!important;padding-left:0!important}
+.bare .sep{border-left-color:transparent!important}
+.seg{flex:1;min-height:40px;border-radius:20px;font:inherit;font-size:14px;cursor:pointer}
 .wi-fall{animation:wifall 1.5s ease-in infinite}.wi-hail{animation:wihail 1.6s ease-in infinite}.wi-bob{animation:wibob 3.2s ease-in-out infinite alternate}
 .wi-flake{animation:wiflake 2.6s linear infinite;transform-box:fill-box;transform-origin:center}.wi-spin{animation:wispin 40s linear infinite;transform-box:fill-box;transform-origin:center}
 .wi-flash{animation:wiflash 3s linear infinite}.wi-strike,.wi-cglow{opacity:0;animation:wistrike 4.2s linear infinite}
@@ -41,16 +48,22 @@ body{margin:0}
 .wi-drift1{animation:widrift 9s ease-in-out infinite alternate}.wi-drift2{animation:widrift 12s ease-in-out infinite alternate-reverse}.wi-d3{animation-duration:7s}.wi-d4{animation-duration:10s}
 </style>
 </helmet>
-<div style="width:390px;height:1540px;box-sizing:border-box;font-family:Onest,system-ui,sans-serif;position:relative;overflow:hidden;background:linear-gradient(170deg,#1b2a6b 0%,#3b3f9a 38%,#7a4aa8 62%,#e0876a 88%,#f2b36d 100%);padding:24px 16px;display:flex;flex-direction:column;gap:16px">
+<div class="{{rootCls}}" style="width:390px;height:1540px;box-sizing:border-box;font-family:Onest,system-ui,sans-serif;position:relative;overflow:hidden;background:linear-gradient(170deg,#1b2a6b 0%,#3b3f9a 38%,#7a4aa8 62%,#e0876a 88%,#f2b36d 100%);padding:24px 16px;display:flex;flex-direction:column;gap:16px">
 
 <div aria-hidden="true" style="position:absolute;left:30px;top:280px;width:140px;height:140px;border-radius:70px;background:#ff9b7a;opacity:.55"></div>
 <div aria-hidden="true" style="position:absolute;right:20px;top:560px;width:110px;height:110px;border-radius:55px;background:#6fd3ff;opacity:.5"></div>
 <div aria-hidden="true" style="position:absolute;left:140px;top:900px;width:180px;height:180px;border-radius:90px;background:#ffd166;opacity:.45"></div>
 
-<div class="gl" style="border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)">
+<div class="gl ctl" style="border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:rgba(255,255,255,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)">
+<div role="radiogroup" aria-label="Подложка" style="display:flex;gap:6px">
+<button class="seg" role="radio" aria-checked="{{withOn}}" onClick="{{pickWith}}" style="{{segWith}}">С подложкой</button>
+<button class="seg" role="radio" aria-checked="{{bare}}" onClick="{{pickBare}}" style="{{segBare}}">Без подложки</button>
+</div>
+<div style="{{opBlock}}">
 <label for="gop" class="ts" style="display:flex;justify-content:space-between;font-size:14px;font-weight:600"><span>Плотность стекла</span><span>{{opLabel}}</span></label>
 <input id="gop" type="range" min="0" max="100" step="5" value="{{op}}" onChange="{{setOp}}" style="width:100%;height:28px;margin:0;accent-color:#ffffff">
-<div class="ts" style="font-size:12px">0% — почти прозрачное стекло, 100% — плотное матовое</div>
+<div class="ts" style="font-size:12px">{{opHint}}</div>
+</div>
 </div>
 
 <div style="display:flex;gap:16px;align-items:flex-start;margin-top:22px">
@@ -61,7 +74,7 @@ body{margin:0}
 </div>
 <div class="pop" style="right:-14px;top:-44px"><dc-import name="WeatherIcon" kind="overcast" look="glass" size="108" hint-size="108px,108px"></dc-import></div>
 </div>
-<div class="ts" style="flex:1;font-size:13px;color:#fff;line-height:1.45">Иконка вынесена из стекла и выступает над его краем. Тень от неё падает на подложку.</div>
+<div class="ts" style="flex:1;font-size:13px;color:#fff;line-height:1.45">{{iconNote}}</div>
 </div>
 
 <div style="position:relative;width:358px;height:176px;margin-top:26px">
@@ -71,7 +84,7 @@ body{margin:0}
 <div class="ts" style="font-size:14px;font-weight:600;margin-top:4px">Вильнюс</div>
 <div class="ts" style="font-size:12px;opacity:.92">↑3° ↓1° · Как −1°</div>
 </div>
-<div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-left:14px;position:relative;border-left:1px solid rgba(255,255,255,.3)">
+<div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-left:14px;position:relative;border-left:1px solid rgba(255,255,255,.3)" class="sep">
 <div style="display:flex;justify-content:space-between">
 <sc-for list="{{slots}}" as="s" hint-placeholder-count="5">
 <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
@@ -81,7 +94,7 @@ body{margin:0}
 </div>
 </sc-for>
 </div>
-<div class="ts" style="font-size:13px;border-radius:12px;padding:7px 10px;background:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)">Морось 18–22 ч, до 92%</div>
+<div class="ts chip" style="font-size:13px;border-radius:12px;padding:7px 10px;background:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)">Морось 18–22 ч, до 92%</div>
 </div>
 </div>
 <div class="pop" style="left:-10px;top:-46px"><dc-import name="WeatherIcon" kind="overcast" look="glass" size="104" hint-size="104px,104px"></dc-import></div>
@@ -133,14 +146,21 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1540}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { op: 45 }; }
+  constructor(props) { super(props); this.state = { op: 45, bare: false }; }
   renderVals() {
     const op = this.state.op, a = op / 100;
     const top = (0.08 + a * 0.42).toFixed(2), bot = (0.02 + a * 0.22).toFixed(2), blur = Math.round(6 + a * 22);
     const panel = (r, extra) => ({ ...extra, borderRadius: r + 'px', background: `linear-gradient(145deg, rgba(255,255,255,${top}), rgba(255,255,255,${bot}))`, backdropFilter: `blur(${blur}px) saturate(160%)`, WebkitBackdropFilter: `blur(${blur}px) saturate(160%)` });
     const raw = [['15', 3, 0], ['18', 3, 31], ['20', 3, 92], ['22', 3, 34], ['00', 3, 0]];
     const slots = raw.map(([t, temp, p]) => ({ t, temp: temp + '°', bar: { width: '100%', height: (p * 0.36) + 'px', borderRadius: '5px', background: 'linear-gradient(180deg,#bfe3ff,#3f8cff 60%,#1f4fd1)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,.7)' } }));
+    const bare = this.state.bare;
+    const seg = (on) => ({ border: on ? '0' : '1px solid rgba(255,255,255,.55)', background: on ? '#fff' : 'rgba(255,255,255,.12)', color: on ? '#1b2a6b' : '#fff', fontWeight: on ? 600 : 500 });
     return {
+      bare, withOn: !bare, rootCls: bare ? 'bare' : '',
+      pickWith: () => this.setState({ bare: false }), pickBare: () => this.setState({ bare: true }), segWith: seg(!bare), segBare: seg(bare),
+      opBlock: { display: 'flex', flexDirection: 'column', gap: '6px', opacity: bare ? 0.4 : 1, pointerEvents: bare ? 'none' : 'auto' },
+      opHint: bare ? 'Без подложки плотность стекла не используется' : '0% — почти прозрачное стекло, 100% — плотное матовое',
+      iconNote: bare ? 'Подложки нет: объёмная иконка и текст лежат прямо на обоях. Тень у текста сильнее, чтобы он читался на светлых местах.' : 'Иконка вынесена из стекла и выступает над его краем. Тень от неё падает на подложку.',
       op, opLabel: op + '%', setOp: (e) => this.setState({ op: +e.target.value }), slots,
       w22: panel(28, { width: '170px', height: '170px', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }),
       w42: panel(28, { width: '358px', height: '176px', padding: '16px 18px', display: 'flex', gap: '14px' }),

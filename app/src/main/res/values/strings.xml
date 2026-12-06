@@ -8,4 +8,6 @@
     <string name="widget_test_temp">3°</string>
     <string name="widget_test_city">Vilnius</string>
     <string name="widget_test_line">↑3° ↓1° · Feels −1°</string>
+    <string name="debug_title">Data layer check (stage 3.1)</string>
+    <string name="debug_refresh">Refresh from network</string>
 </resources>
