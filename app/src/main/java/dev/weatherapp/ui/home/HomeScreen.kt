@@ -1,0 +1,652 @@
+package dev.weatherapp.ui.home
+
+import android.text.format.DateFormat
+import android.widget.Toast
+import androidx.annotation.StringRes
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsTopHeight
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Text
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import dev.weatherapp.R
+import dev.weatherapp.core.astro.MoonInfo
+import dev.weatherapp.core.astro.MoonPhaseName
+import dev.weatherapp.core.model.AirQuality
+import dev.weatherapp.core.model.AqiLevel
+import dev.weatherapp.core.model.Forecast
+import dev.weatherapp.core.model.WeatherCondition
+import dev.weatherapp.core.units.TemperatureUnit
+import dev.weatherapp.core.units.Units
+import dev.weatherapp.ui.icons.WeatherIcon
+import dev.weatherapp.ui.theme.wc
+import java.time.Duration
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
+import java.util.Locale
+import kotlin.math.roundToInt
+
+// The settings screen (stage 3.5) makes units configurable; until then the agreed defaults.
+private fun temp(c: Double) = Units.formatTemperature(c, TemperatureUnit.CELSIUS)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun HomeScreen(vm: HomeViewModel = viewModel()) {
+    val state by vm.state.collectAsStateWithLifecycle()
+    LifecycleResumeEffect(Unit) {
+        vm.onResume()
+        onPauseOrDispose { }
+    }
+    Box(Modifier.fillMaxSize().background(wc.bg)) {
+        val forecast = state.forecast
+        when {
+            forecast != null -> PullToRefreshBox(isRefreshing = state.refreshing, onRefresh = vm::refresh) {
+                HomeContent(state, forecast)
+            }
+            state.failed -> LoadFailed(onRetry = vm::refresh)
+            else -> CircularProgressIndicator(Modifier.align(Alignment.Center), color = wc.accent)
+        }
+        // Content scrolls under the transparent status bar; keep the clock and icons readable.
+        Box(Modifier.fillMaxWidth().windowInsetsTopHeight(WindowInsets.statusBars).background(wc.bg.copy(alpha = 0.94f)))
+    }
+}
+
+@Composable
+private fun HomeContent(state: HomeUiState, f: Forecast) {
+    val bars = WindowInsets.systemBars.asPaddingValues()
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = bars.calculateTopPadding() + 12.dp, bottom = bars.calculateBottomPadding() + 28.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        item { Header(state) }
+        item { CurrentCard(state, f) }
+        item { HourlyCard(f) }
+        item { DailyCard(f) }
+        item { DetailTiles(f) }
+        item { SunMoonCard(f, state.moon) }
+        f.air?.let { air -> item { AirCard(air) } }
+        item { RadarLink() }
+        item {
+            Text(
+                stringResource(R.string.attribution), Modifier.fillMaxWidth(),
+                fontSize = 11.sp, color = wc.mute, textAlign = TextAlign.Center,
+            )
+        }
+    }
+}
+
+// ---------------------------------------------------------------- header
+
+@Composable
+private fun Header(state: HomeUiState) {
+    val context = LocalContext.current
+    Row(Modifier.fillMaxWidth().height(52.dp), verticalAlignment = Alignment.CenterVertically) {
+        RoundButton(MENU, stringResource(R.string.cd_locations)) {
+            Toast.makeText(context, R.string.coming_locations, Toast.LENGTH_SHORT).show()
+        }
+        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (state.place?.isCurrentLocation == true) {
+                    LineIcon(ARROW, Modifier.size(14.dp).semantics { contentDescription = "" }, wc.accent, fill = true)
+                }
+                Text(state.place?.name.orEmpty(), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = wc.ink, maxLines = 1)
+            }
+            PlaceDots(count = state.placeCount, selected = 0)
+        }
+        RoundButton(GEAR, stringResource(R.string.cd_settings)) {
+            Toast.makeText(context, R.string.coming_settings, Toast.LENGTH_SHORT).show()
+        }
+    }
+}
+
+@Composable
+private fun PlaceDots(count: Int, selected: Int) {
+    val label = stringResource(R.string.cd_place_dots, selected + 1, count)
+    Row(Modifier.semantics { contentDescription = label }, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        repeat(count) { i ->
+            Box(
+                Modifier.size(width = if (i == selected) 16.dp else 6.dp, height = 6.dp)
+                    .background(if (i == selected) wc.ink else wc.dot, RoundedCornerShape(3.dp)),
+            )
+        }
+    }
+}
+
+@Composable
+private fun RoundButton(icon: String, label: String, onClick: () -> Unit) {
+    Box(
+        Modifier.size(44.dp).clip(CircleShape).background(wc.card).clickable(onClickLabel = label, onClick = onClick)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) { LineIcon(icon, Modifier.size(20.dp), wc.ink) }
+}
+
+// ---------------------------------------------------------------- current weather
+
+@Composable
+private fun CurrentCard(state: HomeUiState, f: Forecast) {
+    val c = f.current
+    val today = f.daily.firstOrNull()
+    Card(padding = PaddingValues(20.dp), gap = 14.dp) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top) {
+            Column {
+                Text(temp(c.temperatureC), fontSize = 88.sp, lineHeight = 84.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-3).sp, color = wc.ink)
+                Text(stringResource(c.condition.labelRes()), Modifier.padding(top = 8.dp), fontSize = 18.sp, fontWeight = FontWeight.Medium, color = wc.ink)
+            }
+            WeatherIcon(c.condition, size = 104.dp, animated = true, moonPhase = state.moon?.phase ?: 0.25)
+        }
+        FlowLine {
+            Text(stringResource(R.string.home_feels_like, temp(c.feelsLikeC)), fontSize = 14.sp, color = wc.ink2)
+            if (today != null) Text(stringResource(R.string.home_hi_lo, temp(today.maxC), temp(today.minC)), fontSize = 14.sp, color = wc.ink2)
+            HomeLogic.warmerThanYesterday(today, f.yesterday)?.let { d ->
+                val text = when {
+                    d == 0 -> stringResource(R.string.home_same_as_yesterday)
+                    d > 0 -> stringResource(R.string.home_warmer, "$d°")
+                    else -> stringResource(R.string.home_colder, "${-d}°")
+                }
+                Text(text, fontSize = 14.sp, color = wc.ink2)
+            }
+        }
+        PrecipLine(f)
+        Text(updatedText(state, f), fontSize = 12.sp, color = wc.mute)
+    }
+}
+
+@Composable
+private fun PrecipLine(f: Forecast) {
+    val outlook = remember(f) { HomeLogic.precipOutlook(f.hourly, HomeLogic.isPrecipitating(f.current.condition)) }
+    val fmt = timeFormatter()
+    val (icon, text) = when (outlook) {
+        PrecipOutlook.None -> f.current.condition to stringResource(R.string.precip_none)
+        is PrecipOutlook.Ongoing -> {
+            val what = stringResource(outlook.condition.labelRes())
+            outlook.condition to (
+                outlook.until?.let { stringResource(R.string.precip_now_until, what, it.format(fmt), outlook.maxProbability) }
+                    ?: stringResource(R.string.precip_now_long, what, outlook.maxProbability)
+                )
+        }
+        is PrecipOutlook.Later -> {
+            val what = stringResource(outlook.condition.labelRes())
+            outlook.condition to (
+                outlook.until?.let { stringResource(R.string.precip_later, what, outlook.from.format(fmt), it.format(fmt), outlook.maxProbability) }
+                    ?: stringResource(R.string.precip_later_long, what, outlook.from.format(fmt), outlook.maxProbability)
+                )
+        }
+    }
+    Row(
+        Modifier.fillMaxWidth().background(wc.accentSoft, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        WeatherIcon(icon, size = 22.dp, animated = outlook != PrecipOutlook.None)
+        Text(text, fontSize = 14.sp, color = wc.accentInk)
+    }
+}
+
+@Composable
+private fun updatedText(state: HomeUiState, f: Forecast): String {
+    val fetched = f.fetchedAt.atZone(java.time.ZoneId.systemDefault())
+    val time = fetched.format(timeFormatter())
+    return if (state.offline) {
+        val sameDay = fetched.toLocalDate() == LocalDate.now()
+        val whenText = if (sameDay) time else "${fetched.format(DateTimeFormatter.ofPattern("d MMM", locale())).trimEnd('.')} $time"
+        stringResource(R.string.offline_since, whenText)
+    } else {
+        stringResource(R.string.updated_at, time)
+    }
+}
+
+// ---------------------------------------------------------------- 24 hours
+
+@Composable
+private fun HourlyCard(f: Forecast) {
+    val hourFmt = if (DateFormat.is24HourFormat(LocalContext.current)) DateTimeFormatter.ofPattern("HH") else DateTimeFormatter.ofPattern("ha", locale())
+    Card(padding = PaddingValues(top = 16.dp, bottom = 12.dp), gap = 12.dp) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+            SectionTitle(R.string.hourly_title)
+            Text(stringResource(R.string.hourly_hint), fontSize = 13.sp, color = wc.mute)
+        }
+        LazyRow(contentPadding = PaddingValues(horizontal = 8.dp)) {
+            items(f.hourly.take(24).withIndex().toList(), key = { it.value.time.toString() }) { (i, h) ->
+                val p = h.precipitationProbabilityPct
+                Column(Modifier.width(44.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(temp(h.temperatureC), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = wc.ink)
+                    Box(Modifier.size(width = 14.dp, height = 56.dp).clip(RoundedCornerShape(7.dp)).background(wc.track), contentAlignment = Alignment.BottomCenter) {
+                        // Tiny chances would draw a sliver cut by the rounded track; show at least a round dot.
+                        if (p >= 5) Box(Modifier.fillMaxWidth().height((p * 0.56f).coerceAtLeast(14f).dp).background(wc.accent, RoundedCornerShape(7.dp)))
+                    }
+                    // No fixed height: Onest has taller line metrics than the system font and would be clipped.
+                    Text(if (p >= 20) "$p%" else "", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = wc.accentInk)
+                    Text(if (i == 0) stringResource(R.string.hourly_now) else h.time.format(hourFmt), fontSize = 12.sp, color = wc.mute)
+                }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- 14 days
+
+@Composable
+private fun DailyCard(f: Forecast) {
+    val days = f.daily
+    val lo = days.minOfOrNull { it.minC } ?: 0.0
+    val hi = days.maxOfOrNull { it.maxC } ?: 1.0
+    val span = (hi - lo).coerceAtLeast(1.0)
+    val loc = locale()
+    val dateFmt = remember(loc) { DateTimeFormatter.ofPattern("d MMM", loc) }
+    val today = f.current.time.toLocalDate()
+    Card(padding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp), gap = 0.dp) {
+        SectionTitle(R.string.daily_title, Modifier.padding(bottom = 6.dp))
+        days.forEach { d ->
+            Box(Modifier.fillMaxWidth().height(1.dp).background(wc.line))
+            Row(Modifier.fillMaxWidth().height(46.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(Modifier.width(70.dp)) {
+                    val name = if (d.date == today) stringResource(R.string.daily_today)
+                    else d.date.dayOfWeek.getDisplayName(TextStyle.SHORT_STANDALONE, loc).trimEnd('.').replaceFirstChar { it.titlecase(loc) }
+                    Text(name, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, lineHeight = 17.sp, color = wc.ink, maxLines = 1)
+                    Text(d.date.format(dateFmt).trimEnd('.'), fontSize = 11.sp, color = wc.mute, maxLines = 1)
+                }
+                WeatherIcon(d.condition, size = 30.dp)
+                val p = d.precipitationProbabilityPct
+                Text(if (p >= 20) "$p%" else "", Modifier.width(34.dp), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = wc.accentInk)
+                Text(temp(d.minC), Modifier.width(38.dp), fontSize = 15.sp, color = wc.mute, textAlign = TextAlign.End)
+                RangeBar(
+                    from = ((d.minC - lo) / span).toFloat(), to = ((d.maxC - lo) / span).toFloat(),
+                    color = if (d.maxC <= 0) wc.cold else wc.warm, modifier = Modifier.weight(1f),
+                )
+                Text(temp(d.maxC), Modifier.width(38.dp), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = wc.ink)
+            }
+        }
+    }
+}
+
+@Composable
+private fun RangeBar(from: Float, to: Float, color: Color, modifier: Modifier = Modifier) {
+    BoxWithConstraints(modifier.height(6.dp).clip(RoundedCornerShape(3.dp)).background(wc.track)) {
+        val start = maxWidth * from.coerceIn(0f, 1f)
+        val width = (maxWidth * (to - from).coerceIn(0f, 1f)).coerceAtLeast(6.dp)
+        Box(Modifier.offset(x = start.coerceAtMost(maxWidth - width)).width(width).fillMaxHeight().background(color, RoundedCornerShape(3.dp)))
+    }
+}
+
+// ---------------------------------------------------------------- detail tiles
+
+private data class Tile(@StringRes val key: Int, val value: String, val sub: String)
+
+@Composable
+private fun DetailTiles(f: Forecast) {
+    val c = f.current
+    val today = f.daily.firstOrNull()
+    val loc = locale()
+    val compass = stringArrayResource(R.array.compass_points)
+    val kmh = stringResource(R.string.unit_kmh)
+    val mm = stringResource(R.string.unit_mm)
+    val km = stringResource(R.string.unit_km)
+    val uvMax = today?.uvIndexMax ?: c.uvIndex
+    val tiles = listOf(
+        Tile(R.string.tile_wind, "${c.windKmh.roundToInt()} $kmh", stringResource(R.string.tile_wind_sub, compass[Units.compassIndex(c.windDirectionDeg)], c.gustKmh.roundToInt().toString())),
+        Tile(R.string.tile_humidity, "${c.humidityPct}%", stringResource(R.string.tile_dew_point, temp(c.dewPointC))),
+        Tile(R.string.tile_pressure, "${c.pressureHpa.roundToInt()} ${stringResource(R.string.unit_hpa)}", stringResource(HomeLogic.pressureLevel(c.pressureHpa).labelRes())),
+        Tile(R.string.tile_uv_today, uvMax.roundToInt().toString(), stringResource(HomeLogic.uvLevel(uvMax).labelRes())),
+        Tile(
+            R.string.tile_visibility,
+            if (c.visibilityM < 1000) "${String.format(loc, "%.1f", c.visibilityM / 1000)} $km" else "${(c.visibilityM / 1000).roundToInt()} $km",
+            stringResource(HomeLogic.visibilityLevel(c.visibilityM).labelRes()),
+        ),
+        Tile(R.string.tile_precipitation, "${mmText(c.precipitationMm, loc)} $mm", stringResource(R.string.tile_precip_today, "${mmText(today?.precipitationSumMm ?: 0.0, loc)} $mm")),
+    )
+    Card(padding = PaddingValues(horizontal = 16.dp, vertical = 4.dp), gap = 0.dp) {
+        tiles.chunked(2).forEachIndexed { i, row ->
+            if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(wc.line))
+            Row(Modifier.fillMaxWidth()) {
+                row.forEach { t ->
+                    Column(Modifier.weight(1f).padding(vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(stringResource(t.key), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = wc.ink2)
+                        Text(t.value, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = wc.ink)
+                        Text(t.sub, fontSize = 13.sp, color = wc.mute)
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun mmText(v: Double, loc: Locale) = if (v < 0.05) "0" else String.format(loc, "%.1f", v)
+
+// ---------------------------------------------------------------- sun and moon
+
+@Composable
+private fun SunMoonCard(f: Forecast, moon: MoonInfo?) {
+    val today = f.daily.firstOrNull()
+    val fmt = timeFormatter()
+    Card(padding = PaddingValues(16.dp), gap = 12.dp) {
+        SectionTitle(R.string.sun_moon_title)
+        val rise = today?.sunrise
+        val set = today?.sunset
+        if (rise != null && set != null) {
+            val dayFrom = rise.toLocalTime().toSecondOfDay() / 86400f
+            val dayTo = set.toLocalTime().toSecondOfDay() / 86400f
+            val sunAt = HomeLogic.dayProgress(f.current.time, rise, set)
+            Box(Modifier.fillMaxWidth().height(36.dp)) { SunTrack(dayFrom, dayTo, sunAt) }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text(stringResource(R.string.sunrise_at, rise.format(fmt)), fontSize = 14.sp, color = wc.ink)
+                val len = Duration.between(rise, set)
+                Text(stringResource(R.string.day_length, len.toHours().toInt(), len.toMinutesPart()), fontSize = 14.sp, color = wc.mute)
+                Text(stringResource(R.string.sunset_at, set.format(fmt)), fontSize = 14.sp, color = wc.ink)
+            }
+        } else if (today != null) {
+            Text(stringResource(if (today.daylightSeconds > 43200) R.string.polar_day else R.string.polar_night), fontSize = 14.sp, color = wc.ink)
+        }
+        if (moon != null) {
+            Box(Modifier.fillMaxWidth().height(1.dp).background(wc.line))
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                WeatherIcon(WeatherCondition.CLEAR_NIGHT, size = 56.dp, moonPhase = moon.phase)
+                Column {
+                    Text(
+                        stringResource(R.string.moon_line, stringResource(moon.name.labelRes()), (moon.illumination * 100).roundToInt()),
+                        fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = wc.ink,
+                    )
+                    val loc = locale()
+                    val dayMonth = DateTimeFormatter.ofPattern("d MMMM", loc)
+                    val next = if (moon.nextNewMoon <= moon.nextFullMoon) stringResource(R.string.moon_next_new, moon.nextNewMoon.format(dayMonth))
+                    else stringResource(R.string.moon_next_full, moon.nextFullMoon.format(dayMonth))
+                    Text(next, fontSize = 14.sp, color = wc.mute)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SunTrack(from: Float, to: Float, sunAt: Float?) {
+    val track = wc.track
+    val warm = wc.warm
+    val card = wc.card
+    Canvas(Modifier.fillMaxSize()) {
+        val y = size.height / 2
+        val w = 4.dp.toPx()
+        drawLine(track, Offset(0f, y), Offset(size.width, y), w, StrokeCap.Round)
+        drawLine(warm, Offset(size.width * from, y), Offset(size.width * to, y), w, StrokeCap.Round)
+        if (sunAt != null) {
+            val x = size.width * (from + (to - from) * sunAt)
+            drawCircle(card, 8.dp.toPx(), Offset(x, y))
+            drawCircle(warm, 5.dp.toPx(), Offset(x, y))
+        }
+    }
+}
+
+// ---------------------------------------------------------------- air quality
+
+@Composable
+private fun AirCard(air: AirQuality) {
+    val level = air.level ?: return
+    val loc = locale()
+    Card(padding = PaddingValues(16.dp), gap = 10.dp) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            SectionTitle(R.string.air_title)
+            Text(stringResource(R.string.air_index), fontSize = 13.sp, color = wc.mute)
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            val (bg, ink) = aqiColors(level, wc.dark)
+            Text(
+                air.europeanAqi.toString(),
+                Modifier.background(bg, RoundedCornerShape(10.dp)).padding(horizontal = 12.dp, vertical = 6.dp),
+                fontSize = 15.sp, fontWeight = FontWeight.Bold, color = ink,
+            )
+            Text(stringResource(level.labelRes()), fontSize = 16.sp, fontWeight = FontWeight.Medium, color = wc.ink)
+        }
+        Row(Modifier.fillMaxWidth()) {
+            listOf("PM2.5" to air.pm25, "PM10" to air.pm10, "NO₂" to air.no2, "O₃" to air.o3).forEach { (k, v) ->
+                Column(Modifier.weight(1f)) {
+                    Text(k, fontSize = 13.sp, color = wc.ink2)
+                    Text(v?.let { if (it < 10) String.format(loc, "%.1f", it) else it.roundToInt().toString() } ?: "—", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = wc.ink2)
+                }
+            }
+        }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(wc.line))
+        val p = air.pollen
+        val names = listOf(
+            R.string.pollen_alder to p.alder, R.string.pollen_birch to p.birch, R.string.pollen_grass to p.grass,
+            R.string.pollen_mugwort to p.mugwort, R.string.pollen_ragweed to p.ragweed,
+        ).filter { (it.second ?: 0.0) >= 1.0 }.map { (res, v) -> "${stringResource(res)} ${v!!.roundToInt()}" }
+        Text(
+            if (names.isEmpty()) stringResource(R.string.pollen_none) else stringResource(R.string.pollen_line, names.joinToString(", ")),
+            fontSize = 12.sp, color = wc.mute,
+        )
+    }
+}
+
+private fun aqiColors(level: AqiLevel, dark: Boolean): Pair<Color, Color> = if (!dark) when (level) {
+    AqiLevel.GOOD -> Color(0xFFD8F3EA) to Color(0xFF0D6B4F)
+    AqiLevel.FAIR -> Color(0xFFE6F4D4) to Color(0xFF3C6B12)
+    AqiLevel.MODERATE -> Color(0xFFFFF3C4) to Color(0xFF5C4300)
+    AqiLevel.POOR -> Color(0xFFFFE2CC) to Color(0xFF8A3B00)
+    AqiLevel.VERY_POOR -> Color(0xFFFFD9D9) to Color(0xFF8F1D1D)
+    AqiLevel.EXTREMELY_POOR -> Color(0xFFEEDAF4) to Color(0xFF5D1F73)
+} else when (level) {
+    AqiLevel.GOOD -> Color(0xFF123D30) to Color(0xFF8FE0C3)
+    AqiLevel.FAIR -> Color(0xFF26391A) to Color(0xFFB9E08F)
+    AqiLevel.MODERATE -> Color(0xFF3B3214) to Color(0xFFFFE08A)
+    AqiLevel.POOR -> Color(0xFF45261A) to Color(0xFFFFB98A)
+    AqiLevel.VERY_POOR -> Color(0xFF481E1E) to Color(0xFFFFA3A3)
+    AqiLevel.EXTREMELY_POOR -> Color(0xFF3A1F45) to Color(0xFFE0A8F2)
+}
+
+// ---------------------------------------------------------------- radar link, failure
+
+@Composable
+private fun RadarLink() {
+    val context = LocalContext.current
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(wc.card)
+            .clickable { Toast.makeText(context, R.string.coming_radar, Toast.LENGTH_SHORT).show() }
+            .padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        LineIcon(RADAR, Modifier.size(22.dp), wc.accent)
+        Text(stringResource(R.string.radar_link), Modifier.weight(1f), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = wc.ink)
+        LineIcon(CHEVRON, Modifier.size(20.dp), wc.ink, strokeWidth = 2f)
+    }
+}
+
+@Composable
+private fun LoadFailed(onRetry: () -> Unit) {
+    Column(
+        Modifier.fillMaxSize().padding(32.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(stringResource(R.string.load_failed_title), fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = wc.ink, textAlign = TextAlign.Center)
+        Text(stringResource(R.string.load_failed_text), fontSize = 15.sp, color = wc.mute, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(4.dp))
+        Button(onClick = onRetry) { Text(stringResource(R.string.retry)) }
+    }
+}
+
+// ---------------------------------------------------------------- building blocks
+
+/** A white (dark: graphite) rounded section of the main screen. */
+@Composable
+private fun Card(padding: PaddingValues, gap: Dp, content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().background(wc.card, RoundedCornerShape(20.dp)).padding(padding),
+        verticalArrangement = Arrangement.spacedBy(gap),
+        content = content,
+    )
+}
+
+@Composable
+private fun SectionTitle(@StringRes res: Int, modifier: Modifier = Modifier) {
+    Text(stringResource(res), modifier.semantics { heading() }, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = wc.ink2)
+}
+
+/** A row of short facts that wraps instead of squeezing on narrow phones. */
+@Composable
+private fun FlowLine(content: @Composable () -> Unit) {
+    androidx.compose.foundation.layout.FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) { content() }
+}
+
+private const val MENU = "M4 7h16M4 12h16M4 17h10"
+private const val GEAR = "M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"
+private const val ARROW = "M12 2l7 19-7-4-7 4z"
+private const val RADAR = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10zM12 12l6-6"
+private const val CHEVRON = "M9 5l7 7-7 7"
+
+/** Small line icons from the mockup, on a 24×24 grid. */
+@Composable
+private fun LineIcon(d: String, modifier: Modifier, color: Color, fill: Boolean = false, strokeWidth: Float = 1.8f) {
+    val path = remember(d) { PathParser().parsePathString(d).toPath() }
+    Canvas(modifier) {
+        scale(size.width / 24f, pivot = Offset.Zero) {
+            if (fill) drawPath(path, color)
+            else drawPath(path, color, style = Stroke(strokeWidth, cap = StrokeCap.Round, join = StrokeJoin.Round))
+        }
+    }
+}
+
+@Composable
+private fun locale(): Locale = LocalConfiguration.current.locales[0]
+
+@Composable
+private fun timeFormatter(): DateTimeFormatter {
+    val is24 = DateFormat.is24HourFormat(LocalContext.current)
+    val loc = locale()
+    return remember(is24, loc) { DateTimeFormatter.ofPattern(if (is24) "HH:mm" else "h:mm a", loc) }
+}
+
+// ---------------------------------------------------------------- labels
+
+@StringRes
+fun WeatherCondition.labelRes(): Int = when (this) {
+    WeatherCondition.CLEAR_DAY -> R.string.cond_clear_day
+    WeatherCondition.CLEAR_NIGHT -> R.string.cond_clear_night
+    WeatherCondition.PARTLY_DAY -> R.string.cond_partly_day
+    WeatherCondition.PARTLY_NIGHT -> R.string.cond_partly_night
+    WeatherCondition.CLOUDY -> R.string.cond_cloudy
+    WeatherCondition.OVERCAST -> R.string.cond_overcast
+    WeatherCondition.FOG -> R.string.cond_fog
+    WeatherCondition.RIME_FOG -> R.string.cond_rime_fog
+    WeatherCondition.DRIZZLE -> R.string.cond_drizzle
+    WeatherCondition.FREEZING_DRIZZLE -> R.string.cond_freezing_drizzle
+    WeatherCondition.RAIN -> R.string.cond_rain
+    WeatherCondition.HEAVY_RAIN -> R.string.cond_heavy_rain
+    WeatherCondition.FREEZING_RAIN -> R.string.cond_freezing_rain
+    WeatherCondition.SLEET -> R.string.cond_sleet
+    WeatherCondition.SNOW -> R.string.cond_snow
+    WeatherCondition.HEAVY_SNOW -> R.string.cond_heavy_snow
+    WeatherCondition.SNOW_GRAINS -> R.string.cond_snow_grains
+    WeatherCondition.HAIL -> R.string.cond_hail
+    WeatherCondition.THUNDER -> R.string.cond_thunder
+    WeatherCondition.THUNDER_HAIL -> R.string.cond_thunder_hail
+    WeatherCondition.WIND -> R.string.cond_wind
+    WeatherCondition.BLIZZARD -> R.string.cond_blizzard
+}
+
+@StringRes
+private fun MoonPhaseName.labelRes(): Int = when (this) {
+    MoonPhaseName.NEW -> R.string.moon_new
+    MoonPhaseName.WAXING_CRESCENT -> R.string.moon_waxing_crescent
+    MoonPhaseName.FIRST_QUARTER -> R.string.moon_first_quarter
+    MoonPhaseName.WAXING_GIBBOUS -> R.string.moon_waxing_gibbous
+    MoonPhaseName.FULL -> R.string.moon_full
+    MoonPhaseName.WANING_GIBBOUS -> R.string.moon_waning_gibbous
+    MoonPhaseName.LAST_QUARTER -> R.string.moon_last_quarter
+    MoonPhaseName.WANING_CRESCENT -> R.string.moon_waning_crescent
+}
+
+@StringRes
+private fun AqiLevel.labelRes(): Int = when (this) {
+    AqiLevel.GOOD -> R.string.aqi_good
+    AqiLevel.FAIR -> R.string.aqi_fair
+    AqiLevel.MODERATE -> R.string.aqi_moderate
+    AqiLevel.POOR -> R.string.aqi_poor
+    AqiLevel.VERY_POOR -> R.string.aqi_very_poor
+    AqiLevel.EXTREMELY_POOR -> R.string.aqi_extremely_poor
+}
+
+@StringRes
+private fun UvLevel.labelRes(): Int = when (this) {
+    UvLevel.LOW -> R.string.uv_low
+    UvLevel.MODERATE -> R.string.uv_moderate
+    UvLevel.HIGH -> R.string.uv_high
+    UvLevel.VERY_HIGH -> R.string.uv_very_high
+    UvLevel.EXTREME -> R.string.uv_extreme
+}
+
+@StringRes
+private fun PressureLevel.labelRes(): Int = when (this) {
+    PressureLevel.LOW -> R.string.pressure_low
+    PressureLevel.NORMAL -> R.string.pressure_normal
+    PressureLevel.HIGH -> R.string.pressure_high
+}
+
+@StringRes
+private fun VisibilityLevel.labelRes(): Int = when (this) {
+    VisibilityLevel.VERY_POOR -> R.string.vis_very_poor
+    VisibilityLevel.POOR -> R.string.vis_poor
+    VisibilityLevel.MODERATE -> R.string.vis_moderate
+    VisibilityLevel.GOOD -> R.string.vis_good
+    VisibilityLevel.EXCELLENT -> R.string.vis_excellent
+}

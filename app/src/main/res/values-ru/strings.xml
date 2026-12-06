@@ -1,13 +1,138 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Погода</string>
-    <string name="hello">Этап 0: сборка работает.</string>
-    <string name="build_info">Версия %1$s · Android %2$s · %3$s</string>
     <string name="widget_test_name">Тест: стеклянный виджет</string>
     <string name="widget_test_desc">Прототип для проверки анимации иконок и стекла</string>
     <string name="widget_test_temp">3°</string>
     <string name="widget_test_city">Вильнюс</string>
     <string name="widget_test_line">↑3° ↓1° · Как −1°</string>
-    <string name="debug_title">Проверка слоя данных (этап 3.1)</string>
-    <string name="debug_refresh">Обновить из сети</string>
+    <string name="default_place_name">Вильнюс</string>
+    <string name="cond_clear_day">Ясно</string>
+    <string name="cond_clear_night">Ясно</string>
+    <string name="cond_partly_day">Малооблачно</string>
+    <string name="cond_partly_night">Малооблачно</string>
+    <string name="cond_cloudy">Облачно</string>
+    <string name="cond_overcast">Пасмурно</string>
+    <string name="cond_fog">Туман</string>
+    <string name="cond_rime_fog">Туман с изморозью</string>
+    <string name="cond_drizzle">Морось</string>
+    <string name="cond_freezing_drizzle">Ледяная морось</string>
+    <string name="cond_rain">Дождь</string>
+    <string name="cond_heavy_rain">Ливень</string>
+    <string name="cond_freezing_rain">Ледяной дождь</string>
+    <string name="cond_sleet">Мокрый снег</string>
+    <string name="cond_snow">Снег</string>
+    <string name="cond_heavy_snow">Снегопад</string>
+    <string name="cond_snow_grains">Снежная крупа</string>
+    <string name="cond_hail">Град</string>
+    <string name="cond_thunder">Гроза</string>
+    <string name="cond_thunder_hail">Гроза с градом</string>
+    <string name="cond_wind">Сильный ветер</string>
+    <string name="cond_blizzard">Метель</string>
+    <string name="cd_locations">Локации и закладки</string>
+    <string name="cd_settings">Настройки</string>
+    <string name="cd_place_dots">Локация %1$d из %2$d</string>
+    <string name="cd_current_location">Текущее местоположение</string>
+    <string name="coming_locations">Локации и поиск появятся на следующем шаге</string>
+    <string name="coming_settings">Настройки появятся на одном из следующих шагов</string>
+    <string name="coming_radar">Радар появится на одном из следующих шагов</string>
+    <string name="home_feels_like">Ощущается %1$s</string>
+    <string name="home_hi_lo">↑ %1$s  ↓ %2$s</string>
+    <string name="home_same_as_yesterday">Как вчера</string>
+    <string name="home_warmer">Теплее вчерашнего на %1$s</string>
+    <string name="home_colder">Холоднее вчерашнего на %1$s</string>
+    <string name="precip_none">Без осадков в ближайшие сутки</string>
+    <string name="precip_now_until">%1$s до %2$s, до %3$d%%</string>
+    <string name="precip_now_long">%1$s ближайшие сутки, до %2$d%%</string>
+    <string name="precip_later">%1$s с %2$s до %3$s, до %4$d%%</string>
+    <string name="precip_later_long">%1$s с %2$s, до %3$d%%</string>
+    <string name="updated_at">Обновлено в %1$s · потяните вниз, чтобы обновить</string>
+    <string name="offline_since">Нет сети · данные от %1$s</string>
+    <string name="hourly_title">24 часа</string>
+    <string name="hourly_hint">Вероятность осадков</string>
+    <string name="hourly_now">Сейч.</string>
+    <string name="daily_title">14 дней</string>
+    <string name="daily_today">Сегодня</string>
+    <string name="tile_wind">Ветер</string>
+    <string name="tile_wind_sub">%1$s, порывы %2$s</string>
+    <string name="tile_humidity">Влажность</string>
+    <string name="tile_dew_point">Точка росы %1$s</string>
+    <string name="tile_pressure">Давление</string>
+    <string name="pressure_low">Низкое</string>
+    <string name="pressure_normal">Нормальное</string>
+    <string name="pressure_high">Высокое</string>
+    <string name="tile_uv_today">УФ-индекс сегодня</string>
+    <string name="tile_uv">УФ-индекс</string>
+    <string name="uv_low">Низкий</string>
+    <string name="uv_moderate">Умеренный</string>
+    <string name="uv_high">Высокий</string>
+    <string name="uv_very_high">Очень высокий</string>
+    <string name="uv_extreme">Экстремальный</string>
+    <string name="tile_visibility">Видимость</string>
+    <string name="vis_very_poor">Очень плохая</string>
+    <string name="vis_poor">Плохая</string>
+    <string name="vis_moderate">Средняя</string>
+    <string name="vis_good">Хорошая</string>
+    <string name="vis_excellent">Отличная</string>
+    <string name="tile_precipitation">Осадки</string>
+    <string name="tile_precip_today">За сутки %1$s</string>
+    <string name="unit_kmh">км/ч</string>
+    <string name="unit_hpa">гПа</string>
+    <string name="unit_mm">мм</string>
+    <string name="unit_km">км</string>
+    <string name="sun_moon_title">Солнце и луна</string>
+    <string name="sunrise_at">Восход %1$s</string>
+    <string name="sunset_at">Закат %1$s</string>
+    <string name="day_length">%1$d ч %2$d мин</string>
+    <string name="polar_night">Сегодня солнце не встаёт</string>
+    <string name="polar_day">Сегодня солнце не заходит</string>
+    <string name="moon_line">%1$s · %2$d%%</string>
+    <string name="moon_next_new">Новолуние %1$s</string>
+    <string name="moon_next_full">Полнолуние %1$s</string>
+    <string name="moon_new">Новолуние</string>
+    <string name="moon_waxing_crescent">Растущий серп</string>
+    <string name="moon_first_quarter">Первая четверть</string>
+    <string name="moon_waxing_gibbous">Растущая луна</string>
+    <string name="moon_full">Полнолуние</string>
+    <string name="moon_waning_gibbous">Убывающая луна</string>
+    <string name="moon_last_quarter">Последняя четверть</string>
+    <string name="moon_waning_crescent">Убывающий серп</string>
+    <string name="air_title">Качество воздуха</string>
+    <string name="air_index">European AQI</string>
+    <string name="aqi_good">Хорошее</string>
+    <string name="aqi_fair">Удовлетворительное</string>
+    <string name="aqi_moderate">Умеренное</string>
+    <string name="aqi_poor">Плохое</string>
+    <string name="aqi_very_poor">Очень плохое</string>
+    <string name="aqi_extremely_poor">Крайне плохое</string>
+    <string name="pollen_none">Пыльцы сейчас нет</string>
+    <string name="pollen_line">Пыльца, зёрен/м³: %1$s</string>
+    <string name="pollen_alder">ольха</string>
+    <string name="pollen_birch">берёза</string>
+    <string name="pollen_grass">злаки</string>
+    <string name="pollen_mugwort">полынь</string>
+    <string name="pollen_ragweed">амброзия</string>
+    <string name="radar_link">Радар осадков</string>
+    <string name="attribution">Данные: Open-Meteo.com · CAMS</string>
+    <string name="load_failed_title">Не удалось загрузить прогноз</string>
+    <string name="load_failed_text">Проверьте интернет и попробуйте ещё раз</string>
+    <string name="retry">Повторить</string>
+    <string-array name="compass_points">
+        <item>С</item>
+        <item>ССВ</item>
+        <item>СВ</item>
+        <item>ВСВ</item>
+        <item>В</item>
+        <item>ВЮВ</item>
+        <item>ЮВ</item>
+        <item>ЮЮВ</item>
+        <item>Ю</item>
+        <item>ЮЮЗ</item>
+        <item>ЮЗ</item>
+        <item>ЗЮЗ</item>
+        <item>З</item>
+        <item>ЗСЗ</item>
+        <item>СЗ</item>
+        <item>ССЗ</item>
+    </string-array>
 </resources>

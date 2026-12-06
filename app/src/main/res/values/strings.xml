@@ -1,13 +1,138 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Weather</string>
-    <string name="hello">Stage 0: the build works.</string>
-    <string name="build_info">Version %1$s · Android %2$s · %3$s</string>
     <string name="widget_test_name">Test: glass widget</string>
     <string name="widget_test_desc">Prototype for checking icon animation and the glass look</string>
     <string name="widget_test_temp">3°</string>
     <string name="widget_test_city">Vilnius</string>
     <string name="widget_test_line">↑3° ↓1° · Feels −1°</string>
-    <string name="debug_title">Data layer check (stage 3.1)</string>
-    <string name="debug_refresh">Refresh from network</string>
+    <string name="default_place_name">Vilnius</string>
+    <string name="cond_clear_day">Clear</string>
+    <string name="cond_clear_night">Clear</string>
+    <string name="cond_partly_day">Partly cloudy</string>
+    <string name="cond_partly_night">Partly cloudy</string>
+    <string name="cond_cloudy">Cloudy</string>
+    <string name="cond_overcast">Overcast</string>
+    <string name="cond_fog">Fog</string>
+    <string name="cond_rime_fog">Freezing fog</string>
+    <string name="cond_drizzle">Drizzle</string>
+    <string name="cond_freezing_drizzle">Freezing drizzle</string>
+    <string name="cond_rain">Rain</string>
+    <string name="cond_heavy_rain">Heavy rain</string>
+    <string name="cond_freezing_rain">Freezing rain</string>
+    <string name="cond_sleet">Sleet</string>
+    <string name="cond_snow">Snow</string>
+    <string name="cond_heavy_snow">Heavy snow</string>
+    <string name="cond_snow_grains">Snow grains</string>
+    <string name="cond_hail">Hail</string>
+    <string name="cond_thunder">Thunderstorm</string>
+    <string name="cond_thunder_hail">Thunderstorm with hail</string>
+    <string name="cond_wind">Strong wind</string>
+    <string name="cond_blizzard">Blizzard</string>
+    <string name="cd_locations">Locations and bookmarks</string>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_place_dots">Location %1$d of %2$d</string>
+    <string name="cd_current_location">Current location</string>
+    <string name="coming_locations">Locations and search are coming in the next step</string>
+    <string name="coming_settings">Settings are coming in a later step</string>
+    <string name="coming_radar">The radar is coming in a later step</string>
+    <string name="home_feels_like">Feels like %1$s</string>
+    <string name="home_hi_lo">↑ %1$s  ↓ %2$s</string>
+    <string name="home_same_as_yesterday">Same as yesterday</string>
+    <string name="home_warmer">%1$s warmer than yesterday</string>
+    <string name="home_colder">%1$s colder than yesterday</string>
+    <string name="precip_none">No precipitation in the next 24 hours</string>
+    <string name="precip_now_until">%1$s until %2$s, up to %3$d%%</string>
+    <string name="precip_now_long">%1$s for the next 24 hours, up to %2$d%%</string>
+    <string name="precip_later">%1$s from %2$s to %3$s, up to %4$d%%</string>
+    <string name="precip_later_long">%1$s from %2$s, up to %3$d%%</string>
+    <string name="updated_at">Updated at %1$s · pull down to refresh</string>
+    <string name="offline_since">No connection · data from %1$s</string>
+    <string name="hourly_title">24 hours</string>
+    <string name="hourly_hint">Chance of precipitation</string>
+    <string name="hourly_now">Now</string>
+    <string name="daily_title">14 days</string>
+    <string name="daily_today">Today</string>
+    <string name="tile_wind">Wind</string>
+    <string name="tile_wind_sub">%1$s, gusts %2$s</string>
+    <string name="tile_humidity">Humidity</string>
+    <string name="tile_dew_point">Dew point %1$s</string>
+    <string name="tile_pressure">Pressure</string>
+    <string name="pressure_low">Low</string>
+    <string name="pressure_normal">Normal</string>
+    <string name="pressure_high">High</string>
+    <string name="tile_uv_today">UV index today</string>
+    <string name="tile_uv">UV index</string>
+    <string name="uv_low">Low</string>
+    <string name="uv_moderate">Moderate</string>
+    <string name="uv_high">High</string>
+    <string name="uv_very_high">Very high</string>
+    <string name="uv_extreme">Extreme</string>
+    <string name="tile_visibility">Visibility</string>
+    <string name="vis_very_poor">Very poor</string>
+    <string name="vis_poor">Poor</string>
+    <string name="vis_moderate">Moderate</string>
+    <string name="vis_good">Good</string>
+    <string name="vis_excellent">Excellent</string>
+    <string name="tile_precipitation">Precipitation</string>
+    <string name="tile_precip_today">Today %1$s</string>
+    <string name="unit_kmh">km/h</string>
+    <string name="unit_hpa">hPa</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_km">km</string>
+    <string name="sun_moon_title">Sun and moon</string>
+    <string name="sunrise_at">Sunrise %1$s</string>
+    <string name="sunset_at">Sunset %1$s</string>
+    <string name="day_length">%1$d h %2$d min</string>
+    <string name="polar_night">The sun does not rise today</string>
+    <string name="polar_day">The sun does not set today</string>
+    <string name="moon_line">%1$s · %2$d%%</string>
+    <string name="moon_next_new">New moon %1$s</string>
+    <string name="moon_next_full">Full moon %1$s</string>
+    <string name="moon_new">New moon</string>
+    <string name="moon_waxing_crescent">Waxing crescent</string>
+    <string name="moon_first_quarter">First quarter</string>
+    <string name="moon_waxing_gibbous">Waxing gibbous</string>
+    <string name="moon_full">Full moon</string>
+    <string name="moon_waning_gibbous">Waning gibbous</string>
+    <string name="moon_last_quarter">Last quarter</string>
+    <string name="moon_waning_crescent">Waning crescent</string>
+    <string name="air_title">Air quality</string>
+    <string name="air_index">European AQI</string>
+    <string name="aqi_good">Good</string>
+    <string name="aqi_fair">Fair</string>
+    <string name="aqi_moderate">Moderate</string>
+    <string name="aqi_poor">Poor</string>
+    <string name="aqi_very_poor">Very poor</string>
+    <string name="aqi_extremely_poor">Extremely poor</string>
+    <string name="pollen_none">No pollen now</string>
+    <string name="pollen_line">Pollen, grains/m³: %1$s</string>
+    <string name="pollen_alder">alder</string>
+    <string name="pollen_birch">birch</string>
+    <string name="pollen_grass">grass</string>
+    <string name="pollen_mugwort">mugwort</string>
+    <string name="pollen_ragweed">ragweed</string>
+    <string name="radar_link">Precipitation radar</string>
+    <string name="attribution">Data: Open-Meteo.com · CAMS</string>
+    <string name="load_failed_title">Could not load the forecast</string>
+    <string name="load_failed_text">Check the internet connection and try again</string>
+    <string name="retry">Try again</string>
+    <string-array name="compass_points">
+        <item>N</item>
+        <item>NNE</item>
+        <item>NE</item>
+        <item>ENE</item>
+        <item>E</item>
+        <item>ESE</item>
+        <item>SE</item>
+        <item>SSE</item>
+        <item>S</item>
+        <item>SSW</item>
+        <item>SW</item>
+        <item>WSW</item>
+        <item>W</item>
+        <item>WNW</item>
+        <item>NW</item>
+        <item>NNW</item>
+    </string-array>
 </resources>

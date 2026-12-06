@@ -53,6 +53,9 @@ class WeatherRepository(
         }
     }
 
+    /** The last saved forecast for [place], whatever its age; no network. For an instant first screen. */
+    suspend fun cached(place: Place): Forecast? = cache.read(place.id)?.toForecast(place)
+
     suspend fun search(query: String, uiLanguage: String): List<Place> =
         client.search(query, uiLanguage).map(ForecastMapper::toPlace)
 
