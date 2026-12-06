@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Виджеты</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes drop{0%{transform:translateY(-4px);opacity:0}25%{opacity:1}100%{transform:translateY(7px);opacity:0}}
+@keyframes sway{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
+.dp{animation:drop 1.3s linear infinite}.d2{animation-delay:.43s}.d3{animation-delay:.86s}
+.cl{animation:sway 3s ease-in-out infinite alternate}
+</style>
+</helmet>
+<div style="width:390px;height:1180px;box-sizing:border-box;font-family:Onest,system-ui,sans-serif;background:#4b5d6e;padding:24px 16px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden">
+<div aria-hidden="true" style="position:absolute;left:-80px;top:420px;width:360px;height:360px;border-radius:180px;background:#6e8a73"></div>
+<div aria-hidden="true" style="position:absolute;right:-120px;top:40px;width:320px;height:320px;border-radius:160px;background:#c79b62"></div>
+<div aria-hidden="true" style="position:absolute;right:-40px;top:820px;width:260px;height:260px;border-radius:130px;background:#8aa3c2"></div>
+
+<div style="position:relative;background:#fff;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;color:#16181b">
+<label for="op" style="display:flex;justify-content:space-between;font-size:14px;font-weight:600"><span>Фон виджета</span><span>{{opLabel}}</span></label>
+<input id="op" type="range" min="0" max="100" step="5" value="{{op}}" onChange="{{setOp}}" style="width:100%;height:28px;margin:0;accent-color:#2f6fd6">
+<div style="font-size:12px;color:#5c636b">Подвигайте: так настройка будет выглядеть на телефоне</div>
+</div>
+
+<div style="position:relative;font-size:13px;font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)">Светлая тема · 2×2, 4×2, 4×1</div>
+<div style="position:relative;display:flex;gap:16px;align-items:flex-start">
+<div style="width:170px;height:170px;box-sizing:border-box;border-radius:28px;background:{{L.bg}};color:{{L.ink}};text-shadow:{{L.sh}};padding:16px;display:flex;flex-direction:column;justify-content:space-between">
+<div style="display:flex;justify-content:space-between;align-items:flex-start">
+<div style="font-size:14px;font-weight:600">Вильнюс</div>
+<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><g class="cl"><path d="M6 12.5h11a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.5 1.5A2.8 2.8 0 0 0 6 12.5z" fill="{{L.cloud}}"/></g><path class="dp" d="M8 15l-1 3h1.4l1-3z" fill="{{L.drop}}"/><path class="dp d2" d="M12 15l-1 3h1.4l1-3z" fill="{{L.drop}}"/><path class="dp d3" d="M16 15l-1 3h1.4l1-3z" fill="{{L.drop}}"/></svg>
+</div>
+<div><div style="font-size:48px;font-weight:600;line-height:1;letter-spacing:-2px">3°</div><div style="font-size:13px;color:{{L.mute}};margin-top:4px">Пасмурно · ↑3° ↓1°</div></div>
+</div>
+<div style="flex:1;font-size:13px;color:#fff;line-height:1.45;padding-top:4px;text-shadow:0 1px 2px rgba(0,0,0,.45)">Ниже 45% светлая тема переключает текст на белый с тенью, иначе тёмный текст пропадёт на тёмных обоях.</div>
+</div>
+
+<div style="position:relative;width:358px;height:170px;box-sizing:border-box;border-radius:28px;background:{{L.bg}};color:{{L.ink}};text-shadow:{{L.sh}};padding:16px 18px;display:flex;gap:16px">
+<div style="width:118px;display:flex;flex-direction:column;justify-content:space-between">
+<div style="font-size:14px;font-weight:600">Вильнюс</div>
+<svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><g class="cl"><path d="M6 12.5h11a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.5 1.5A2.8 2.8 0 0 0 6 12.5z" fill="{{L.cloud}}"/></g><path class="dp" d="M8 15l-1 3h1.4l1-3z" fill="{{L.drop}}"/><path class="dp d2" d="M12 15l-1 3h1.4l1-3z" fill="{{L.drop}}"/><path class="dp d3" d="M16 15l-1 3h1.4l1-3z" fill="{{L.drop}}"/></svg>
+<div><div style="font-size:42px;font-weight:600;line-height:1;letter-spacing:-2px">3°</div><div style="font-size:12px;color:{{L.mute}};margin-top:4px">↑3° ↓1° · Как −1°</div></div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;border-left:1px solid {{L.line}};padding-left:14px">
+<div style="display:flex;justify-content:space-between">
+<sc-for list="{{L.slots}}" as="s" hint-placeholder-count="5">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+<div style="font-size:12px;color:{{L.mute}}">{{s.t}}</div>
+<div style="height:34px;width:8px;border-radius:4px;background:{{L.line}};display:flex;align-items:flex-end;overflow:hidden"><div style="{{s.bar}}"></div></div>
+<div style="font-size:15px;font-weight:600">{{s.temp}}</div>
+</div>
+</sc-for>
+</div>
+<div style="font-size:13px;color:{{L.chipInk}};background:{{L.chip}};border-radius:10px;padding:7px 10px">Морось 18–22 ч, до 92%</div>
+</div>
+</div>
+
+<div style="position:relative;width:358px;height:76px;box-sizing:border-box;border-radius:38px;background:{{L.bg}};color:{{L.ink}};text-shadow:{{L.sh}};padding:0 20px;display:flex;align-items:center;gap:12px">
+<svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><g class="cl"><path d="M6 12.5h11a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.5 1.5A2.8 2.8 0 0 0 6 12.5z" fill="{{L.cloud}}"/></g><path class="dp" d="M8 15l-1 3h1.4l1-3z" fill="{{L.drop}}"/><path class="dp d2" d="M12 15l-1 3h1.4l1-3z" fill="{{L.drop}}"/></svg>
+<div style="font-size:30px;font-weight:600;letter-spacing:-1px">3°</div>
+<div style="flex:1;font-size:13px;line-height:1.35"><b>Вильнюс</b><br><span style="color:{{L.mute}}">Пасмурно · морось с 18:00</span></div>
+<div style="font-size:13px;color:{{L.mute}}">↑3° ↓1°</div>
+</div>
+
+<div style="position:relative;font-size:13px;font-weight:600;color:#fff;margin-top:10px;text-shadow:0 1px 2px rgba(0,0,0,.4)">Тёмная тема (по системе)</div>
+<div style="position:relative;display:flex;gap:16px;align-items:flex-start">
+<div style="width:170px;height:170px;box-sizing:border-box;border-radius:28px;background:{{D.bg}};color:{{D.ink}};text-shadow:{{D.sh}};padding:16px;display:flex;flex-direction:column;justify-content:space-between">
+<div style="display:flex;justify-content:space-between;align-items:flex-start">
+<div style="font-size:14px;font-weight:600">Вильнюс</div>
+<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><g class="cl"><path d="M6 12.5h11a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.5 1.5A2.8 2.8 0 0 0 6 12.5z" fill="{{D.cloud}}"/></g><path class="dp" d="M8 15l-1 3h1.4l1-3z" fill="{{D.drop}}"/><path class="dp d2" d="M12 15l-1 3h1.4l1-3z" fill="{{D.drop}}"/><path class="dp d3" d="M16 15l-1 3h1.4l1-3z" fill="{{D.drop}}"/></svg>
+</div>
+<div><div style="font-size:48px;font-weight:600;line-height:1;letter-spacing:-2px">3°</div><div style="font-size:13px;color:{{D.mute}};margin-top:4px">Пасмурно · ↑3° ↓1°</div></div>
+</div>
+<div style="flex:1;font-size:13px;color:#fff;line-height:1.45;padding-top:4px;text-shadow:0 1px 2px rgba(0,0,0,.45)">По нажатию виджет открывает приложение на этой локации. Обновление по расписанию из настроек.</div>
+</div>
+
+<div style="position:relative;width:358px;height:170px;box-sizing:border-box;border-radius:28px;background:{{D.bg}};color:{{D.ink}};text-shadow:{{D.sh}};padding:16px 18px;display:flex;gap:16px">
+<div style="width:118px;display:flex;flex-direction:column;justify-content:space-between">
+<div style="font-size:14px;font-weight:600">Вильнюс</div>
+<svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><g class="cl"><path d="M6 12.5h11a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.5 1.5A2.8 2.8 0 0 0 6 12.5z" fill="{{D.cloud}}"/></g><path class="dp" d="M8 15l-1 3h1.4l1-3z" fill="{{D.drop}}"/><path class="dp d2" d="M12 15l-1 3h1.4l1-3z" fill="{{D.drop}}"/><path class="dp d3" d="M16 15l-1 3h1.4l1-3z" fill="{{D.drop}}"/></svg>
+<div><div style="font-size:42px;font-weight:600;line-height:1;letter-spacing:-2px">3°</div><div style="font-size:12px;color:{{D.mute}};margin-top:4px">↑3° ↓1° · Как −1°</div></div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;border-left:1px solid {{D.line}};padding-left:14px">
+<div style="display:flex;justify-content:space-between">
+<sc-for list="{{D.slots}}" as="s" hint-placeholder-count="5">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+<div style="font-size:12px;color:{{D.mute}}">{{s.t}}</div>
+<div style="height:34px;width:8px;border-radius:4px;background:{{D.line}};display:flex;align-items:flex-end;overflow:hidden"><div style="{{s.bar}}"></div></div>
+<div style="font-size:15px;font-weight:600">{{s.temp}}</div>
+</div>
+</sc-for>
+</div>
+<div style="font-size:13px;color:{{D.chipInk}};background:{{D.chip}};border-radius:10px;padding:7px 10px">Морось 18–22 ч, до 92%</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { op: 100 }; }
+  renderVals() {
+    const op = this.state.op, a = op / 100;
+    const raw = [['15', 3, 0], ['18', 3, 31], ['20', 3, 92], ['22', 3, 34], ['00', 3, 0]];
+    const slots = (color) => raw.map(([t, temp, p]) => ({ t, temp: temp + '°', bar: { width: '100%', height: (p * 0.34) + 'px', background: color, borderRadius: '4px' } }));
+    const lightText = a < 0.45;
+    const L = lightText
+      ? { bg: `rgba(255,255,255,${a})`, ink: '#ffffff', mute: '#eef1f4', sh: '0 1px 3px rgba(0,0,0,.55)', line: 'rgba(255,255,255,.35)', cloud: '#eef1f4', drop: '#cfe2ff', chip: 'rgba(0,0,0,.22)', chipInk: '#ffffff', slots: slots('#cfe2ff') }
+      : { bg: `rgba(255,255,255,${a})`, ink: '#16181b', mute: '#4a5158', sh: 'none', line: 'rgba(22,24,27,.1)', cloud: '#b5bdc7', drop: '#2f6fd6', chip: `rgba(234,241,252,${a})`, chipInk: '#1d4fa3', slots: slots('#2f6fd6') };
+    const D = { bg: `rgba(26,29,35,${a})`, ink: '#eceef1', mute: '#c4c9d0', sh: a < 0.45 ? '0 1px 3px rgba(0,0,0,.55)' : 'none', line: 'rgba(255,255,255,.14)', cloud: '#8a929d', drop: '#8fb5ff', chip: `rgba(28,42,68,${Math.max(a, 0.35)})`, chipInk: '#cfe0ff', slots: slots('#8fb5ff') };
+    return { op, opLabel: op + '%', setOp: (e) => this.setState({ op: +e.target.value }), L, D };
+  }
+}
+</script>
+</body>
+</html>

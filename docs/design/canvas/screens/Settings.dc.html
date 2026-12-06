@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Настройки</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16181b}a:hover{color:#2f6fd6}
+.sw{appearance:none;-webkit-appearance:none;margin:0;flex:none;width:52px;height:32px;border-radius:16px;background:#c9cdd2;position:relative;cursor:pointer;transition:background .15s}
+.sw::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:12px;background:#fff;transition:left .15s}
+.sw:checked{background:#2f6fd6}.sw:checked::after{left:24px}
+.sw:focus-visible{outline:2px solid #1d4fa3;outline-offset:2px}
+</style>
+</helmet>
+<div style="width:390px;min-height:2540px;box-sizing:border-box;font-family:Onest,system-ui,sans-serif;color:#16181b;background:#f1f2ef;padding:12px 16px 28px;display:flex;flex-direction:column;gap:12px">
+
+<header style="display:flex;align-items:center;gap:8px;height:52px">
+<a href="Home.dc.html" aria-label="Назад" style="width:44px;height:44px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+<h1 style="margin:0;font-size:22px;font-weight:700">Настройки</h1>
+</header>
+
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<section style="display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:8px 4px 0;font-size:15px;font-weight:600;color:#3d434a">{{g.title}}</h2>
+<div style="background:#fff;border-radius:20px;padding:4px 16px">
+<sc-for list="{{g.choices}}" as="c" hint-placeholder-count="2">
+<div style="padding:12px 0;border-bottom:1px solid #eceeea;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:16px">{{c.label}}</div>
+<div role="radiogroup" aria-label="{{c.label}}" style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{c.opts}}" as="o" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{o.sel}}" onClick="{{o.pick}}" style="{{o.style}}">{{o.t}}</button>
+</sc-for>
+</div>
+<sc-if value="{{c.hint}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;color:#5c636b;line-height:1.45">{{c.hint}}</div></sc-if>
+</div>
+</sc-for>
+<sc-for list="{{g.toggles}}" as="s" hint-placeholder-count="2">
+<label style="display:flex;align-items:center;gap:12px;padding:12px 0;min-height:44px;border-bottom:1px solid #eceeea;cursor:pointer">
+<span style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-size:16px">{{s.label}}</span><span style="font-size:13px;color:#5c636b;line-height:1.4">{{s.sub}}</span></span>
+<input type="checkbox" class="sw" checked="{{s.on}}" onChange="{{s.flip}}">
+</label>
+</sc-for>
+<sc-for list="{{g.sliders}}" as="r" hint-placeholder-count="1">
+<div style="padding:12px 0;border-bottom:1px solid #eceeea;display:flex;flex-direction:column;gap:8px">
+<label for="{{r.id}}" style="display:flex;justify-content:space-between;font-size:16px"><span>{{r.label}}</span><span style="font-weight:600">{{r.val}}</span></label>
+<input id="{{r.id}}" type="range" min="0" max="100" step="5" value="{{r.v}}" onChange="{{r.set}}" style="width:100%;height:28px;margin:0;accent-color:#2f6fd6">
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#5c636b"><span>Прозрачный</span><span>Непрозрачный</span></div>
+<div style="font-size:13px;color:#5c636b;line-height:1.45">{{r.hint}}</div>
+</div>
+</sc-for>
+<sc-for list="{{g.links}}" as="l" hint-placeholder-count="1">
+<a href="#" style="display:flex;align-items:center;gap:12px;padding:14px 0;min-height:44px;box-sizing:border-box;border-bottom:1px solid #eceeea;text-decoration:none;color:#16181b">
+<span style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-size:16px">{{l.label}}</span><span style="font-size:13px;color:#5c636b">{{l.sub}}</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9aa1ab" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+</a>
+</sc-for>
+</div>
+</section>
+</sc-for>
+
+<div style="font-size:12px;color:#5c636b;text-align:center;line-height:1.6;padding-top:8px">Погода 0.1 · Данные: Open-Meteo.com (CC BY 4.0), CAMS, RainViewer, MeteoAlarm · Карта © OpenMapTiles © OpenStreetMap</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2540}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: { freq: '1 ч', temp: '°C', wind: 'км/ч', press: 'гПа', rain: 'мм', theme: 'Системная', lang: 'Как в системе', wstyle: 'Чистый' }, op: 80,
+      on: { wifi: false, soon: true, change: true, alarm: true, morning: true, charts: false, yday: true, pollen: true, tile: true } };
+  }
+  renderVals() {
+    const S = this.state;
+    const choice = (key, label, opts, hint) => ({ label, hint: hint || '', opts: opts.map((t) => {
+      const sel = S.sel[key] === t;
+      return { t, sel, pick: () => this.setState({ sel: { ...S.sel, [key]: t } }),
+        style: { minHeight: '40px', padding: '0 14px', borderRadius: '20px', border: sel ? '0' : '1px solid #dfe2e5', background: sel ? '#16181b' : '#fff', color: sel ? '#fff' : '#16181b', font: 'inherit', fontSize: '14px', fontWeight: sel ? 600 : 500, cursor: 'pointer' } };
+    }) });
+    const tog = (key, label, sub) => ({ label, sub, on: !!S.on[key], flip: () => this.setState({ on: { ...S.on, [key]: !S.on[key] } }) });
+    const groups = [
+      { title: 'Обновление', choices: [choice('freq', 'Как часто обновлять погоду', ['15 мин', '30 мин', '1 ч', '3 ч', 'Вручную'], 'Чаще 15 минут Android не разрешает. На Xiaomi и Samsung для точного обновления отключите для приложения оптимизацию батареи.')],
+        toggles: [tog('wifi', 'Только по Wi-Fi', 'В мобильной сети обновлять только при открытии приложения')], links: [{ label: 'Оптимизация батареи', sub: 'Сейчас включена · открыть системные настройки' }] },
+      { title: 'Единицы', choices: [choice('temp', 'Температура', ['°C', '°F']), choice('wind', 'Ветер', ['км/ч', 'м/с', 'миль/ч']), choice('press', 'Давление', ['гПа', 'мм рт. ст.']), choice('rain', 'Осадки', ['мм', 'дюймы'])], toggles: [], links: [] },
+      { title: 'Оформление', choices: [choice('theme', 'Тема', ['Системная', 'Светлая', 'Тёмная']), choice('lang', 'Язык', ['Как в системе', 'Русский', 'English'])], toggles: [], links: [] },
+      { title: 'Уведомления', choices: [], toggles: [
+        tog('soon', 'Скоро дождь', 'Если в ближайшие 1–2 часа ожидаются осадки'),
+        tog('change', 'Резкая смена погоды', 'Похолодание, сильный ветер, первый снег'),
+        tog('alarm', 'Официальные предупреждения', 'MeteoAlarm: жёлтый уровень и выше'),
+        tog('morning', 'Утренний прогноз', 'Каждый день в 07:30')], links: [{ label: 'Для какой локации', sub: 'Моё местоположение' }] },
+      { title: 'Главный экран', choices: [], toggles: [
+        tog('charts', 'Графики', 'Температура и осадки графиком вместо списка'),
+        tog('yday', 'Сравнение со вчера', '«Теплее на 2°», «Как вчера»'),
+        tog('pollen', 'Пыльца', 'Показывать в сезон цветения'),
+        tog('tile', 'Плитка в быстрых настройках', 'Температура в шторке уведомлений')], links: [] },
+      { title: 'Виджет', choices: [choice('wstyle', 'Стиль виджета', ['Чистый', 'Стекло'])], toggles: [],
+        sliders: [{ id: 'wop', label: 'Фон виджета', v: S.op, val: S.op + '%', set: (e) => this.setState({ op: +e.target.value }),
+          hint: 'При слабом фоне текст становится светлым и получает тень, чтобы читаться на любых обоях.' }],
+        links: [{ label: 'Локация виджета', sub: 'Моё местоположение' }] },
+      { title: 'О приложении', choices: [], toggles: [], links: [{ label: 'Источники данных и лицензии', sub: 'Open-Meteo, RainViewer, MeteoAlarm, OpenStreetMap' }] }
+    ];
+    return { groups: groups.map((g) => ({ sliders: [], ...g })) };
+  }
+}
+</script>
+</body>
+</html>

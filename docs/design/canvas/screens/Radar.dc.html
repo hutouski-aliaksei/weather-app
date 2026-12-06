@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Радар осадков</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16181b}a:hover{color:#2f6fd6}
+@keyframes mv{from{transform:translate(-18px,6px)}to{transform:translate(18px,-6px)}}
+.rd{animation:mv 6s linear infinite alternate}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;font-family:Onest,system-ui,sans-serif;color:#16181b;background:#ecebe4">
+
+<svg aria-hidden="true" style="position:absolute;inset:0" width="390" height="844" viewBox="0 0 390 844">
+<path d="M0 0h52c-8 60-14 120-18 190c-4 60 2 120-6 190c-6 50-18 90-28 120z" fill="#b9d3e3"/>
+<path d="M34 230c4 50 2 110-4 170" fill="none" stroke="#b9d3e3" stroke-width="6"/>
+<path d="M0 520c60-20 120 10 170 40s110 60 220 40" fill="none" stroke="#c9c6bb" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M60 0c40 40 120 70 200 60s100-20 130-30" fill="none" stroke="#c9c6bb" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M38 268L204 457L287 506M204 457L250 220M287 506L330 300" fill="none" stroke="#f6f5ef" stroke-width="5"/>
+<g class="rd">
+<path d="M60 560c40-40 90-30 120-60s60-20 80 10s-10 70-60 80s-120 20-140-30z" fill="#5fb0f5" fill-opacity=".55"/>
+<path d="M110 560c20-20 50-16 64-30s30-6 36 8s-12 30-40 34s-52 6-60-12z" fill="#2f6fd6" fill-opacity=".6"/>
+<path d="M300 150c30-10 60 0 70 20s-20 40-50 36s-46-40-20-56z" fill="#5fb0f5" fill-opacity=".45"/>
+</g>
+<circle cx="287" cy="506" r="9" fill="#2f6fd6" fill-opacity=".18"/><circle cx="287" cy="506" r="5" fill="#2f6fd6" stroke="#fff" stroke-width="2"/>
+</svg>
+<div style="position:absolute;left:296px;top:494px;font-size:13px;font-weight:600">Вильнюс</div>
+<div style="position:absolute;left:212px;top:446px;font-size:13px;color:#3d434a">Каунас</div>
+<div style="position:absolute;left:46px;top:258px;font-size:13px;color:#3d434a">Клайпеда</div>
+
+<header style="position:absolute;left:16px;right:16px;top:12px;display:flex;align-items:center;gap:8px">
+<a href="Home.dc.html" aria-label="Назад" style="width:44px;height:44px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.12)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+<div style="flex:1;height:44px;border-radius:22px;background:#fff;display:flex;align-items:center;padding:0 16px;font-size:16px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.12)">Радар осадков</div>
+<button aria-label="К моему местоположению" style="width:44px;height:44px;border-radius:22px;border:0;background:#fff;color:#2f6fd6;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.12)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+</header>
+
+<div style="position:absolute;left:16px;top:70px;background:rgba(255,255,255,.92);border-radius:12px;padding:8px 10px;font-size:12px;color:#3d434a;max-width:220px">Схема. В приложении здесь будет карта OpenFreeMap и слой RainViewer</div>
+
+<div style="position:absolute;right:16px;top:70px;display:flex;flex-direction:column;gap:8px">
+<button aria-label="Приблизить" style="width:44px;height:44px;border-radius:12px;border:0;background:#fff;font-size:22px;box-shadow:0 1px 4px rgba(0,0,0,.12)">+</button>
+<button aria-label="Отдалить" style="width:44px;height:44px;border-radius:12px;border:0;background:#fff;font-size:22px;box-shadow:0 1px 4px rgba(0,0,0,.12)">−</button>
+</div>
+
+<div style="position:absolute;left:12px;right:12px;bottom:16px;background:#fff;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 2px 10px rgba(0,0,0,.12)">
+<div style="display:flex;align-items:center;gap:12px">
+<button aria-label="Пауза" style="width:48px;height:48px;border-radius:24px;border:0;background:#2f6fd6;color:#fff;display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:18px;font-weight:700">12:10</span><span style="font-size:13px;color:#5c636b">30 мин назад</span></div>
+<div style="position:relative;height:20px">
+<div style="position:absolute;left:0;right:0;top:8px;height:4px;border-radius:2px;background:#eceeea"></div>
+<div style="position:absolute;left:0;width:75%;top:8px;height:4px;border-radius:2px;background:#2f6fd6"></div>
+<div style="position:absolute;left:75%;top:2px;width:16px;height:16px;margin-left:-8px;border-radius:8px;background:#fff;border:3px solid #2f6fd6;box-sizing:border-box"></div>
+</div>
+<div style="display:flex;justify-content:space-between;font-size:11px;color:#5c636b"><span>10:40</span><span>11:20</span><span>12:00</span><span>12:40</span></div>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#5c636b">
+<span>Слабые</span>
+<span style="flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#9fd3ff,#5fb0f5,#2f6fd6,#f2d13d,#f28c28,#d62f2f)"></span>
+<span>Сильные</span>
+</div>
+<div style="font-size:11px;color:#5c636b">Радар: RainViewer · Карта: © OpenMapTiles © OpenStreetMap</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

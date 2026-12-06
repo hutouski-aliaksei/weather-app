@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Виджеты: стекло</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.gl{position:relative;overflow:hidden;box-sizing:border-box;border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),inset 1px 0 0 rgba(255,255,255,.35),inset 0 -10px 22px rgba(255,255,255,.10),inset 0 -1px 0 rgba(255,255,255,.25),0 22px 40px -8px rgba(12,18,52,.55),0 4px 10px rgba(12,18,52,.25);color:#fff}
+.gl::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(155deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.08) 34%,rgba(255,255,255,0) 60%);pointer-events:none}
+.gl::after{content:"";position:absolute;left:8%;right:8%;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);pointer-events:none}
+.pop{position:absolute;line-height:0;pointer-events:none;filter:drop-shadow(0 10px 12px rgba(10,16,50,.35))}
+.tg{background:linear-gradient(180deg,#ffffff 30%,#cfdcff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 5px rgba(16,24,70,.45))}
+.ts{text-shadow:0 1px 3px rgba(16,24,70,.45)}
+.wi-fall{animation:wifall 1.5s ease-in infinite}.wi-hail{animation:wihail 1.6s ease-in infinite}.wi-bob{animation:wibob 3.2s ease-in-out infinite alternate}
+.wi-flake{animation:wiflake 2.6s linear infinite;transform-box:fill-box;transform-origin:center}.wi-spin{animation:wispin 40s linear infinite;transform-box:fill-box;transform-origin:center}
+.wi-flash{animation:wiflash 3s linear infinite}.wi-strike,.wi-cglow{opacity:0;animation:wistrike 4.2s linear infinite}
+.wi-fog{animation:wifog 4s ease-in-out infinite alternate}.wi-fog2{animation-delay:-2s}
+.wi-wind{animation:wisway 2.6s ease-in-out infinite alternate}.wi-wind2{animation-delay:-.9s}.wi-wind3{animation-delay:-1.7s}
+@keyframes wifall{0%{transform:translateY(-5px);opacity:0}20%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+@keyframes wiflake{0%{transform:translate(-1px,-5px) rotate(0deg);opacity:0}25%{opacity:1}100%{transform:translate(2px,8px) rotate(120deg);opacity:0}}
+@keyframes wihail{0%{transform:translateY(-6px);opacity:0}15%{opacity:1}65%{transform:translateY(7px)}78%{transform:translateY(4px)}90%{transform:translateY(7px);opacity:1}100%{transform:translateY(7px);opacity:0}}
+@keyframes wibob{from{transform:translateY(-1px)}to{transform:translateY(1px)}}
+@keyframes wispin{to{transform:rotate(360deg)}}
+@keyframes wiflow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes widrift{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+@keyframes wipulse{from{transform:scale(.93);opacity:.8}to{transform:scale(1.05);opacity:1}}
+@keyframes witw{from{opacity:.2;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+@keyframes wiflash{0%,58%,66%,100%{opacity:1}60%,64%{opacity:.2}}
+@keyframes wistrike{0%,63%{opacity:0}64%{opacity:1}65.5%{opacity:.1}67%{opacity:1}68.5%{opacity:.35}70%{opacity:.95}76%{opacity:0}100%{opacity:0}}
+@keyframes wifog{from{transform:translateX(-3px);opacity:.8}to{transform:translateX(3px);opacity:1}}
+@keyframes wisway{from{transform:translateX(-2px);opacity:.85}to{transform:translateX(2px);opacity:1}}
+.wi-pulse{animation:wipulse 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}.wi-twinkle{animation:witw 2.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}.wi-tw2{animation-delay:-.8s}.wi-tw3{animation-delay:-1.6s}
+.wi-flow{stroke-dasharray:55 45;animation:wiflow 3.2s linear infinite}.wi-f2{animation-duration:4.1s;animation-delay:-1.3s}.wi-f3{animation-duration:2.7s;animation-delay:-.6s}
+.wi-drift1{animation:widrift 9s ease-in-out infinite alternate}.wi-drift2{animation:widrift 12s ease-in-out infinite alternate-reverse}.wi-d3{animation-duration:7s}.wi-d4{animation-duration:10s}
+</style>
+</helmet>
+<div style="width:390px;height:1540px;box-sizing:border-box;font-family:Onest,system-ui,sans-serif;position:relative;overflow:hidden;background:linear-gradient(170deg,#1b2a6b 0%,#3b3f9a 38%,#7a4aa8 62%,#e0876a 88%,#f2b36d 100%);padding:24px 16px;display:flex;flex-direction:column;gap:16px">
+
+<div aria-hidden="true" style="position:absolute;left:30px;top:280px;width:140px;height:140px;border-radius:70px;background:#ff9b7a;opacity:.55"></div>
+<div aria-hidden="true" style="position:absolute;right:20px;top:560px;width:110px;height:110px;border-radius:55px;background:#6fd3ff;opacity:.5"></div>
+<div aria-hidden="true" style="position:absolute;left:140px;top:900px;width:180px;height:180px;border-radius:90px;background:#ffd166;opacity:.45"></div>
+
+<div class="gl" style="border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)">
+<label for="gop" class="ts" style="display:flex;justify-content:space-between;font-size:14px;font-weight:600"><span>Плотность стекла</span><span>{{opLabel}}</span></label>
+<input id="gop" type="range" min="0" max="100" step="5" value="{{op}}" onChange="{{setOp}}" style="width:100%;height:28px;margin:0;accent-color:#ffffff">
+<div class="ts" style="font-size:12px">0% — почти прозрачное стекло, 100% — плотное матовое</div>
+</div>
+
+<div style="display:flex;gap:16px;align-items:flex-start;margin-top:22px">
+<div style="position:relative;width:170px;height:170px;flex:none">
+<div class="gl" style="{{w22}}">
+<div class="ts" style="position:relative;font-size:14px;font-weight:600">Вильнюс</div>
+<div style="position:relative"><div class="tg" style="font-size:52px;font-weight:600;line-height:1;letter-spacing:-2px">3°</div><div class="ts" style="font-size:13px;margin-top:4px;opacity:.92">Пасмурно · ↑3° ↓1°</div></div>
+</div>
+<div class="pop" style="right:-14px;top:-44px"><dc-import name="WeatherIcon" kind="overcast" look="glass" size="108" hint-size="108px,108px"></dc-import></div>
+</div>
+<div class="ts" style="flex:1;font-size:13px;color:#fff;line-height:1.45">Иконка вынесена из стекла и выступает над его краем. Тень от неё падает на подложку.</div>
+</div>
+
+<div style="position:relative;width:358px;height:176px;margin-top:26px">
+<div class="gl" style="{{w42}}">
+<div style="width:120px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;position:relative">
+<div class="tg" style="font-size:46px;font-weight:600;line-height:1;letter-spacing:-2px">3°</div>
+<div class="ts" style="font-size:14px;font-weight:600;margin-top:4px">Вильнюс</div>
+<div class="ts" style="font-size:12px;opacity:.92">↑3° ↓1° · Как −1°</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-left:14px;position:relative;border-left:1px solid rgba(255,255,255,.3)">
+<div style="display:flex;justify-content:space-between">
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="5">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+<div class="ts" style="font-size:12px;opacity:.9">{{s.t}}</div>
+<div style="height:36px;width:10px;border-radius:5px;background:rgba(255,255,255,.22);box-shadow:inset 0 1px 2px rgba(10,20,60,.35);display:flex;align-items:flex-end;overflow:hidden"><div style="{{s.bar}}"></div></div>
+<div class="ts" style="font-size:15px;font-weight:600">{{s.temp}}</div>
+</div>
+</sc-for>
+</div>
+<div class="ts" style="font-size:13px;border-radius:12px;padding:7px 10px;background:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)">Морось 18–22 ч, до 92%</div>
+</div>
+</div>
+<div class="pop" style="left:-10px;top:-46px"><dc-import name="WeatherIcon" kind="overcast" look="glass" size="104" hint-size="104px,104px"></dc-import></div>
+</div>
+
+<div style="position:relative;width:358px;height:80px;margin-top:18px">
+<div class="gl" style="{{w41}}">
+<div class="tg" style="font-size:32px;font-weight:600;letter-spacing:-1px">3°</div>
+<div class="ts" style="flex:1;font-size:13px;line-height:1.35;position:relative"><b>Вильнюс</b><br>Пасмурно · морось с 18:00</div>
+<div class="ts" style="font-size:13px;position:relative">↑3° ↓1°</div>
+</div>
+<div class="pop" style="left:-12px;top:-26px"><dc-import name="WeatherIcon" kind="overcast" look="glass" size="88" hint-size="88px,88px"></dc-import></div>
+</div>
+
+<div class="ts" style="position:relative;font-size:13px;font-weight:600;color:#fff;margin-top:4px">Солнце и луна: ясно и малооблачно, день и ночь</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px">
+<sc-for list="{{sky}}" as="r" hint-placeholder-count="4">
+<div style="position:relative;height:84px">
+<div class="gl" style="{{wi}}"></div>
+<div class="pop" style="left:50%;top:-28px;margin-left:-40px"><dc-import name="WeatherIcon" kind="{{r}}" look="glass" size="80" hint-size="80px,80px"></dc-import></div>
+</div>
+</sc-for>
+</div>
+
+<div class="ts" style="position:relative;font-size:13px;font-weight:600;color:#fff;margin-top:4px">Луна в настоящей фазе</div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px">
+<sc-for list="{{phases}}" as="m" hint-placeholder-count="5">
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="position:relative;height:72px">
+<div class="gl" style="{{wi}}"></div>
+<div class="pop" style="left:50%;top:-20px;margin-left:-35px"><dc-import name="WeatherIcon" kind="clear-night" look="glass" phase="{{m.p}}" size="70" hint-size="70px,70px"></dc-import></div>
+</div>
+<div class="ts" style="font-size:11px;color:#fff;text-align:center;line-height:1.3">{{m.t}}</div>
+</div>
+</sc-for>
+</div>
+
+<div class="ts" style="position:relative;font-size:13px;font-weight:600;color:#fff;margin-top:4px">Редкие явления: туман, ветер, метель, мокрый снег, ледяной дождь, грозы</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;row-gap:34px;margin-top:22px">
+<sc-for list="{{rare}}" as="r" hint-placeholder-count="5">
+<div style="position:relative;height:76px">
+<div class="gl" style="{{wi}}"></div>
+<div class="pop" style="left:50%;top:-26px;margin-left:-38px"><dc-import name="WeatherIcon" kind="{{r}}" look="glass" size="76" hint-size="76px,76px"></dc-import></div>
+</div>
+</sc-for>
+</div>
+<div class="ts" style="position:relative;font-size:12px;color:#fff;line-height:1.45;opacity:.95">Молния вспыхивает как настоящая: пауза, серия резких вспышек, облако подсвечивается изнутри. Стекло и тени Android-виджеты рисуют картинкой. Насколько живо это выйдет на вашем Samsung, проверим на шаге 2.4.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1540}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { op: 45 }; }
+  renderVals() {
+    const op = this.state.op, a = op / 100;
+    const top = (0.08 + a * 0.42).toFixed(2), bot = (0.02 + a * 0.22).toFixed(2), blur = Math.round(6 + a * 22);
+    const panel = (r, extra) => ({ ...extra, borderRadius: r + 'px', background: `linear-gradient(145deg, rgba(255,255,255,${top}), rgba(255,255,255,${bot}))`, backdropFilter: `blur(${blur}px) saturate(160%)`, WebkitBackdropFilter: `blur(${blur}px) saturate(160%)` });
+    const raw = [['15', 3, 0], ['18', 3, 31], ['20', 3, 92], ['22', 3, 34], ['00', 3, 0]];
+    const slots = raw.map(([t, temp, p]) => ({ t, temp: temp + '°', bar: { width: '100%', height: (p * 0.36) + 'px', borderRadius: '5px', background: 'linear-gradient(180deg,#bfe3ff,#3f8cff 60%,#1f4fd1)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,.7)' } }));
+    return {
+      op, opLabel: op + '%', setOp: (e) => this.setState({ op: +e.target.value }), slots,
+      w22: panel(28, { width: '170px', height: '170px', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }),
+      w42: panel(28, { width: '358px', height: '176px', padding: '16px 18px', display: 'flex', gap: '14px' }),
+      w41: panel(40, { width: '358px', height: '80px', padding: '0 18px 0 82px', display: 'flex', alignItems: 'center', gap: '12px' }),
+      wi: panel(18, { height: '100%' }),
+      rare: ['fog', 'rime-fog', 'wind', 'blizzard', 'sleet', 'freezing-rain', 'thunder', 'thunder-hail'], sky: ['clear-day', 'partly-day', 'clear-night', 'partly-night'],
+      phases: [{ p: 0.12, t: 'Растущий серп' }, { p: 0.25, t: 'Первая четверть' }, { p: 0.38, t: 'Растущая' }, { p: 0.5, t: 'Полнолуние' }, { p: 0.897, t: 'Сегодня, 10%' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

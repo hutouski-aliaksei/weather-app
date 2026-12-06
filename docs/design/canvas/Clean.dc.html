@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Стиль B: Чистый</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16181b}a:hover{color:#2f6fd6}
+.sec{background:#fff;border-radius:18px;padding:16px}
+.lbl{font-size:13px;font-weight:600;color:#5c636b}
+</style>
+</helmet>
+<div style="width:390px;min-height:2140px;box-sizing:border-box;font-family:Onest,system-ui,sans-serif;color:#16181b;background:#f1f2ef;padding:16px 16px 28px;display:flex;flex-direction:column;gap:12px">
+
+<header style="display:flex;align-items:center;gap:8px;height:48px">
+<button style="flex:1;display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;min-height:44px">
+<span style="font-size:22px;font-weight:700">Вильнюс</span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+<button aria-label="Обновить" style="width:44px;height:44px;border-radius:22px;border:0;background:#fff;color:#16181b;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></svg></button>
+<button aria-label="Настройки" style="width:44px;height:44px;border-radius:22px;border:0;background:#fff;color:#16181b;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+</header>
+<div style="font-size:13px;color:#5c636b;margin-top:-8px">Моё местоположение · воскресенье, 6 декабря, 12:30</div>
+
+<section class="sec" style="display:flex;flex-direction:column;gap:14px;padding:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start">
+<div>
+<div style="font-size:88px;font-weight:600;line-height:.95;letter-spacing:-3px">3°</div>
+<div style="font-size:18px;font-weight:500;margin-top:8px">Пасмурно</div>
+</div>
+<svg width="104" height="104" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 46h28a10 10 0 0 0 0-20a15 15 0 0 0-28 4a8 8 0 0 0 0 16z" fill="#dfe3e8"/><path d="M14 50h24a8 8 0 0 0 0-16a12 12 0 0 0-22 3a6.5 6.5 0 0 0-2 13z" fill="#c3cad3"/></svg>
+</div>
+<div style="display:flex;gap:16px;font-size:14px;color:#3d434a"><span>Ощущается −1°</span><span>↑ 3°  ↓ 1°</span><span>Как вчера</span></div>
+<div style="display:flex;gap:10px;align-items:center;background:#eaf1fc;border-radius:12px;padding:10px 12px;font-size:14px;color:#1d4fa3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>Морось с 18:00 до 22:00, до 92%</div>
+</section>
+
+<section class="sec" style="padding:16px 0 12px">
+<div style="display:flex;justify-content:space-between;padding:0 16px 12px"><span class="lbl">24 часа</span><span style="font-size:13px;color:#5c636b">Вероятность осадков</span></div>
+<div style="display:flex;overflow-x:auto;padding:0 8px">
+<sc-for list="{{hours}}" as="h" hint-placeholder-count="8">
+<div style="min-width:44px;display:flex;flex-direction:column;align-items:center;gap:6px">
+<div style="font-size:15px;font-weight:600">{{h.temp}}</div>
+<div style="height:56px;width:14px;display:flex;align-items:flex-end;background:#f1f2ef;border-radius:7px;overflow:hidden"><div style="{{h.bar}}"></div></div>
+<div style="font-size:11px;height:13px;color:#1d4fa3;font-weight:600">{{h.p}}</div>
+<div style="font-size:12px;color:#5c636b">{{h.t}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="sec" style="padding:16px 16px 4px">
+<div class="lbl" style="padding-bottom:6px">14 дней</div>
+<sc-for list="{{days}}" as="d" hint-placeholder-count="14">
+<div style="display:grid;grid-template-columns:76px 24px 36px 30px 1fr 30px;gap:6px;align-items:center;height:44px;border-top:1px solid #eceeea;font-size:15px">
+<div><div style="font-weight:600;line-height:1.1">{{d.day}}</div><div style="font-size:11px;color:#5c636b">{{d.date}}</div></div>
+<sc-if value="{{d.snow}}" hint-placeholder-val="{{false}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6d8fc7" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg></sc-if>
+<sc-if value="{{d.rain}}" hint-placeholder-val="{{false}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="#2f6fd6" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></sc-if>
+<sc-if value="{{d.cloud}}" hint-placeholder-val="{{true}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="#c3cad3" aria-hidden="true"><path d="M7 18h10a4.5 4.5 0 0 0 0-9 6.5 6.5 0 0 0-12 2.5A3.3 3.3 0 0 0 7 18z"/></svg></sc-if>
+<div style="font-size:12px;color:#1d4fa3;font-weight:600">{{d.p}}</div>
+<div style="text-align:right;color:#5c636b">{{d.min}}</div>
+<div style="height:6px;border-radius:3px;background:#eceeea;position:relative"><div style="{{d.bar}}"></div></div>
+<div style="font-weight:600">{{d.max}}</div>
+</div>
+</sc-for>
+</section>
+
+<section class="sec" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:4px 16px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="6">
+<div style="padding:14px 0;border-bottom:1px solid #eceeea;display:flex;flex-direction:column;gap:4px">
+<div class="lbl">{{t.k}}</div>
+<div style="font-size:22px;font-weight:600">{{t.v}}</div>
+<div style="font-size:13px;color:#5c636b">{{t.s}}</div>
+</div>
+</sc-for>
+</section>
+
+<section class="sec" style="display:flex;flex-direction:column;gap:12px">
+<div class="lbl">Солнце и луна</div>
+<div style="position:relative;height:36px">
+<div style="position:absolute;left:0;right:0;top:16px;height:4px;border-radius:2px;background:#eceeea"></div>
+<div style="position:absolute;left:35.1%;width:31.2%;top:16px;height:4px;border-radius:2px;background:#f2b33d"></div>
+<div style="position:absolute;left:52%;top:10px;width:16px;height:16px;border-radius:8px;background:#f2b33d;border:3px solid #fff;box-sizing:border-box"></div>
+</div>
+<div style="display:flex;justify-content:space-between;font-size:14px"><span>Восход 08:25</span><span style="color:#5c636b">7 ч 29 мин</span><span>Закат 15:54</span></div>
+<div style="display:flex;align-items:center;gap:12px;border-top:1px solid #eceeea;padding-top:12px">
+<svg width="36" height="36" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="26" fill="#e3e6ea"/><path d="M31 5a26 26 0 0 0 0 52a21 26 0 0 1 0-52z" fill="#7a8592"/></svg>
+<div style="font-size:14px"><div style="font-weight:600">Убывающий серп · 10%</div><div style="color:#5c636b">Новолуние 9 декабря</div></div>
+</div>
+</section>
+
+<section class="sec" style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between"><span class="lbl">Качество воздуха</span><span style="font-size:13px;color:#5c636b">European AQI</span></div>
+<div style="display:flex;align-items:center;gap:12px"><span style="font-size:15px;font-weight:700;background:#d8f3ea;color:#0d6b4f;border-radius:10px;padding:6px 12px">24</span><span style="font-size:16px;font-weight:500">Удовлетворительное</span></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-size:13px;color:#3d434a"><span>PM2.5<br><b>6.8</b></span><span>PM10<br><b>8.9</b></span><span>NO₂<br><b>4.2</b></span><span>O₃<br><b>41</b></span></div>
+</section>
+
+<a href="#" class="sec" style="display:flex;align-items:center;justify-content:space-between;text-decoration:none;min-height:44px">
+<span style="display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f6fd6" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6" stroke-linecap="round"/></svg>Радар осадков</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+</a>
+
+<div style="font-size:11px;color:#5c636b;text-align:center">Данные: Open-Meteo.com · CAMS · RainViewer</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2140}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const hrs = [['Сейч.',3,0],['14',3,0],['15',3,0],['16',3,0],['17',3,0],['18',3,31],['19',3,71],['20',3,92],['21',3,73],['22',3,34],['23',3,4],['00',3,0],['01',3,0],['02',3,0],['03',3,0],['04',3,0],['05',3,0],['06',3,0],['07',3,0],['08',3,0],['09',2,0],['10',2,0],['11',2,0],['12',3,0]];
+    const hours = hrs.map(([t, temp, p]) => ({ t, temp: temp + '°', p: p >= 20 ? p + '%' : '',
+      bar: { width: '100%', height: Math.max(0, p * 0.56) + 'px', background: '#2f6fd6', borderRadius: '7px' } }));
+    const dd = [['Сегодня','6 дек',1,3,51,92],['Пн','7 дек',2,4,3,6],['Вт','8 дек',-2,3,73,96],['Ср','9 дек',-2,1,85,16],['Чт','10 дек',-2,-1,73,25],['Пт','11 дек',-4,-1,85,24],['Сб','12 дек',-3,-2,73,17],['Вс','13 дек',-4,-2,73,16],['Пн','14 дек',-4,-2,3,29],['Вт','15 дек',-4,-2,51,33],['Ср','16 дек',-4,-2,3,35],['Чт','17 дек',-6,-3,3,33],['Пт','18 дек',-6,-3,3,18],['Сб','19 дек',-7,-4,3,18]];
+    const lo = -7, span = 11;
+    const days = dd.map(([day, date, mn, mx, c, p]) => ({
+      day, date, min: mn + '°', max: mx + '°', p: p >= 20 ? p + '%' : '',
+      snow: c >= 71, rain: c >= 51 && c < 70, cloud: c < 51,
+      bar: { position: 'absolute', top: 0, bottom: 0, borderRadius: '3px', background: mx <= 0 ? '#6d8fc7' : '#f2b33d', left: ((mn - lo) / span * 100) + '%', width: Math.max(6, (mx - mn) / span * 100) + '%' }
+    }));
+    const tiles = [
+      { k: 'Ветер', v: '12 км/ч', s: 'ЮЗ, порывы 25' },
+      { k: 'Влажность', v: '89%', s: 'Точка росы 1°' },
+      { k: 'Давление', v: '1034 гПа', s: 'Высокое' },
+      { k: 'УФ-индекс', v: '0', s: 'Низкий' },
+      { k: 'Видимость', v: '50 км', s: 'Отличная' },
+      { k: 'Осадки', v: '0 мм', s: 'За сутки до 1 мм' }
+    ];
+    return { hours, days, tiles };
+  }
+}
+</script>
+</body>
+</html>

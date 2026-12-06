@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Иконка погоды</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<svg width="{{px}}" height="{{px}}" viewBox="0 0 64 64" role="img" aria-label="{{label}}" style="display:block;overflow:visible">
+<defs>
+<path id="wcl" d="M17 46h29a11 11 0 0 0 1.6-21.9A15 15 0 0 0 20 25.2 10.5 10.5 0 0 0 17 46z"></path>
+<path id="wdr" d="M0-7C2.7-3.3 4.2-.8 4.2 1.8a4.2 4.2 0 0 1-8.4 0C-4.2-.8-2.7-3.3 0-7z"></path>
+<radialGradient id="wgc" cx="34%" cy="22%" r="88%"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".42" stop-color="#f3f6fb"></stop><stop offset=".78" stop-color="#c8d2e4"></stop><stop offset="1" stop-color="#9fadc7"></stop></radialGradient>
+<radialGradient id="wgcd" cx="34%" cy="22%" r="88%"><stop offset="0" stop-color="#dfe5ef"></stop><stop offset=".5" stop-color="#9ba8bf"></stop><stop offset="1" stop-color="#5d6a86"></stop></radialGradient>
+<radialGradient id="wgcb" cx="40%" cy="30%" r="85%"><stop offset="0" stop-color="#e8edf5"></stop><stop offset="1" stop-color="#8e9bb6"></stop></radialGradient>
+<linearGradient id="wgsh" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#3c4868" stop-opacity="0"></stop><stop offset="1" stop-color="#3c4868" stop-opacity=".42"></stop></linearGradient>
+<radialGradient id="wgsun" cx="36%" cy="32%" r="72%"><stop offset="0" stop-color="#fffbe2"></stop><stop offset=".32" stop-color="#ffe169"></stop><stop offset=".74" stop-color="#ffb52b"></stop><stop offset="1" stop-color="#ee7a16"></stop></radialGradient>
+<radialGradient id="wgcor" cx="50%" cy="50%" r="50%"><stop offset=".45" stop-color="#ffd25a" stop-opacity=".55"></stop><stop offset="1" stop-color="#ffd25a" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="wgmoon" cx="34%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdf3"></stop><stop offset=".6" stop-color="#ebe4cc"></stop><stop offset="1" stop-color="#b3a98f"></stop></radialGradient>
+<linearGradient id="wgdrop" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#d9f0ff"></stop><stop offset=".5" stop-color="#5aa2ff"></stop><stop offset="1" stop-color="#1c4bd4"></stop></linearGradient>
+<linearGradient id="wgice" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".5" stop-color="#cdefff"></stop><stop offset="1" stop-color="#6fbfe3"></stop></linearGradient>
+<radialGradient id="wghail" cx="34%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".55" stop-color="#e3edf8"></stop><stop offset="1" stop-color="#93abc8"></stop></radialGradient>
+<linearGradient id="wgbolt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbd6"></stop><stop offset=".5" stop-color="#ffd43f"></stop><stop offset="1" stop-color="#ff990a"></stop></linearGradient>
+<linearGradient id="wgfog" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4f7fb" stop-opacity="0"></stop><stop offset=".22" stop-color="#f4f7fb" stop-opacity=".95"></stop><stop offset=".78" stop-color="#e3e9f2" stop-opacity=".95"></stop><stop offset="1" stop-color="#e3e9f2" stop-opacity="0"></stop></linearGradient>
+<filter id="wfsh" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="2.4" stdDeviation="2" flood-color="#0b1640" flood-opacity=".38"></feDropShadow></filter>
+<filter id="wfglow" x="-60%" y="-40%" width="220%" height="180%"><feGaussianBlur stdDeviation="2.4" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+<filter id="wfsoft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation=".9"></feGaussianBlur></filter>
+<g id="wpuffs"><ellipse cx="32" cy="41" rx="23" ry="6"></ellipse><circle cx="35" cy="25" r="12.5"></circle><circle cx="25" cy="31" r="10"></circle><circle cx="46" cy="30" r="10"></circle><circle cx="17" cy="38" r="8.5"></circle><circle cx="52" cy="38" r="7"></circle><circle cx="40" cy="38" r="9"></circle><circle cx="28" cy="40" r="8"></circle></g>
+<radialGradient id="wgpuff" cx="38%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".38" stop-color="#f6f8fc"></stop><stop offset=".72" stop-color="#dbe2ee"></stop><stop offset="1" stop-color="#b3bfd4"></stop></radialGradient>
+<radialGradient id="wgpuffd" cx="38%" cy="30%" r="70%"><stop offset="0" stop-color="#e3e8f1"></stop><stop offset=".4" stop-color="#b7c1d3"></stop><stop offset=".75" stop-color="#8592ab"></stop><stop offset="1" stop-color="#5f6b85"></stop></radialGradient>
+<radialGradient id="wgpuffb" cx="38%" cy="30%" r="70%"><stop offset="0" stop-color="#eef2f8"></stop><stop offset=".6" stop-color="#c3ccdc"></stop><stop offset="1" stop-color="#9aa6bf"></stop></radialGradient>
+<linearGradient id="wgsh2" gradientUnits="userSpaceOnUse" x1="0" y1="26" x2="0" y2="48"><stop offset="0" stop-color="#34405f" stop-opacity="0"></stop><stop offset="1" stop-color="#34405f" stop-opacity=".5"></stop></linearGradient>
+<radialGradient id="wgcglow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"></stop><stop offset=".5" stop-color="#cfe0ff" stop-opacity=".6"></stop><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"></stop></radialGradient>
+<filter id="wffluff" x="-25%" y="-35%" width="150%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="7" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap><feGaussianBlur in="d" stdDeviation=".45" result="s"></feGaussianBlur><feDropShadow in="s" dx="0" dy="3" stdDeviation="2.4" flood-color="#0b1640" flood-opacity=".4"></feDropShadow></filter>
+<filter id="wfbolt" x="-80%" y="-30%" width="260%" height="160%"><feGaussianBlur stdDeviation="2.2"></feGaussianBlur></filter>
+<radialGradient id="wgsglow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d0" stop-opacity=".95"></stop><stop offset=".35" stop-color="#ffd76a" stop-opacity=".55"></stop><stop offset="1" stop-color="#ffb347" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="wgsdisk" cx="46%" cy="44%" r="58%"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".28" stop-color="#fff7d6"></stop><stop offset=".6" stop-color="#ffd659"></stop><stop offset=".88" stop-color="#ffa126"></stop><stop offset="1" stop-color="#f07812"></stop></radialGradient>
+<radialGradient id="wgslimb" cx="50%" cy="50%" r="50%"><stop offset=".62" stop-color="#e8650c" stop-opacity="0"></stop><stop offset="1" stop-color="#d9540a" stop-opacity=".55"></stop></radialGradient>
+<clipPath id="wsunclip"><circle cx="32" cy="32" r="13.5"></circle></clipPath>
+<filter id="wfgran" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .5  0 0 0 0 .08  0 0 0 -1.6 1.05"></feColorMatrix></filter>
+<filter id="wfray" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1"></feGaussianBlur></filter>
+<radialGradient id="wgmglow" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#cfe0ff" stop-opacity=".35"></stop><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="wgmoon2" cx="38%" cy="36%" r="70%"><stop offset="0" stop-color="#fbf9f2"></stop><stop offset=".55" stop-color="#e6e1d3"></stop><stop offset="1" stop-color="#bdb6a4"></stop></radialGradient>
+<radialGradient id="wgmlimb" cx="50%" cy="50%" r="50%"><stop offset=".7" stop-color="#6d6758" stop-opacity="0"></stop><stop offset="1" stop-color="#6d6758" stop-opacity=".45"></stop></radialGradient>
+<filter id="wfmare" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".9"></feGaussianBlur></filter>
+<filter id="wfterm" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.3"></feGaussianBlur></filter>
+<mask id="wmoonsoft"><rect x="0" y="0" width="64" height="64" fill="#fff"></rect><circle cx="39" cy="28.5" r="14.5" fill="#000" filter="url(#wfterm)"></circle></mask>
+<filter id="wfgrey" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 .45  0 0 0 0 .43  0 0 0 0 .38  0 0 0 -1.8 1.1"></feColorMatrix></filter>
+<clipPath id="wmoonclip"><circle cx="30" cy="32" r="15"></circle></clipPath>
+<filter id="wfmare2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".05"></feGaussianBlur></filter>
+<filter id="wfterm2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".9"></feGaussianBlur></filter>
+<g id="wmaria"><ellipse cx="-.55" cy=".05" rx=".3" ry=".5" transform="rotate(10 -.55 .05)"></ellipse><ellipse cx="-.3" cy="-.38" rx=".3" ry=".22"></ellipse><ellipse cx=".12" cy="-.38" rx=".16" ry=".14"></ellipse><ellipse cx=".3" cy="-.08" rx=".2" ry=".17"></ellipse><ellipse cx=".68" cy="-.28" rx=".12" ry=".1"></ellipse><ellipse cx=".55" cy=".18" rx=".12" ry=".17"></ellipse><ellipse cx=".32" cy=".3" rx=".08" ry=".08"></ellipse><ellipse cx="-.2" cy=".4" rx=".17" ry=".13"></ellipse><ellipse cx="-.5" cy=".45" rx=".1" ry=".09"></ellipse><ellipse cx="-.05" cy="-.68" rx=".35" ry=".06"></ellipse></g>
+<linearGradient id="wgtrail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6ecff" stop-opacity="0"></stop><stop offset="1" stop-color="#d6ecff" stop-opacity=".55"></stop></linearGradient>
+<linearGradient id="wgdrop3" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#eef8ff" stop-opacity=".95"></stop><stop offset=".45" stop-color="#8cc8ff" stop-opacity=".78"></stop><stop offset="1" stop-color="#1f5fe0" stop-opacity=".92"></stop></linearGradient>
+<linearGradient id="wgice2" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".97"></stop><stop offset=".5" stop-color="#d2f1ff" stop-opacity=".85"></stop><stop offset="1" stop-color="#76c1e6" stop-opacity=".92"></stop></linearGradient>
+<radialGradient id="wghail2" cx="42%" cy="40%" r="62%"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".5" stop-color="#e2eef9" stop-opacity=".92"></stop><stop offset=".85" stop-color="#a9c4e3" stop-opacity=".85"></stop><stop offset="1" stop-color="#7f9fc9" stop-opacity=".9"></stop></radialGradient>
+<radialGradient id="wggrain" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#cfdbe9"></stop></radialGradient>
+<radialGradient id="wgflk" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff" stop-opacity=".7"></stop><stop offset="1" stop-color="#cfe3ff" stop-opacity="0"></stop></radialGradient>
+<filter id="wfsh2" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="1.2" stdDeviation=".9" flood-color="#0b1640" flood-opacity=".3"></feDropShadow></filter>
+<filter id="wffog" x="-15%" y="-80%" width="130%" height="260%"><feTurbulence type="fractalNoise" baseFrequency=".07 .35" numOctaves="2" seed="5" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap><feGaussianBlur in="d" stdDeviation="1.1"></feGaussianBlur></filter>
+<g id="wdropg"><rect x="-.6" y="-15" width="1.2" height="8.5" rx=".6" fill="url(#wgtrail)"></rect><use href="#wdr" fill="url(#wgdrop3)"></use><use href="#wdr" fill="none" stroke="#0e3a9a" stroke-opacity=".4" stroke-width=".5"></use><ellipse cx=".7" cy="2.7" rx="2.3" ry="1.4" fill="#e2f4ff" opacity=".6"></ellipse><path d="M-2.4 1.3C-2.7-1-1.3-3.4-.2-4.7" stroke="#ffffff" stroke-width="1" stroke-linecap="round" fill="none" opacity=".95"></path><circle cx="2" cy="3.5" r=".55" fill="#ffffff" opacity=".9"></circle></g>
+<g id="wiceg"><rect x="-.6" y="-15" width="1.2" height="8.5" rx=".6" fill="url(#wgtrail)"></rect><path d="M0-7L3.7-1.4L3 3.7L0 6.1L-3 3.7L-3.7-1.4Z" fill="url(#wgice2)" stroke="#ffffff" stroke-opacity=".85" stroke-width=".5" stroke-linejoin="round"></path><path d="M0-7L.6 1L3 3.7M.6 1L-3 3.7M.6 1L-3.7-1.4M.6 1L0 6.1" stroke="#ffffff" stroke-opacity=".6" stroke-width=".35" fill="none"></path><path d="M-2.3-.9L-.7-4.6" stroke="#ffffff" stroke-width=".85" stroke-linecap="round"></path><circle cx="2" cy="2.5" r=".5" fill="#ffffff"></circle></g>
+<path id="warm" d="M0 0V-5.6M0-2.1L-1.4-3.3M0-2.1L1.4-3.3M0-3.7L-1.1-4.7M0-3.7L1.1-4.7M0-5.6L-.5-6.2M0-5.6L.5-6.2"></path>
+<g id="wflakeg"><circle r="6.5" fill="url(#wgflk)"></circle><g fill="none" stroke-linecap="round"><g stroke="#9dbfe8" stroke-width="1.6" opacity=".55"><use href="#warm"></use><use href="#warm" transform="rotate(60)"></use><use href="#warm" transform="rotate(120)"></use><use href="#warm" transform="rotate(180)"></use><use href="#warm" transform="rotate(240)"></use><use href="#warm" transform="rotate(300)"></use></g><g stroke="#ffffff" stroke-width=".75"><use href="#warm"></use><use href="#warm" transform="rotate(60)"></use><use href="#warm" transform="rotate(120)"></use><use href="#warm" transform="rotate(180)"></use><use href="#warm" transform="rotate(240)"></use><use href="#warm" transform="rotate(300)"></use></g></g><path d="M0-1.2L1.04-.6V.6L0 1.2L-1.04.6V-.6Z" fill="#ffffff"></path></g>
+<g id="whailg"><circle r="3.6" fill="url(#wghail2)"></circle><circle r="2.3" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width=".45"></circle><circle r="1.15" fill="#ffffff" opacity=".75"></circle><ellipse cx="-1.3" cy="-1.5" rx="1.1" ry=".65" fill="#ffffff" transform="rotate(-35 -1.3 -1.5)"></ellipse><circle r="3.6" fill="none" stroke="#5f7fa8" stroke-opacity=".4" stroke-width=".4"></circle></g>
+<g id="wgraing"><path d="M-1.9-.4C-1.8-1.8.2-2.2 1.4-1.4C2.3-.7 2.1 1.2.9 1.9C-.6 2.5-2.1 1.4-1.9-.4Z" fill="url(#wggrain)" stroke="#ffffff" stroke-opacity=".7" stroke-width=".35"></path><circle cx="-.6" cy="-.8" r=".45" fill="#ffffff"></circle></g>
+<linearGradient id="wgwind" gradientUnits="userSpaceOnUse" x1="2" y1="0" x2="62" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"></stop><stop offset=".25" stop-color="#ffffff" stop-opacity=".95"></stop><stop offset=".7" stop-color="#eef4ff" stop-opacity=".85"></stop><stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop></linearGradient>
+<filter id="wfhaze" x="-10%" y="-80%" width="120%" height="260%"><feGaussianBlur stdDeviation="1.6"></feGaussianBlur></filter>
+<filter id="wffog2" x="-20%" y="-120%" width="140%" height="340%"><feTurbulence type="fractalNoise" baseFrequency=".045 .22" numOctaves="3" seed="11" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap><feGaussianBlur in="d" stdDeviation="1.5"></feGaussianBlur></filter>
+<linearGradient id="wgfogbase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f6fb" stop-opacity="0"></stop><stop offset=".6" stop-color="#f2f6fb" stop-opacity=".85"></stop><stop offset="1" stop-color="#e6edf6" stop-opacity=".6"></stop></linearGradient>
+<path id="wwA" pathLength="100" d="M4 21C16 13 26 25 38 18S55 13 60 17"></path>
+<path id="wwB" pathLength="100" d="M2 33C14 27 24 39 36 32S52 26 62 30"></path>
+<path id="wwC" pathLength="100" d="M6 45C18 40 30 50 42 44S56 40 60 43"></path>
+<mask id="wmoon"><rect x="0" y="0" width="64" height="64" fill="#fff"></rect><circle cx="40" cy="25" r="13" fill="#000"></circle></mask>
+</defs>
+
+<sc-if value="{{sun}}" hint-placeholder-val="{{false}}">
+<g transform="{{sunTr}}">
+<sc-if value="{{glass}}" hint-placeholder-val="{{true}}">
+<circle class="wi-pulse" cx="32" cy="32" r="31" fill="url(#wgsglow)"></circle>
+<g class="wi-spin" opacity=".8" filter="url(#wfray)"><path d="{{rayD}}" fill="#fff3c2"></path></g>
+<circle cx="32" cy="32" r="13.5" fill="url(#wgsdisk)"></circle>
+<g clip-path="url(#wsunclip)"><rect x="18" y="18" width="28" height="28" filter="url(#wfgran)" opacity=".3"></rect></g>
+<circle cx="32" cy="32" r="13.5" fill="url(#wgslimb)"></circle>
+<ellipse cx="29" cy="28" rx="5.5" ry="4" fill="#fff" opacity=".6" filter="url(#wfsoft)"></ellipse>
+</sc-if>
+<sc-if value="{{flat}}" hint-placeholder-val="{{false}}">
+<g class="wi-spin"><path d="M32 5l2.2 8h-4.4zM32 59l-2.2-8h4.4zM5 32l8-2.2v4.4zM59 32l-8 2.2v-4.4zM12.9 12.9l7.2 4.1-3.1 3.1zM51.1 51.1l-7.2-4.1 3.1-3.1zM12.9 51.1l4.1-7.2 3.1 3.1zM51.1 12.9l-4.1 7.2-3.1-3.1z" fill="{{f.ray}}"></path></g>
+<circle cx="32" cy="32" r="12.5" fill="{{f.sun}}"></circle>
+</sc-if>
+</g>
+</sc-if>
+
+<sc-if value="{{moon}}" hint-placeholder-val="{{false}}">
+<g transform="{{moonTr}}">
+<mask id="{{mId}}" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path d="{{litD}}" fill="#fff" filter="{{termF}}"></path></mask>
+<sc-if value="{{glass}}" hint-placeholder-val="{{true}}">
+<g opacity="{{glowOp}}"><circle class="wi-pulse" cx="30" cy="32" r="26" fill="url(#wgmglow)"></circle></g>
+<circle cx="30" cy="32" r="15" fill="#20283a" opacity=".75"></circle>
+<g opacity="{{earthOp}}"><circle cx="30" cy="32" r="15" fill="#9fb3d6"></circle><g transform="translate(30 32) scale(15)" fill="#4d5a78" opacity=".6" filter="url(#wfmare2)"><use href="#wmaria"></use></g></g>
+<g mask="url(#{{mId}})">
+<circle cx="30" cy="32" r="15" fill="url(#wgmoon2)"></circle>
+<g transform="translate(30 32) scale(15)">
+<g fill="#7c776b" opacity=".58" filter="url(#wfmare2)"><use href="#wmaria"></use></g>
+<g stroke="#ffffff" stroke-width=".022" opacity=".4" fill="none"><path d="M-.12 .68L-.5 .15M-.12 .68L.25 .2M-.12 .68L-.6 .85M-.12 .68L.35 .78M-.12 .68L-.05 .1"></path></g>
+<g fill="#fbfaf5"><circle cx="-.12" cy=".68" r=".04"></circle><circle cx="-.3" cy="-.08" r=".032"></circle><circle cx="-.62" cy="-.3" r=".022"></circle><circle cx="-.52" cy="-.04" r=".018"></circle></g>
+<g fill="none" stroke="#8f897b" stroke-width=".03" opacity=".7"><circle cx=".18" cy=".55" r=".05"></circle><circle cx=".45" cy=".5" r=".04"></circle><circle cx="-.35" cy=".62" r=".045"></circle><circle cx=".05" cy="-.1" r=".03"></circle><circle cx=".6" cy="-.55" r=".035"></circle></g>
+</g>
+<g clip-path="url(#wmoonclip)"><rect x="14" y="16" width="32" height="32" filter="url(#wfgrey)" opacity=".3"></rect></g>
+<circle cx="30" cy="32" r="15" fill="url(#wgmlimb)"></circle>
+</g>
+<sc-if value="{{stars}}" hint-placeholder-val="{{false}}"><g fill="#ffffff">
+<path class="wi-twinkle" d="M52 12l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"></path>
+<path class="wi-twinkle wi-tw2" d="M56 31l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"></path>
+<path class="wi-twinkle wi-tw3" d="M48 47l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"></path>
+</g></sc-if>
+</sc-if>
+<sc-if value="{{flat}}" hint-placeholder-val="{{false}}"><circle cx="30" cy="32" r="15" fill="{{f.moonDark}}"></circle><path d="{{litD}}" fill="{{f.moon}}"></path></sc-if>
+</g>
+</sc-if>
+
+<sc-if value="{{back}}" hint-placeholder-val="{{false}}">
+<g transform="translate(30 4) scale(.56)">
+<sc-if value="{{glass}}" hint-placeholder-val="{{true}}"><g filter="url(#wffluff)"><use href="#wpuffs" fill="url(#wgpuffb)"></use><use href="#wpuffs" fill="url(#wgsh2)"></use></g></sc-if>
+<sc-if value="{{flat}}" hint-placeholder-val="{{false}}"><use href="#wcl" fill="{{f.back}}"></use></sc-if>
+</g>
+</sc-if>
+
+<sc-if value="{{cloud}}" hint-placeholder-val="{{true}}">
+<g transform="{{cloudTr}}"><g class="wi-bob">
+<sc-if value="{{glass}}" hint-placeholder-val="{{true}}">
+<g filter="url(#wffluff)"><use href="#wpuffs" fill="{{puffFill}}"></use><use href="#wpuffs" fill="url(#wgsh2)"></use></g>
+<ellipse cx="31" cy="19.5" rx="7" ry="3.4" fill="#fff" opacity=".8" filter="url(#wfsoft)"></ellipse>
+<sc-if value="{{bolt}}" hint-placeholder-val="{{false}}"><ellipse class="wi-cglow" cx="33" cy="36" rx="19" ry="9" fill="url(#wgcglow)"></ellipse></sc-if>
+</sc-if>
+<sc-if value="{{flat}}" hint-placeholder-val="{{false}}"><use href="#wcl" fill="{{cloudFill}}"></use></sc-if>
+</g></g>
+</sc-if>
+
+<sc-for list="{{items}}" as="it" hint-placeholder-count="0">
+<g transform="{{it.tr}}"><g class="{{it.cls}}" style="{{it.anim}}">
+<sc-if value="{{glass}}" hint-placeholder-val="{{true}}"><g filter="url(#wfsh2)">
+<sc-if value="{{it.drop}}" hint-placeholder-val="{{false}}"><use href="#wdropg"></use></sc-if>
+<sc-if value="{{it.ice}}" hint-placeholder-val="{{false}}"><use href="#wiceg"></use></sc-if>
+<sc-if value="{{it.flake}}" hint-placeholder-val="{{false}}"><use href="#wflakeg"></use></sc-if>
+<sc-if value="{{it.hail}}" hint-placeholder-val="{{false}}"><use href="#whailg"></use></sc-if>
+<sc-if value="{{it.grain}}" hint-placeholder-val="{{false}}"><use href="#wgraing"></use></sc-if>
+</g></sc-if>
+<sc-if value="{{flat}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{it.drop}}" hint-placeholder-val="{{false}}"><use href="#wdr" fill="{{f.drop}}"></use></sc-if>
+<sc-if value="{{it.ice}}" hint-placeholder-val="{{false}}"><use href="#wdr" fill="{{f.ice}}" stroke="{{f.iceEdge}}" stroke-width=".9"></use><path d="M0-2.2v4.4M-1.9-1.1l3.8 2.2M-1.9 1.1l3.8-2.2" stroke="{{f.iceMark}}" stroke-width=".7" stroke-linecap="round" transform="translate(0 1.6)"></path></sc-if>
+<sc-if value="{{it.flake}}" hint-placeholder-val="{{false}}"><path d="M0-5v10M-4.3-2.5l8.6 5M-4.3 2.5l8.6-5M-1.3-4.2L0-3l1.3-1.2M-1.3 4.2L0 3l1.3 1.2" stroke="{{f.flake}}" stroke-width="1.3" stroke-linecap="round" fill="none"></path></sc-if>
+<sc-if value="{{it.hail}}" hint-placeholder-val="{{false}}"><circle r="3.4" fill="{{f.hail}}"></circle></sc-if>
+<sc-if value="{{it.grain}}" hint-placeholder-val="{{false}}"><circle r="1.8" fill="{{f.hail}}"></circle></sc-if>
+</sc-if>
+</g></g>
+</sc-for>
+
+<sc-if value="{{bolt}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{glass}}" hint-placeholder-val="{{true}}"><g class="wi-strike" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="{{boltD}}" stroke="#9fc2ff" stroke-width="5" filter="url(#wfbolt)"></path>
+<path d="{{boltD}}" stroke="#e6efff" stroke-width="2.2"></path>
+<path d="{{boltD}}" stroke="#ffffff" stroke-width="1.1"></path>
+</g></sc-if>
+<sc-if value="{{flat}}" hint-placeholder-val="{{false}}"><path class="wi-flash" d="M35 33l-8 13.5h6.5L30 59l12-17h-6.8l4.4-9z" fill="{{f.bolt}}" stroke-linejoin="round"></path></sc-if>
+</sc-if>
+
+<sc-if value="{{fog}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{glass}}" hint-placeholder-val="{{true}}">
+<g transform="{{fogShift}}">
+<g filter="url(#wffog2)">
+<rect class="wi-drift2 wi-d4" x="14" y="21" width="36" height="5" rx="2.5" fill="#dbe4f0" opacity=".32"></rect>
+<rect class="wi-drift1 wi-d3" x="5" y="28" width="54" height="7" rx="3.5" fill="#e2e9f4" opacity=".48"></rect>
+<rect class="wi-drift2" x="-3" y="36" width="68" height="9" rx="4.5" fill="#e9eff7" opacity=".68"></rect>
+<rect class="wi-drift1" x="-8" y="45" width="80" height="12" rx="6" fill="#f1f5fa" opacity=".88"></rect>
+</g>
+<rect x="-4" y="50" width="72" height="12" fill="url(#wgfogbase)" filter="url(#wfhaze)"></rect>
+</g>
+</sc-if>
+<sc-if value="{{flat}}" hint-placeholder-val="{{false}}">
+<rect class="wi-fog" x="6" y="{{fogY0}}" width="48" height="6" rx="3" fill="{{f.fog}}"></rect>
+<rect class="wi-fog wi-fog2" x="12" y="{{fogY1}}" width="46" height="6" rx="3" fill="{{f.fog}}"></rect>
+<rect class="wi-fog" x="4" y="{{fogY2}}" width="40" height="6" rx="3" fill="{{f.fog}}"></rect>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{gust}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{glass}}" hint-placeholder-val="{{true}}"><g fill="none" stroke-linecap="round" transform="translate(0 2)">
+<use href="#wwC" stroke="#ffffff" stroke-width="4" opacity=".2" filter="url(#wfhaze)"></use>
+<use href="#wwC" stroke="url(#wgwind)" stroke-width="1.3"></use><use href="#wwC" class="wi-flow" transform="translate(1 2.2)" stroke="url(#wgwind)" stroke-width=".8" opacity=".7"></use><use href="#wwC" class="wi-flow wi-f2" transform="translate(0 4.2)" stroke="url(#wgwind)" stroke-width=".5" opacity=".45"></use>
+</g></sc-if>
+<sc-if value="{{flat}}" hint-placeholder-val="{{false}}"><g fill="none" stroke="{{f.wind}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="wi-wind" d="M5 46H36a5 5 0 1 0-5-5"></path></g></sc-if>
+</sc-if>
+
+<sc-if value="{{wind}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{glass}}" hint-placeholder-val="{{true}}">
+<g fill="none" stroke-linecap="round">
+<g stroke="#ffffff" stroke-width="4.5" opacity=".22" filter="url(#wfhaze)"><use href="#wwA" class="wi-wind"></use><use href="#wwB" class="wi-wind wi-wind2"></use><use href="#wwC" class="wi-wind wi-wind3"></use></g>
+<g stroke="url(#wgwind)">
+<use href="#wwA" stroke-width="1.5"></use><use href="#wwA" class="wi-flow" transform="translate(0 2.3)" stroke-width=".9" opacity=".75"></use><use href="#wwA" class="wi-flow wi-f2" transform="translate(1 4.4)" stroke-width=".6" opacity=".5"></use>
+<use href="#wwB" stroke-width="1.6"></use><use href="#wwB" class="wi-flow wi-f3" transform="translate(-1 2.4)" stroke-width="1" opacity=".75"></use><use href="#wwB" class="wi-flow" transform="translate(0 4.6)" stroke-width=".6" opacity=".5"></use>
+<use href="#wwC" stroke-width="1.4"></use><use href="#wwC" class="wi-flow wi-f2" transform="translate(1 2.2)" stroke-width=".8" opacity=".7"></use><use href="#wwC" class="wi-flow wi-f3" transform="translate(0 4.2)" stroke-width=".5" opacity=".45"></use>
+</g>
+</g>
+</sc-if>
+<sc-if value="{{flat}}" hint-placeholder-val="{{false}}">
+<g fill="none" stroke="{{f.wind}}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+<path class="wi-wind" d="M6 21.3H29.3A5.3 5.3 0 1 0 25.6 12.2"></path>
+<path class="wi-wind wi-wind2" d="M6 32H52A6.7 6.7 0 1 0 47.3 20.6"></path>
+<path class="wi-wind wi-wind3" d="M6 42.7H37.3A5.3 5.3 0 1 1 33.6 51.8"></path>
+</g>
+</sc-if>
+</sc-if>
+</svg>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","default":"rain","options":["clear-day","clear-night","partly-day","partly-night","cloudy","overcast","fog","rime-fog","drizzle","freezing-drizzle","rain","heavy-rain","freezing-rain","sleet","snow","heavy-snow","snow-grains","hail","thunder","thunder-hail","wind","blizzard"]},"look":{"editor":"enum","default":"glass","options":["glass","clean"]},"dark":{"editor":"boolean","default":false},"size":{"editor":"int","default":96,"min":16,"max":256},"phase":{"editor":"range","default":0.897,"min":0,"max":1,"step":0.01},"$preview":{"width":96,"height":96}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const kind = this.props.kind ?? 'rain';
+    const glass = (this.props.look ?? 'glass') === 'glass';
+    const dark = this.props.dark === true || this.props.dark === 'true';
+    const size = Number(this.props.size ?? 96) || 96;
+    const G = { ray: '#ffc93c', sun: 'url(#wgsun)', moon: 'url(#wgmoon)', back: 'url(#wgcb)', cloud: 'url(#wgc)', cloudDark: 'url(#wgcd)', drop: 'url(#wgdrop)', ice: 'url(#wgice)', iceEdge: '#ffffff', iceMark: '#ffffff', flake: '#ffffff', flakeEdge: '#8fb6dc', hail: 'url(#wghail)', hailEdge: '#ffffff', bolt: 'url(#wgbolt)', boltEdge: '#fff6c8', fog: 'url(#wgfog)', fogF: 'url(#wffog)', wind: '#ffffff', shadow: 'url(#wfsh)', glow: 'url(#wfglow)' };
+    const C = dark
+      ? { ray: '#f2b33d', sun: '#f2b33d', moon: '#e9e4d6', moonDark: '#2c313a', back: '#4a525e', cloud: '#7b8490', cloudDark: '#5a626e', drop: '#6fa0ff', ice: '#8fdcf5', iceEdge: '#8fdcf5', iceMark: '#1a1d23', flake: '#cfe0ff', flakeEdge: 'none', hail: '#b7c7d9', hailEdge: 'none', bolt: '#f2b33d', boltEdge: 'none', fog: '#7d8590', fogF: 'none', wind: '#9aa1ab', shadow: 'none', glow: 'none' }
+      : { ray: '#f2b33d', sun: '#f2b33d', moon: '#9aa1ab', moonDark: '#e3e6ea', back: '#dfe3e8', cloud: '#c3cad3', cloudDark: '#959eaa', drop: '#2f6fd6', ice: '#5ec8e8', iceEdge: '#5ec8e8', iceMark: '#ffffff', flake: '#6d8fc7', flakeEdge: 'none', hail: '#8fa6bf', hailEdge: 'none', bolt: '#f2b33d', boltEdge: 'none', fog: '#b5bdc7', fogF: 'none', wind: '#9aa1ab', shadow: 'none', glow: 'none' };
+    const f = glass ? G : C;
+    const P = (type, x, y, s, delay) => ({ tr: `translate(${x} ${y}) scale(${s})`, cls: { drop: 'wi-fall', ice: 'wi-fall', flake: 'wi-flake', hail: 'wi-hail', grain: 'wi-fall' }[type], anim: { animationDelay: delay + 's' }, drop: type === 'drop', ice: type === 'ice', flake: type === 'flake', hail: type === 'hail', grain: type === 'grain' });
+    const row3 = (type, s, y = 51, gap = 12) => [P(type, 32 - gap, y, s, 0), P(type, 32, y + 4, s, 0.5), P(type, 32 + gap, y, s, 1)];
+    const K = {
+      'clear-day': { label: 'Ясно', sun: 1, sunTr: '' },
+      'clear-night': { label: 'Ясно, ночь', moon: 1, moonTr: '', stars: 1 },
+      'partly-day': { label: 'Малооблачно', sun: 1, sunTr: 'translate(40 22) scale(.7) translate(-32 -32)', cloud: 1, cloudTr: 'translate(-2 8) scale(.88)' },
+      'partly-night': { label: 'Малооблачно, ночь', moon: 1, moonTr: 'translate(40 22) scale(.72) translate(-30 -32)', cloud: 1, cloudTr: 'translate(-2 8) scale(.88)' },
+      'cloudy': { label: 'Облачно', back: 1, cloud: 1, cloudTr: 'translate(-2 4)' },
+      'overcast': { label: 'Пасмурно', back: 1, cloud: 1, dark: 1, cloudTr: 'translate(-2 4)' },
+      'fog': { label: 'Туман', fog: 1, fogY: [20, 31, 42] },
+      'rime-fog': { label: 'Туман с изморозью', fog: 1, fogY: [14, 25, 36], items: [P('flake', 18, 52, .9, 0), P('flake', 33, 55, .75, .8), P('flake', 47, 51, .9, 1.6)] },
+      'drizzle': { label: 'Морось', cloud: 1, cloudTr: 'translate(0 -6)', items: row3('drop', .55, 49) },
+      'freezing-drizzle': { label: 'Ледяная морось', cloud: 1, cloudTr: 'translate(0 -6)', items: row3('ice', .6, 49) },
+      'rain': { label: 'Дождь', cloud: 1, cloudTr: 'translate(0 -6)', items: row3('drop', .85) },
+      'heavy-rain': { label: 'Ливень', back: 1, cloud: 1, dark: 1, cloudTr: 'translate(0 -7)', items: [P('drop', 14, 49, .72, 0), P('drop', 26, 55, .72, .55), P('drop', 38, 49, .72, .25), P('drop', 50, 55, .72, .8)] },
+      'freezing-rain': { label: 'Ледяной дождь', cloud: 1, cloudTr: 'translate(0 -6)', items: row3('ice', .85) },
+      'sleet': { label: 'Мокрый снег', cloud: 1, cloudTr: 'translate(0 -6)', items: [P('drop', 19, 51, .8, 0), P('flake', 32, 55, .85, .5), P('drop', 45, 51, .8, 1)] },
+      'snow': { label: 'Снег', cloud: 1, cloudTr: 'translate(0 -6)', items: row3('flake', .85, 51, 13) },
+      'heavy-snow': { label: 'Снегопад', back: 1, cloud: 1, dark: 1, cloudTr: 'translate(0 -7)', items: [P('flake', 14, 49, .78, 0), P('flake', 26, 56, .78, .9), P('flake', 38, 49, .78, .45), P('flake', 50, 56, .78, 1.35)] },
+      'snow-grains': { label: 'Снежная крупа', cloud: 1, cloudTr: 'translate(0 -6)', items: [P('grain', 17, 50, 1, 0), P('grain', 27, 56, 1, .4), P('grain', 37, 50, 1, .8), P('grain', 47, 56, 1, 1.2)] },
+      'hail': { label: 'Град', cloud: 1, dark: 1, cloudTr: 'translate(0 -6)', items: row3('hail', .95, 51, 13) },
+      'thunder': { label: 'Гроза', back: 1, cloud: 1, dark: 1, cloudTr: 'translate(0 -8)', bolt: 1, items: [P('drop', 18, 50, .75, 0), P('drop', 47, 51, .75, .6)] },
+      'thunder-hail': { label: 'Гроза с градом', cloud: 1, dark: 1, cloudTr: 'translate(0 -8)', bolt: 1, items: [P('hail', 18, 50, .9, 0), P('hail', 47, 52, .9, .7)] },
+      'wind': { label: 'Сильный ветер', wind: 1 },
+      'blizzard': { label: 'Метель', cloud: 1, dark: 1, cloudTr: 'translate(0 -10) scale(.95)', items: [P('flake', 12, 56, .7, 0), P('flake', 29, 58, .7, .7), P('flake', 47, 55, .7, 1.4)], gust: 1 }
+    };
+    const rays = [];
+    for (let i = 0; i < 12; i++) {
+      const a = i * Math.PI / 6, L = i % 2 ? 23 : 29, w = i % 2 ? 1 : 1.5, r0 = 13;
+      const cx = 32 + Math.cos(a) * r0, cy = 32 + Math.sin(a) * r0, px = -Math.sin(a) * w, py = Math.cos(a) * w;
+      rays.push(`M${(cx + px).toFixed(1)} ${(cy + py).toFixed(1)}L${(32 + Math.cos(a) * L).toFixed(1)} ${(32 + Math.sin(a) * L).toFixed(1)}L${(cx - px).toFixed(1)} ${(cy - py).toFixed(1)}Z`);
+    }
+    const ph = ((Number(this.props.phase ?? 0.897) % 1) + 1) % 1;
+    const illum = (1 - Math.cos(2 * Math.PI * ph)) / 2;
+    const R = 15, mx = 30, my = 32, rx = (R * Math.abs(Math.cos(2 * Math.PI * ph))).toFixed(2);
+    const waxing = ph < 0.5, crescent = ph < 0.25 || ph > 0.75;
+    const limbSweep = waxing ? 1 : 0;
+    const termSweep = waxing ? (crescent ? 0 : 1) : (crescent ? 1 : 0);
+    const litD = `M${mx} ${my - R}A${R} ${R} 0 0 ${limbSweep} ${mx} ${my + R}A${rx} ${R} 0 0 ${termSweep} ${mx} ${my - R}Z`;
+    const k = K[kind] || K['rain'];
+    const fogY = k.fogY || [20, 31, 42];
+    return {
+      px: size + 'px', label: k.label, glass, flat: !glass, f, rayD: rays.join(''), stars: !!k.stars,
+      litD, mId: 'wmp' + Math.round(ph * 1000) + (glass ? 'g' : 'c'), termF: glass ? 'url(#wfterm2)' : 'none',
+      glowOp: (0.25 + illum * 0.75).toFixed(2), earthOp: Math.max(0.05, (0.4 - illum) * 0.55).toFixed(2),
+      puffFill: k.dark ? 'url(#wgpuffd)' : 'url(#wgpuff)', boltD: 'M35 37L31.8 43L34.6 44L30.2 51L32.8 51.8L28 60M31.8 43L27.6 46.4L28.2 49M30.2 51L35.4 55.4L35 58',
+      sun: !!k.sun, sunTr: k.sunTr || '', moon: !!k.moon, moonTr: k.moonTr || '',
+      back: !!k.back, cloud: !!k.cloud, cloudTr: k.cloudTr || '', cloudFill: k.dark ? f.cloudDark : f.cloud,
+      items: k.items || [], bolt: !!k.bolt, fog: !!k.fog, fogY0: fogY[0], fogY1: fogY[1], fogY2: fogY[2], fogShift: kind === 'rime-fog' ? 'translate(0 -8)' : '',
+      wind: !!k.wind, gust: !!k.gust
+    };
+  }
+}
+</script>
+</body>
+</html>

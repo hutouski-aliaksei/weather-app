@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Иконки погоды</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wi-fall{animation:wifall 1.5s ease-in infinite}
+.wi-flake{animation:wiflake 2.6s linear infinite;transform-box:fill-box;transform-origin:center}
+.wi-hail{animation:wihail 1.6s ease-in infinite}
+.wi-bob{animation:wibob 3.2s ease-in-out infinite alternate}
+.wi-spin{animation:wispin 40s linear infinite;transform-box:fill-box;transform-origin:center}
+.wi-flash{animation:wiflash 3s linear infinite}
+.wi-strike,.wi-cglow{opacity:0;animation:wistrike 4.2s linear infinite}
+.wi-fog{animation:wifog 4s ease-in-out infinite alternate}.wi-fog2{animation-delay:-2s}
+.wi-wind{animation:wisway 2.6s ease-in-out infinite alternate}.wi-wind2{animation-delay:-.9s}.wi-wind3{animation-delay:-1.7s}
+@keyframes wifall{0%{transform:translateY(-5px);opacity:0}20%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+@keyframes wiflake{0%{transform:translate(-1px,-5px) rotate(0deg);opacity:0}25%{opacity:1}100%{transform:translate(2px,8px) rotate(120deg);opacity:0}}
+@keyframes wihail{0%{transform:translateY(-6px);opacity:0}15%{opacity:1}65%{transform:translateY(7px)}78%{transform:translateY(4px)}90%{transform:translateY(7px);opacity:1}100%{transform:translateY(7px);opacity:0}}
+@keyframes wibob{from{transform:translateY(-1px)}to{transform:translateY(1px)}}
+@keyframes wispin{to{transform:rotate(360deg)}}
+@keyframes wiflow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes widrift{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+@keyframes wipulse{from{transform:scale(.93);opacity:.8}to{transform:scale(1.05);opacity:1}}
+@keyframes witw{from{opacity:.2;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+@keyframes wiflash{0%,58%,66%,100%{opacity:1}60%,64%{opacity:.2}}
+@keyframes wistrike{0%,63%{opacity:0}64%{opacity:1}65.5%{opacity:.1}67%{opacity:1}68.5%{opacity:.35}70%{opacity:.95}76%{opacity:0}100%{opacity:0}}
+@keyframes wifog{from{transform:translateX(-3px);opacity:.8}to{transform:translateX(3px);opacity:1}}
+@keyframes wisway{from{transform:translateX(-2px);opacity:.85}to{transform:translateX(2px);opacity:1}}
+.wi-pulse{animation:wipulse 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}.wi-twinkle{animation:witw 2.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}.wi-tw2{animation-delay:-.8s}.wi-tw3{animation-delay:-1.6s}
+.wi-flow{stroke-dasharray:55 45;animation:wiflow 3.2s linear infinite}.wi-f2{animation-duration:4.1s;animation-delay:-1.3s}.wi-f3{animation-duration:2.7s;animation-delay:-.6s}
+.wi-drift1{animation:widrift 9s ease-in-out infinite alternate}.wi-drift2{animation:widrift 12s ease-in-out infinite alternate-reverse}.wi-d3{animation-duration:7s}.wi-d4{animation-duration:10s}
+</style>
+</helmet>
+<div style="width:1040px;min-height:1500px;box-sizing:border-box;font-family:Onest,system-ui,sans-serif;color:#16181b;background:#f1f2ef;padding:32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px">
+<div>
+<h1 style="margin:0;font-size:28px;font-weight:700">Иконки погоды · 22 состояния</h1>
+<p style="margin:6px 0 0;font-size:14px;color:#5c636b;max-width:640px;line-height:1.5">В каждой карточке три вида: «Чистый» светлый, «Чистый» тёмный и «Стекло». Цифры — коды погоды WMO из Open-Meteo. Мокрый снег, сильный ветер и метель приложение вычисляет само по температуре и порывам.</p>
+</div>
+<div style="display:flex;gap:16px;font-size:12px;color:#5c636b"><span>Чистый</span><span>Тёмный</span><span>Стекло</span></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<sc-for list="{{kinds}}" as="k" hint-placeholder-count="22">
+<div style="background:#fff;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:15px;font-weight:600">{{k.label}}</span><span style="font-size:12px;color:#5c636b;text-align:right">{{k.codes}}</span></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<div style="height:88px;border-radius:14px;background:#f1f2ef;display:flex;align-items:center;justify-content:center"><dc-import name="WeatherIcon" kind="{{k.id}}" look="clean" size="64" hint-size="64px,64px"></dc-import></div>
+<div style="height:88px;border-radius:14px;background:#1a1d23;display:flex;align-items:center;justify-content:center"><dc-import name="WeatherIcon" kind="{{k.id}}" look="clean" dark="{{true}}" size="64" hint-size="64px,64px"></dc-import></div>
+<div style="height:88px;border-radius:14px;background:linear-gradient(150deg,#2b3a86,#6a4aa8 60%,#d98a6e);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)"><dc-import name="WeatherIcon" kind="{{k.id}}" look="glass" size="72" hint-size="72px,72px"></dc-import></div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1040,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const kinds = [
+      ['clear-day', 'Ясно', '0 · день'], ['clear-night', 'Ясно, ночь', '0 · ночь'],
+      ['partly-day', 'Малооблачно', '1, 2 · день'], ['partly-night', 'Малооблачно, ночь', '1, 2 · ночь'],
+      ['cloudy', 'Облачно', '3 · облачность до 90%'], ['overcast', 'Пасмурно', '3 · облачность от 90%'],
+      ['fog', 'Туман', '45'], ['rime-fog', 'Туман с изморозью', '48'],
+      ['drizzle', 'Морось', '51, 53, 55'], ['freezing-drizzle', 'Ледяная морось', '56, 57'],
+      ['rain', 'Дождь', '61, 63, 80, 81'], ['heavy-rain', 'Ливень', '65, 82'],
+      ['freezing-rain', 'Ледяной дождь', '66, 67'], ['sleet', 'Мокрый снег', 'дождь/снег при −1…+2°'],
+      ['snow', 'Снег', '71, 73, 85'], ['heavy-snow', 'Снегопад', '75, 86'],
+      ['snow-grains', 'Снежная крупа', '77'], ['hail', 'Град', 'из предупреждений'],
+      ['thunder', 'Гроза', '95'], ['thunder-hail', 'Гроза с градом', '96, 99'],
+      ['wind', 'Сильный ветер', 'порывы от 50 км/ч'], ['blizzard', 'Метель', 'снег + порывы от 40 км/ч']
+    ].map(([id, label, codes]) => ({ id, label, codes }));
+    return { kinds };
+  }
+}
+</script>
+</body>
+</html>
