@@ -100,7 +100,6 @@
     <string name="aqi_very_poor">Очень плохое</string>
     <string name="aqi_extremely_poor">Крайне плохое</string>
     <string name="pollen_none">Пыльцы сейчас нет</string>
-    <string name="pollen_line">Пыльца, зёрен/м³: %1$s</string>
     <string name="pollen_alder">ольха</string>
     <string name="pollen_birch">берёза</string>
     <string name="pollen_grass">злаки</string>
@@ -295,6 +294,26 @@
     <string name="ok">OK</string>
     <string name="cancel">Отмена</string>
     <string name="home_warning_until">до %1$s</string>
+    <string name="settings_group_home">Главный экран</string>
+    <string name="home_charts">Графики</string>
+    <string name="home_charts_sub">Температура и осадки на 24 часа графиком вместо списка</string>
+    <string name="home_yesterday">Сравнение со вчера</string>
+    <string name="home_yesterday_sub">«Теплее вчерашнего на 2°», «Как вчера»</string>
+    <string name="home_pollen">Пыльца</string>
+    <string name="home_pollen_sub">Показывать в сезон цветения</string>
+    <string name="home_tile">Плитка в быстрых настройках</string>
+    <string name="home_tile_sub">Температура в шторке уведомлений</string>
+    <string name="pollen_title">Пыльца</string>
+    <string name="pollen_unit">зёрен/м³</string>
+    <string name="pollen_low">Низкий</string>
+    <string name="pollen_moderate">Средний</string>
+    <string name="pollen_high">Высокий</string>
+    <string name="pollen_very_high">Очень высокий</string>
+    <string name="chart_hint">Температура · осадки</string>
+    <string name="a11y_chart">График на 24 часа: от %1$s до %2$s, вероятность осадков до %3$d%%</string>
+    <string name="home_tile_add">Добавить плитку в шторку</string>
+    <string name="tile_already">Плитка уже есть в шторке (пролистайте её страницы)</string>
+    <string name="tile_added">Плитка добавлена в шторку</string>
     <string-array name="compass_points">
         <item>С</item>
         <item>ССВ</item>

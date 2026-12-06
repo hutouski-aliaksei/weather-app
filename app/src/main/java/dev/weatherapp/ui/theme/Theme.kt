@@ -18,6 +18,7 @@ import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import dev.weatherapp.R
 import dev.weatherapp.core.units.UnitSettings
+import dev.weatherapp.core.settings.HomeSettings
 
 /** Style B «Чистый» palette, taken from the approved mockup (docs/design/canvas/screens/Home.dc.html). */
 @Immutable
@@ -79,6 +80,9 @@ val LocalWeatherColors = staticCompositionLocalOf { LightWeatherColors }
 
 /** The user's units (settings); every number on screen goes through it. */
 val LocalUnits = staticCompositionLocalOf { UnitSettings() }
+
+/** «Главный экран» switches from the settings. */
+val LocalHome = staticCompositionLocalOf { HomeSettings() }
 
 /** Shortcut for the current palette inside composables. */
 val wc: WeatherColors

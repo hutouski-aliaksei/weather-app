@@ -33,6 +33,7 @@ import dev.weatherapp.ui.radar.RadarScreen
 import dev.weatherapp.ui.search.SearchScreen
 import dev.weatherapp.ui.theme.WeatherTheme
 import dev.weatherapp.ui.theme.LocalUnits
+import dev.weatherapp.ui.theme.LocalHome
 import dev.weatherapp.ui.settings.AboutScreen
 import dev.weatherapp.ui.settings.SettingsScreen
 import dev.weatherapp.core.settings.ThemeMode
@@ -83,7 +84,7 @@ class MainActivity : ComponentActivity() {
                 val bars = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
             }
-            WeatherTheme(dark = dark) { CompositionLocalProvider(LocalUnits provides settings.units) {
+            WeatherTheme(dark = dark) { CompositionLocalProvider(LocalUnits provides settings.units, LocalHome provides settings.home) {
                 val state by vm.state.collectAsStateWithLifecycle()
                 val language = LocalConfiguration.current.locales[0].language
                 LaunchedEffect(language) { vm.onLanguage(language) }

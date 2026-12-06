@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.distinctUntilChangedBy
 import dev.weatherapp.widget.WidgetUpdater
 import dev.weatherapp.alerts.DailyAlarms
 import dev.weatherapp.alerts.Notifier
+import dev.weatherapp.tile.WeatherTileService
 import kotlinx.coroutines.launch
 import dev.weatherapp.data.WeatherRepository
 import dev.weatherapp.data.local.ForecastCache
@@ -62,6 +63,10 @@ class WeatherApplication : Application() {
             container.settings.settings
                 .distinctUntilChangedBy { it.refresh to it.wifiOnly }
                 .collect { RefreshWorker.apply(this@WeatherApplication, it) }
+        }
+        // The quick settings tile is offered only while its switch is on.
+        appScope.launch {
+            container.settings.settings.distinctUntilChangedBy { it.home.tile }.collect { WeatherTileService.setEnabled(this@WeatherApplication, it.home.tile) }
         }
         // Widgets follow units, theme, bookmarks and the "my location" place.
         appScope.launch {

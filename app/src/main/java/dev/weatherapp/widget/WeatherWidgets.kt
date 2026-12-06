@@ -9,6 +9,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import dev.weatherapp.tile.WeatherTileService
 
 /** Shared code of the two widget kinds; the style is the only difference. */
 abstract class WeatherWidget(private val style: WidgetStyle) : AppWidgetProvider() {
@@ -49,6 +50,7 @@ object WidgetUpdater {
         for ((cls, style) in listOf(CleanWidget::class.java to WidgetStyle.CLEAN, GlassWidget::class.java to WidgetStyle.GLASS)) {
             manager.getAppWidgetIds(ComponentName(context, cls)).forEach { WidgetRenderer.render(context, manager, it, style) }
         }
+        WeatherTileService.refresh(context) // the quick settings tile shows the same data
     }
 
     fun styleOf(context: Context, id: Int): WidgetStyle {

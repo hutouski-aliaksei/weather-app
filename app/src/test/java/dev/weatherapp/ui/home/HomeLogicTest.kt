@@ -71,4 +71,13 @@ class HomeLogicTest {
         assertEquals(VisibilityLevel.EXCELLENT, HomeLogic.visibilityLevel(38_000.0))
         assertEquals(VisibilityLevel.VERY_POOR, HomeLogic.visibilityLevel(400.0))
     }
+
+    @Test
+    fun `pollen levels by kind`() {
+        assertNull(HomeLogic.pollenLevel(PollenKind.BIRCH, 0.4))
+        assertEquals(PollenLevel.LOW, HomeLogic.pollenLevel(PollenKind.BIRCH, 8.0))
+        assertEquals(PollenLevel.HIGH, HomeLogic.pollenLevel(PollenKind.BIRCH, 250.0))
+        assertEquals(PollenLevel.HIGH, HomeLogic.pollenLevel(PollenKind.GRASS, 45.0)) // grass bands are lower
+        assertEquals(PollenLevel.VERY_HIGH, HomeLogic.pollenLevel(PollenKind.RAGWEED, 60.0))
+    }
 }

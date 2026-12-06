@@ -18,6 +18,9 @@ sealed interface PrecipOutlook {
     data class Later(val condition: WeatherCondition, val from: LocalDateTime, val until: LocalDateTime?, val maxProbability: Int) : PrecipOutlook
 }
 
+enum class PollenKind { ALDER, BIRCH, GRASS, MUGWORT, RAGWEED }
+enum class PollenLevel { LOW, MODERATE, HIGH, VERY_HIGH }
+
 enum class UvLevel { LOW, MODERATE, HIGH, VERY_HIGH, EXTREME }
 enum class PressureLevel { LOW, NORMAL, HIGH }
 enum class VisibilityLevel { VERY_POOR, POOR, MODERATE, GOOD, EXCELLENT }
@@ -72,6 +75,26 @@ object HomeLogic {
     fun dayProgress(now: LocalDateTime, sunrise: LocalDateTime?, sunset: LocalDateTime?): Float? {
         if (sunrise == null || sunset == null || now < sunrise || now > sunset) return null
         return Duration.between(sunrise, now).seconds.toFloat() / Duration.between(sunrise, sunset).seconds
+    }
+
+    /**
+     * Pollen grains/m³ to a level. Approximate allergy bands used by European pollen services:
+     * trees (alder, birch) 10 / 100 / 1000, grass 5 / 30 / 100, weeds (mugwort, ragweed) 5 / 20 / 50.
+     * Null below 1 grain/m³ (nothing in the air).
+     */
+    fun pollenLevel(kind: PollenKind, grains: Double?): PollenLevel? {
+        if (grains == null || grains < 1) return null
+        val (a, b, c) = when (kind) {
+            PollenKind.ALDER, PollenKind.BIRCH -> Triple(10.0, 100.0, 1000.0)
+            PollenKind.GRASS -> Triple(5.0, 30.0, 100.0)
+            PollenKind.MUGWORT, PollenKind.RAGWEED -> Triple(5.0, 20.0, 50.0)
+        }
+        return when {
+            grains < a -> PollenLevel.LOW
+            grains < b -> PollenLevel.MODERATE
+            grains < c -> PollenLevel.HIGH
+            else -> PollenLevel.VERY_HIGH
+        }
     }
 
     fun uvLevel(uv: Double) = when {

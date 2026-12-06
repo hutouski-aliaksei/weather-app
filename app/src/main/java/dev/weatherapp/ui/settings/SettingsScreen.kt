@@ -70,6 +70,7 @@ import dev.weatherapp.core.units.WindUnit
 import dev.weatherapp.ui.home.LineIcon
 import dev.weatherapp.ui.home.RoundButton
 import dev.weatherapp.ui.theme.wc
+import dev.weatherapp.tile.WeatherTileService
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -152,6 +153,13 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, vm: SettingsViewMode
                 }
             }
             NotificationsGroup(s.notify) { change -> vm.update { it.copy(notify = change(it.notify)) } }
+            Group(R.string.settings_group_home) {
+                Toggle(R.string.home_charts, R.string.home_charts_sub, s.home.charts) { v -> vm.update { it.copy(home = it.home.copy(charts = v)) } }
+                Toggle(R.string.home_yesterday, R.string.home_yesterday_sub, s.home.yesterday) { v -> vm.update { it.copy(home = it.home.copy(yesterday = v)) } }
+                Toggle(R.string.home_pollen, R.string.home_pollen_sub, s.home.pollen) { v -> vm.update { it.copy(home = it.home.copy(pollen = v)) } }
+                Toggle(R.string.home_tile, R.string.home_tile_sub, s.home.tile, last = !s.home.tile) { v -> vm.update { it.copy(home = it.home.copy(tile = v)) } }
+                if (s.home.tile) Link(stringResource(R.string.home_tile_add), null, last = true) { WeatherTileService.askToAdd(context) }
+            }
             Group(R.string.settings_group_about) {
                 Link(stringResource(R.string.about_title), stringResource(R.string.about_sub), last = true, onClick = onAbout)
             }

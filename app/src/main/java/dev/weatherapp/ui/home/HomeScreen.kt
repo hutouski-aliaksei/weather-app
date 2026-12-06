@@ -105,6 +105,8 @@ import dev.weatherapp.core.units.PrecipitationUnit
 import dev.weatherapp.core.units.PressureUnit
 import dev.weatherapp.core.units.WindUnit
 import dev.weatherapp.ui.theme.LocalUnits
+import dev.weatherapp.ui.theme.LocalHome
+import dev.weatherapp.core.model.Pollen
 import dev.weatherapp.ui.theme.wc
 import java.time.Duration
 import java.time.LocalDate
@@ -259,6 +261,7 @@ private fun ForecastPage(place: Place, fs: ForecastState?, vm: AppViewModel, pre
 
 @Composable
 private fun HomeContent(fs: ForecastState, f: Forecast, onBookmark: (() -> Unit)?, onRadar: () -> Unit) {
+    val home = LocalHome.current
     val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -268,11 +271,14 @@ private fun HomeContent(fs: ForecastState, f: Forecast, onBookmark: (() -> Unit)
         if (onBookmark != null) item { PreviewBar(onBookmark) }
         fs.warnings.forEach { w -> item { WarningBanner(w) } }
         item { CurrentCard(fs, f) }
-        item { HourlyCard(f) }
+        item { if (home.charts) HourlyChartCard(f) else HourlyCard(f) }
         item { DailyCard(f) }
         item { DetailTiles(f) }
         item { SunMoonCard(f, fs.moon) }
-        f.air?.let { air -> item { AirCard(air) } }
+        f.air?.let { air ->
+            if (home.pollen && air.pollen.hasAny) item { PollenCard(air.pollen) }
+            item { AirCard(air, pollenNote = home.pollen && !air.pollen.hasAny) }
+        }
         item { RadarLink(onRadar) }
         item {
             Text(
@@ -410,7 +416,7 @@ private fun CurrentCard(state: ForecastState, f: Forecast) {
         FlowLine {
             Text(stringResource(R.string.home_feels_like, temp(c.feelsLikeC)), fontSize = 14.sp, color = wc.ink2)
             if (today != null) Text(stringResource(R.string.home_hi_lo, temp(today.maxC), temp(today.minC)), fontSize = 14.sp, color = wc.ink2)
-            HomeLogic.warmerThanYesterday(today, f.yesterday)?.let { d ->
+            HomeLogic.warmerThanYesterday(today, f.yesterday)?.takeIf { LocalHome.current.yesterday }?.let { d ->
                 val text = when {
                     d == 0 -> stringResource(R.string.home_same_as_yesterday)
                     d > 0 -> stringResource(R.string.home_warmer, "${tempDelta(d)}°")
@@ -676,7 +682,7 @@ private fun SunTrack(from: Float, to: Float, sunAt: Float?) {
 // ---------------------------------------------------------------- air quality
 
 @Composable
-private fun AirCard(air: AirQuality) {
+private fun AirCard(air: AirQuality, pollenNote: Boolean) {
     val level = air.level ?: return
     val loc = locale()
     Card(padding = PaddingValues(16.dp), gap = 10.dp) {
@@ -701,17 +707,54 @@ private fun AirCard(air: AirQuality) {
                 }
             }
         }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(wc.line))
-        val p = air.pollen
-        val names = listOf(
-            R.string.pollen_alder to p.alder, R.string.pollen_birch to p.birch, R.string.pollen_grass to p.grass,
-            R.string.pollen_mugwort to p.mugwort, R.string.pollen_ragweed to p.ragweed,
-        ).filter { (it.second ?: 0.0) >= 1.0 }.map { (res, v) -> "${stringResource(res)} ${v!!.roundToInt()}" }
-        Text(
-            if (names.isEmpty()) stringResource(R.string.pollen_none) else stringResource(R.string.pollen_line, names.joinToString(", ")),
-            fontSize = 12.sp, color = wc.mute,
-        )
+        // In season pollen has its own card; out of season one quiet line says so.
+        if (pollenNote) {
+            Box(Modifier.fillMaxWidth().height(1.dp).background(wc.line))
+            Text(stringResource(R.string.pollen_none), fontSize = 12.sp, color = wc.mute)
+        }
     }
+}
+
+/** Pollen in season: each kind in the air with its level. */
+@Composable
+private fun PollenCard(p: Pollen) {
+    val rows = listOf(
+        Triple(PollenKind.ALDER, R.string.pollen_alder, p.alder), Triple(PollenKind.BIRCH, R.string.pollen_birch, p.birch),
+        Triple(PollenKind.GRASS, R.string.pollen_grass, p.grass), Triple(PollenKind.MUGWORT, R.string.pollen_mugwort, p.mugwort),
+        Triple(PollenKind.RAGWEED, R.string.pollen_ragweed, p.ragweed),
+    ).mapNotNull { (k, name, v) -> HomeLogic.pollenLevel(k, v)?.let { Triple(name, v!!, it) } }
+    Card(padding = PaddingValues(16.dp), gap = 10.dp) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            SectionTitle(R.string.pollen_title)
+            Text(stringResource(R.string.pollen_unit), fontSize = 13.sp, color = wc.mute)
+        }
+        rows.forEach { (name, grains, level) ->
+            val color = when (level) {
+                PollenLevel.LOW -> Color(0xFF3FA66B)
+                PollenLevel.MODERATE -> Color(0xFFE0B020)
+                PollenLevel.HIGH -> Color(0xFFE5772E)
+                PollenLevel.VERY_HIGH -> Color(0xFFD0473C)
+            }
+            Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(stringResource(name).replaceFirstChar { it.titlecase() }, Modifier.width(96.dp), fontSize = 15.sp, color = wc.ink)
+                Box(Modifier.weight(1f).height(8.dp).clip(RoundedCornerShape(4.dp)).background(wc.track)) {
+                    Box(Modifier.fillMaxHeight().fillMaxWidth((level.ordinal + 1) / 4f).background(color, RoundedCornerShape(4.dp)))
+                }
+                Text(
+                    "${stringResource(level.labelRes())} · ${grains.roundToInt()}",
+                    Modifier.widthIn(min = 120.dp), fontSize = 13.sp, color = wc.ink2, textAlign = TextAlign.End,
+                )
+            }
+        }
+    }
+}
+
+@StringRes
+private fun PollenLevel.labelRes(): Int = when (this) {
+    PollenLevel.LOW -> R.string.pollen_low
+    PollenLevel.MODERATE -> R.string.pollen_moderate
+    PollenLevel.HIGH -> R.string.pollen_high
+    PollenLevel.VERY_HIGH -> R.string.pollen_very_high
 }
 
 private fun aqiColors(level: AqiLevel, dark: Boolean): Pair<Color, Color> = if (!dark) when (level) {

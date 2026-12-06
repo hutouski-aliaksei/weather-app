@@ -41,6 +41,18 @@ class SettingsStoreTest {
         assertEquals(PressureUnit.HPA, s.units.pressure)
     }
 
+    // One write per test: on Windows (where the tests run) DataStore cannot replace its file twice.
+    @Test
+    fun `main screen and notification switches are saved`() = runTest {
+        val store = SettingsStore(dataStore())
+        store.update { it.copy(home = it.home.copy(charts = true, tile = false), notify = it.notify.copy(walk = true, walkAt = 19 * 60)) }
+        val t = store.settings.first()
+        assertEquals(true, t.home.charts)
+        assertEquals(false, t.home.tile)
+        assertEquals(true, t.notify.walk)
+        assertEquals(19 * 60, t.notify.walkAt)
+    }
+
     @Test
     fun `an unknown saved value falls back to the default`() = runTest {
         val ds = dataStore()

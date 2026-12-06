@@ -100,7 +100,6 @@
     <string name="aqi_very_poor">Very poor</string>
     <string name="aqi_extremely_poor">Extremely poor</string>
     <string name="pollen_none">No pollen now</string>
-    <string name="pollen_line">Pollen, grains/m³: %1$s</string>
     <string name="pollen_alder">alder</string>
     <string name="pollen_birch">birch</string>
     <string name="pollen_grass">grass</string>
@@ -295,6 +294,26 @@
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
     <string name="home_warning_until">until %1$s</string>
+    <string name="settings_group_home">Main screen</string>
+    <string name="home_charts">Charts</string>
+    <string name="home_charts_sub">Temperature and precipitation for 24 hours as a chart</string>
+    <string name="home_yesterday">Compare with yesterday</string>
+    <string name="home_yesterday_sub">“2° warmer than yesterday”, “Same as yesterday”</string>
+    <string name="home_pollen">Pollen</string>
+    <string name="home_pollen_sub">Shown in the flowering season</string>
+    <string name="home_tile">Quick settings tile</string>
+    <string name="home_tile_sub">Temperature in the notification shade</string>
+    <string name="pollen_title">Pollen</string>
+    <string name="pollen_unit">grains/m³</string>
+    <string name="pollen_low">Low</string>
+    <string name="pollen_moderate">Moderate</string>
+    <string name="pollen_high">High</string>
+    <string name="pollen_very_high">Very high</string>
+    <string name="chart_hint">Temperature · precipitation</string>
+    <string name="a11y_chart">Chart for 24 hours: from %1$s to %2$s, chance of precipitation up to %3$d%%</string>
+    <string name="home_tile_add">Add the tile to the shade</string>
+    <string name="tile_already">The tile is already in the shade (swipe through its pages)</string>
+    <string name="tile_added">Tile added to the shade</string>
     <string-array name="compass_points">
         <item>N</item>
         <item>NNE</item>

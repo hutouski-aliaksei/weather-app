@@ -35,7 +35,16 @@ data class NotifySettings(
     val any get() = rainSoon || change || warnings || morning || walk
 }
 
+/** «Главный экран» switches (stage 3.8). */
+data class HomeSettings(
+    val charts: Boolean = false,
+    val yesterday: Boolean = true,
+    val pollen: Boolean = true,
+    val tile: Boolean = true,
+)
+
 data class AppSettings(
+    val home: HomeSettings = HomeSettings(),
     val notify: NotifySettings = NotifySettings(),
     val refresh: RefreshInterval = RefreshInterval.H1,
     /** Background refresh only on Wi-Fi; on mobile data the app refreshes when opened. */
@@ -67,6 +76,10 @@ class SettingsStore(private val store: DataStore<Preferences>) {
             p[N_WALK] = s.notify.walk
             p[N_WALK_AT] = s.notify.walkAt
             p[N_PLACE] = s.notify.placeKey
+            p[H_CHARTS] = s.home.charts
+            p[H_YESTERDAY] = s.home.yesterday
+            p[H_POLLEN] = s.home.pollen
+            p[H_TILE] = s.home.tile
         }
     }
 
@@ -80,6 +93,9 @@ class SettingsStore(private val store: DataStore<Preferences>) {
             precipitation = p[PRECIPITATION].toEnum(PrecipitationUnit.MM),
         ),
         theme = p[THEME].toEnum(ThemeMode.SYSTEM),
+        home = HomeSettings().let { d ->
+            HomeSettings(p[H_CHARTS] ?: d.charts, p[H_YESTERDAY] ?: d.yesterday, p[H_POLLEN] ?: d.pollen, p[H_TILE] ?: d.tile)
+        },
         notify = NotifySettings().let { d ->
             NotifySettings(
                 rainSoon = p[N_RAIN] ?: d.rainSoon, change = p[N_CHANGE] ?: d.change, warnings = p[N_WARN] ?: d.warnings,
@@ -105,6 +121,10 @@ class SettingsStore(private val store: DataStore<Preferences>) {
         val N_WALK = booleanPreferencesKey("notify_walk")
         val N_WALK_AT = intPreferencesKey("notify_walk_at")
         val N_PLACE = stringPreferencesKey("notify_place")
+        val H_CHARTS = booleanPreferencesKey("home_charts")
+        val H_YESTERDAY = booleanPreferencesKey("home_yesterday")
+        val H_POLLEN = booleanPreferencesKey("home_pollen")
+        val H_TILE = booleanPreferencesKey("home_tile")
     }
 }
 
