@@ -87,6 +87,8 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -707,15 +709,23 @@ private fun SunMoonCard(f: Forecast, moon: MoonInfo?) {
             val riseText = stringResource(R.string.sunrise_at, rise.format(fmt))
             val lengthText = stringResource(R.string.day_length, len.toHours().toInt(), len.toMinutesPart())
             val setText = stringResource(R.string.sunset_at, set.format(fmt))
-            // With a large system font the three don't fit in one line: the day length moves under them.
-            val large = with(LocalDensity.current) { 14.sp.toDp() / 14.dp } > 1.15f
-            // FlowRow: if even sunrise and sunset don't fit side by side, sunset goes under, whole.
-            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(riseText, fontSize = 14.sp, color = wc.ink)
-                if (!large) Text(lengthText, fontSize = 14.sp, color = wc.mute)
-                Text(setText, fontSize = 14.sp, color = wc.ink)
+            // The three in one line only if they fit with gaps between them (large font, "8:26 AM",
+            // a longer language): otherwise the day length moves under sunrise and sunset.
+            val measurer = rememberTextMeasurer()
+            val style = LocalTextStyle.current.merge(androidx.compose.ui.text.TextStyle(fontSize = 14.sp))
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val gap = with(LocalDensity.current) { 16.dp.roundToPx() }
+                val oneLine = listOf(riseText, lengthText, setText).sumOf { measurer.measure(it, style).size.width } + gap * 2 <= constraints.maxWidth
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    // FlowRow: if even sunrise and sunset don't fit side by side, sunset goes under, whole.
+                    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(riseText, fontSize = 14.sp, color = wc.ink)
+                        if (oneLine) Text(lengthText, fontSize = 14.sp, color = wc.mute)
+                        Text(setText, fontSize = 14.sp, color = wc.ink)
+                    }
+                    if (!oneLine) Text(lengthText, Modifier.fillMaxWidth(), fontSize = 14.sp, color = wc.mute, textAlign = TextAlign.Center)
+                }
             }
-            if (large) Text(lengthText, Modifier.fillMaxWidth(), fontSize = 14.sp, color = wc.mute, textAlign = TextAlign.Center)
         } else if (today != null) {
             Text(stringResource(if (today.daylightSeconds > 43200) R.string.polar_day else R.string.polar_night), fontSize = 14.sp, color = wc.ink)
         }
