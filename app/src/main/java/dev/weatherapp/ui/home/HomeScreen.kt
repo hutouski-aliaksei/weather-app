@@ -1,5 +1,7 @@
 package dev.weatherapp.ui.home
 
+import dev.weatherapp.container
+import android.net.Uri
 import android.content.Intent
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
@@ -287,6 +289,8 @@ private fun ForecastPage(
 
 @Composable
 private fun HomeContent(fs: ForecastState, f: Forecast, onBookmark: (() -> Unit)?, onRadar: () -> Unit, onLocationSettings: (() -> Unit)?) {
+    val context = LocalContext.current
+    val update by context.container.updates.available.collectAsStateWithLifecycle()
     val home = LocalHome.current
     val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     LazyColumn(
@@ -295,6 +299,9 @@ private fun HomeContent(fs: ForecastState, f: Forecast, onBookmark: (() -> Unit)
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (onBookmark != null) item { PreviewBar(onBookmark) }
+        update?.let { u ->
+            item { NoticeBar(stringResource(R.string.update_available, u.version), stringResource(R.string.update_download)) { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(u.url))) } }
+        }
         if (onLocationSettings != null) item { NoticeBar(stringResource(R.string.location_off_bar), stringResource(R.string.location_turn_on), onLocationSettings) }
         fs.warnings.forEach { w -> item { WarningBanner(w) } }
         item { CurrentCard(fs, f) }

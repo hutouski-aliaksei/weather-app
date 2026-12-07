@@ -1,5 +1,7 @@
 package dev.weatherapp
 
+import kotlinx.coroutines.launch
+import androidx.lifecycle.lifecycleScope
 import android.Manifest
 import android.content.Intent
 import android.net.Uri
@@ -70,6 +72,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) openFromWidget(intent)
+        lifecycleScope.launch { container.updates.check() } // at most once a day
         enableEdgeToEdge()
         setContent {
             // Nothing is drawn until the settings are read, so a forced theme never flashes the other one.

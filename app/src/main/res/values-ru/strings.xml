@@ -315,6 +315,14 @@
     <string name="home_tile_add">Добавить плитку в шторку</string>
     <string name="tile_already">Плитка уже есть в шторке (пролистайте её страницы)</string>
     <string name="tile_added">Плитка добавлена в шторку</string>
+    <string name="update_available">Доступна новая версия %1$s</string>
+    <string name="update_download">Скачать</string>
+    <string name="settings_updates">Обновления</string>
+    <string name="settings_updates_check">Версия %1$s · нажмите, чтобы проверить</string>
+    <string name="settings_updates_checking">Проверяем…</string>
+    <string name="settings_updates_latest">У вас последняя версия, %1$s</string>
+    <string name="settings_updates_available">Доступна версия %1$s · нажмите, чтобы скачать</string>
+    <string name="settings_updates_failed">Не удалось проверить. Проверьте интернет.</string>
     <string-array name="compass_points">
         <item>С</item>
         <item>ССВ</item>

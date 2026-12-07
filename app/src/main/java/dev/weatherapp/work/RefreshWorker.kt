@@ -29,6 +29,7 @@ class RefreshWorker(context: Context, params: WorkerParameters) : CoroutineWorke
             if (c.places.useLocation.first()) c.places.lastCurrentPlace.first()?.let(::add)
             addAll(c.places.places.first())
         }
+        c.updates.check() // at most once a day; never fails the refresh
         if (places.isEmpty()) return Result.success()
         // A forecast fetched a few minutes ago (e.g. the app was just open) is fresh enough.
         val results = places.map { c.weather.load(it, maxAge = Duration.ofMinutes(10)) }

@@ -1,5 +1,7 @@
 package dev.weatherapp
 
+import dev.weatherapp.data.remote.GitHubClient
+import dev.weatherapp.data.Updates
 import android.app.Application
 import android.content.Context
 import androidx.datastore.preferences.preferencesDataStore
@@ -41,6 +43,10 @@ class AppContainer(context: Context) {
     val places = PlacesStore(context.settingsStore)
     val location = LocationProvider(context)
     val settings = SettingsStore(context.settingsStore)
+    val updates = Updates(
+        GitHubClient(userAgent = userAgent), context.getSharedPreferences("updates", Context.MODE_PRIVATE),
+        BuildConfig.UPDATE_REPO, BuildConfig.VERSION_NAME,
+    )
 }
 
 class WeatherApplication : Application() {

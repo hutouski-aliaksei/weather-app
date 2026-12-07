@@ -1,5 +1,8 @@
 package dev.weatherapp.ui.settings
 
+import androidx.compose.runtime.rememberCoroutineScope
+import dev.weatherapp.data.UpdateCheck
+import android.net.Uri
 import android.app.Application
 import android.app.LocaleManager
 import android.content.Intent
@@ -161,12 +164,41 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, vm: SettingsViewMode
                 if (s.home.tile) Link(stringResource(R.string.home_tile_add), null, last = true) { WeatherTileService.askToAdd(context) }
             }
             Group(R.string.settings_group_about) {
+                UpdatesRow()
                 Link(stringResource(R.string.about_title), stringResource(R.string.about_sub), last = true, onClick = onAbout)
             }
             Text(
                 stringResource(R.string.settings_footer, BuildConfig.VERSION_NAME),
                 Modifier.fillMaxWidth().padding(top = 8.dp), fontSize = 12.sp, lineHeight = 19.sp, color = wc.mute, textAlign = TextAlign.Center,
             )
+        }
+    }
+}
+
+/** Current version; a tap checks for a newer one, or downloads it when one is known. */
+@Composable
+private fun UpdatesRow() {
+    val context = LocalContext.current
+    val updates = context.container.updates
+    val available by updates.available.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
+    var status by remember { mutableStateOf<UpdateCheck?>(null) }
+    var checking by remember { mutableStateOf(false) }
+    val version = BuildConfig.VERSION_NAME
+    val sub = when {
+        available != null -> stringResource(R.string.settings_updates_available, available!!.version)
+        checking -> stringResource(R.string.settings_updates_checking)
+        status == UpdateCheck.Latest -> stringResource(R.string.settings_updates_latest, version)
+        status == UpdateCheck.Failed -> stringResource(R.string.settings_updates_failed)
+        else -> stringResource(R.string.settings_updates_check, version)
+    }
+    Link(stringResource(R.string.settings_updates), sub) {
+        val u = available
+        if (u != null) context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(u.url)))
+        else if (!checking) scope.launch {
+            checking = true
+            status = updates.check(force = true)
+            checking = false
         }
     }
 }

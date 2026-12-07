@@ -1,7 +1,15 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+}
+
+// Release signing key: keystore.properties (not in git) points to the .jks kept outside the project.
+// Without the file the release build is simply unsigned; debug and qa builds don't need it.
+val keystoreProps = Properties().apply {
+    rootProject.file("keystore.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
 
 android {
@@ -14,10 +22,22 @@ android {
         applicationId = "dev.weatherapp"
         minSdk = 34
         targetSdk = 36
+        // Every release: versionCode + 1 (the update check compares it), versionName for people.
         versionCode = 1
-        versionName = "0.0.1"
+        versionName = "1.0.0"
+        // Public GitHub repository (code and releases); the app checks its latest release for a newer APK.
+        buildConfigField("String", "UPDATE_REPO", "\"hutouski-aliaksei/weather-app\"")
         // The users' phones are all 64-bit ARM; skipping other ABIs keeps MapLibre's native code out of the APK.
         ndk { abiFilters += "arm64-v8a" }
+    }
+
+    signingConfigs {
+        if (keystoreProps.getProperty("storeFile") != null) create("release") {
+            storeFile = file(keystoreProps.getProperty("storeFile"))
+            storePassword = keystoreProps.getProperty("storePassword")
+            keyAlias = keystoreProps.getProperty("keyAlias")
+            keyPassword = keystoreProps.getProperty("keyPassword")
+        }
     }
 
     buildTypes {
@@ -29,6 +49,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.findByName("release")
         }
         // Stage 4: the release build (R8 minification, shrunk resources) signed with the debug key,
         // installable next to the debug app, for testing exactly what will be distributed.

@@ -315,6 +315,14 @@
     <string name="home_tile_add">Add the tile to the shade</string>
     <string name="tile_already">The tile is already in the shade (swipe through its pages)</string>
     <string name="tile_added">Tile added to the shade</string>
+    <string name="update_available">New version %1$s is available</string>
+    <string name="update_download">Download</string>
+    <string name="settings_updates">Updates</string>
+    <string name="settings_updates_check">Version %1$s · tap to check</string>
+    <string name="settings_updates_checking">Checking…</string>
+    <string name="settings_updates_latest">You have the latest version, %1$s</string>
+    <string name="settings_updates_available">Version %1$s is available · tap to download</string>
+    <string name="settings_updates_failed">Couldn’t check. Check your internet connection.</string>
     <string-array name="compass_points">
         <item>N</item>
         <item>NNE</item>

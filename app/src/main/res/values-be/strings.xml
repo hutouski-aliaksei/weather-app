@@ -316,6 +316,14 @@
     <string name="home_tile_add">Дадаць плітку ў шторку</string>
     <string name="tile_already">Плітка ўжо ёсць у шторцы (пагартайце яе старонкі)</string>
     <string name="tile_added">Плітка дададзена ў шторку</string>
+    <string name="update_available">Даступная новая версія %1$s</string>
+    <string name="update_download">Спампаваць</string>
+    <string name="settings_updates">Абнаўленні</string>
+    <string name="settings_updates_check">Версія %1$s · націсніце, каб праверыць</string>
+    <string name="settings_updates_checking">Правяраем…</string>
+    <string name="settings_updates_latest">У вас апошняя версія, %1$s</string>
+    <string name="settings_updates_available">Даступная версія %1$s · націсніце, каб спампаваць</string>
+    <string name="settings_updates_failed">Не ўдалося праверыць. Праверце інтэрнэт.</string>
     <string-array name="compass_points">
         <item>Пн</item>
         <item>ПнПнУ</item>
