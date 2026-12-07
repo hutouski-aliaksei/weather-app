@@ -1,4 +1,4 @@
-# Publishes a new version: tests, signed release APK, git tag, GitHub release with the APK.
+﻿# Publishes a new version: tests, signed release APK, git tag, GitHub release with the APK.
 # Before running: raise versionCode and versionName in app\build.gradle.kts and commit everything.
 #   .\scripts\release.ps1 -Notes "Что нового: ..."
 # -DryRun builds and checks everything but publishes nothing.
@@ -7,6 +7,14 @@ param(
     [switch]$DryRun
 )
 . "$PSScriptRoot\common.ps1"
+
+# Windows PowerShell turns any stderr line of a native program into an error under 'Stop'
+# (git push and gh write progress there): run them with 'Continue' and judge by the exit code.
+function Invoke-Native([scriptblock]$Command, [switch]$AllowFail) {
+    $prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    try { & $Command 2>&1 | ForEach-Object { "$_" } } finally { $ErrorActionPreference = $prev }
+    if (-not $AllowFail -and $LASTEXITCODE -ne 0) { throw "Failed (exit $LASTEXITCODE): $Command" }
+}
 
 # The release key's certificate. A different one means the wrong key: phones would refuse the update.
 $ExpectedCert = '8c6b67ecd0775c388b31b89db68a5bf7248369f376d5f3bd87537bd102246526'
@@ -27,7 +35,7 @@ try {
 
     if (git tag --list $tag) { throw "Tag $tag already exists: raise versionName and versionCode." }
     if (-not $DryRun) {
-        gh release view $tag --repo $repo *> $null
+        Invoke-Native { gh release view $tag --repo $repo } -AllowFail | Out-Null
         if ($LASTEXITCODE -eq 0) { throw "Release $tag already exists on GitHub." }
     }
 
@@ -43,10 +51,9 @@ try {
     Get-Item $out | Select-Object FullName, Length
 
     if ($DryRun) { Write-Host "Dry run: nothing published."; return }
-    git tag -a $tag -m "Weather $version"
-    git push origin main
-    git push origin $tag
-    gh release create $tag $out --repo $repo --title "Погода $version" --notes $Notes
-    if ($LASTEXITCODE -ne 0) { throw "gh release create failed." }
+    Invoke-Native { git tag -a $tag -m "Weather $version" }
+    Invoke-Native { git push origin main }
+    Invoke-Native { git push origin $tag }
+    Invoke-Native { gh release create $tag $out --repo $repo --title "Погода $version" --notes $Notes }
     Write-Host "Published: https://github.com/$repo/releases/tag/$tag"
 } finally { Pop-Location }
