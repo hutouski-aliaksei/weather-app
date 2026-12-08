@@ -23,8 +23,8 @@ android {
         minSdk = 34
         targetSdk = 36
         // Every release: versionCode + 1 (the update check compares it), versionName for people.
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
         // Public GitHub repository (code and releases); the app checks its latest release for a newer APK.
         buildConfigField("String", "UPDATE_REPO", "\"hutouski-aliaksei/weather-app\"")
         // The users' phones are all 64-bit ARM; skipping other ABIs keeps MapLibre's native code out of the APK.
