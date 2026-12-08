@@ -177,7 +177,7 @@
     <string name="settings_wifi_only">Толькі праз Wi-Fi</string>
     <string name="settings_wifi_only_sub">У мабільнай сетцы абнаўляць толькі пры адкрыцці праграмы</string>
     <string name="settings_battery">Аптымізацыя батарэі</string>
-    <string name="settings_battery_on">Зараз уключана: абнаўленні ў фоне могуць спазняцца · адкрыць сістэмныя налады</string>
+    <string name="settings_battery_on">Зараз уключана: абнаўленні ў фоне могуць спазняцца · націсніце, каб дазволіць працу ў фоне</string>
     <string name="settings_battery_off">Адключана для праграмы: абнаўленні прыходзяць своечасова</string>
     <string name="settings_group_units">Адзінкі</string>
     <string name="settings_temperature">Тэмпература</string>
@@ -324,6 +324,9 @@
     <string name="settings_updates_latest">У вас апошняя версія, %1$s</string>
     <string name="settings_updates_available">Даступная версія %1$s · націсніце, каб спампаваць</string>
     <string name="settings_updates_failed">Не ўдалося праверыць. Праверце інтэрнэт.</string>
+    <string name="bg_hint">Каб віджэт і апавяшчэнні абнаўляліся своечасова, дазвольце праграме працаваць у фоне. Гэта долі працэнта батарэі за суткі.</string>
+    <string name="bg_allow">Дазволіць</string>
+    <string name="bg_later">Не зараз</string>
     <string-array name="compass_points">
         <item>Пн</item>
         <item>ПнПнУ</item>

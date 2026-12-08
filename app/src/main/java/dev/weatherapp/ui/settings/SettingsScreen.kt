@@ -1,5 +1,6 @@
 package dev.weatherapp.ui.settings
 
+import dev.weatherapp.ui.BackgroundAccess
 import androidx.compose.runtime.rememberCoroutineScope
 import dev.weatherapp.data.UpdateCheck
 import android.net.Uri
@@ -128,7 +129,7 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, vm: SettingsViewMode
                     stringResource(R.string.settings_battery),
                     stringResource(if (unrestricted) R.string.settings_battery_off else R.string.settings_battery_on),
                     last = true,
-                ) { context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
+                ) { if (unrestricted) BackgroundAccess.openSettings(context) else BackgroundAccess.request(context) }
             }
             Group(R.string.settings_group_units) {
                 Choice(R.string.settings_temperature, TemperatureUnit.entries, s.units.temperature, label = { if (it == TemperatureUnit.CELSIUS) "°C" else "°F" }) { v ->

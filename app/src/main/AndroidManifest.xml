@@ -10,6 +10,8 @@
     <!-- Notifications (stage 3.8) and putting the daily alarms back after a reboot. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- One-tap "let the app run in the background" (stage 4, finding 10). Not on Google Play, so allowed. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <application
         android:name=".WeatherApplication"

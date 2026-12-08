@@ -35,7 +35,7 @@ Phones save battery by putting apps to sleep for long periods. Let the app work 
 - **Xiaomi (HyperOS / MIUI):** Settings → Apps → Manage apps → Weather → "Battery saver" → "No restrictions", and turn on "Autostart" there too.
 - **Motorola:** Settings → Apps → Weather → App battery usage → "Unrestricted".
 
-Shortcut on any phone: in the app, Settings → "Battery optimization" opens the right system screen.
+Shortcut on any phone: the app offers it on the home screen ("Allow"), or Settings → "Battery optimization" → "Allow". On Xiaomi still turn on "Autostart" by hand.
 
 ## 6. Updates
 

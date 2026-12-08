@@ -176,7 +176,7 @@
     <string name="settings_wifi_only">Только по Wi-Fi</string>
     <string name="settings_wifi_only_sub">В мобильной сети обновлять только при открытии приложения</string>
     <string name="settings_battery">Оптимизация батареи</string>
-    <string name="settings_battery_on">Сейчас включена: обновления в фоне могут опаздывать · открыть системные настройки</string>
+    <string name="settings_battery_on">Сейчас включена: обновления в фоне могут опаздывать · нажмите, чтобы разрешить работу в фоне</string>
     <string name="settings_battery_off">Отключена для приложения: обновления приходят вовремя</string>
     <string name="settings_group_units">Единицы</string>
     <string name="settings_temperature">Температура</string>
@@ -323,6 +323,9 @@
     <string name="settings_updates_latest">У вас последняя версия, %1$s</string>
     <string name="settings_updates_available">Доступна версия %1$s · нажмите, чтобы скачать</string>
     <string name="settings_updates_failed">Не удалось проверить. Проверьте интернет.</string>
+    <string name="bg_hint">Чтобы виджет и уведомления обновлялись вовремя, разрешите приложению работать в фоне. Это доли процента батареи в сутки.</string>
+    <string name="bg_allow">Разрешить</string>
+    <string name="bg_later">Не сейчас</string>
     <string-array name="compass_points">
         <item>С</item>
         <item>ССВ</item>

@@ -176,7 +176,7 @@
     <string name="settings_wifi_only">Wi-Fi only</string>
     <string name="settings_wifi_only_sub">On mobile data, update only when the app is opened</string>
     <string name="settings_battery">Battery optimization</string>
-    <string name="settings_battery_on">On: background updates may be late · open system settings</string>
+    <string name="settings_battery_on">On: background updates may be late · tap to allow background work</string>
     <string name="settings_battery_off">Off for this app: updates arrive on time</string>
     <string name="settings_group_units">Units</string>
     <string name="settings_temperature">Temperature</string>
@@ -323,6 +323,9 @@
     <string name="settings_updates_latest">You have the latest version, %1$s</string>
     <string name="settings_updates_available">Version %1$s is available · tap to download</string>
     <string name="settings_updates_failed">Couldn’t check. Check your internet connection.</string>
+    <string name="bg_hint">To keep the widget and notifications up to date, let the app run in the background. It uses a fraction of a percent of battery a day.</string>
+    <string name="bg_allow">Allow</string>
+    <string name="bg_later">Not now</string>
     <string-array name="compass_points">
         <item>N</item>
         <item>NNE</item>

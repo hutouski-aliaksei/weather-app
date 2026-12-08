@@ -1,5 +1,7 @@
 package dev.weatherapp.ui.home
 
+import dev.weatherapp.ui.rememberBackgroundHint
+import dev.weatherapp.ui.BackgroundHint
 import dev.weatherapp.container
 import android.net.Uri
 import android.content.Intent
@@ -291,6 +293,7 @@ private fun ForecastPage(
 private fun HomeContent(fs: ForecastState, f: Forecast, onBookmark: (() -> Unit)?, onRadar: () -> Unit, onLocationSettings: (() -> Unit)?) {
     val context = LocalContext.current
     val update by context.container.updates.available.collectAsStateWithLifecycle()
+    val background = rememberBackgroundHint()
     val home = LocalHome.current
     val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     LazyColumn(
@@ -302,6 +305,7 @@ private fun HomeContent(fs: ForecastState, f: Forecast, onBookmark: (() -> Unit)
         update?.let { u ->
             item { NoticeBar(stringResource(R.string.update_available, u.version), stringResource(R.string.update_download)) { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(u.url))) } }
         }
+        if (background.visible) item { BackgroundBar(background) }
         if (onLocationSettings != null) item { NoticeBar(stringResource(R.string.location_off_bar), stringResource(R.string.location_turn_on), onLocationSettings) }
         fs.warnings.forEach { w -> item { WarningBanner(w) } }
         item { CurrentCard(fs, f) }
@@ -367,6 +371,20 @@ private fun NoticeBar(text: String, action: String, onAction: () -> Unit) {
     ) {
         Text(text, Modifier.weight(1f), fontSize = 14.sp, color = wc.accentInk)
         Button(onClick = onAction) { Text(action) }
+    }
+}
+
+/** "Let the app run in the background" with two answers; see [rememberBackgroundHint]. */
+@Composable
+private fun BackgroundBar(hint: BackgroundHint) {
+    Column(
+        Modifier.fillMaxWidth().background(wc.accentSoft, RoundedCornerShape(16.dp)).padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 6.dp),
+    ) {
+        Text(stringResource(R.string.bg_hint), Modifier.padding(end = 8.dp), fontSize = 14.sp, lineHeight = 19.sp, color = wc.accentInk)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = hint.later) { Text(stringResource(R.string.bg_later), color = wc.accentInk) }
+            Button(onClick = hint.allow) { Text(stringResource(R.string.bg_allow)) }
+        }
     }
 }
 
